@@ -733,7 +733,7 @@ function streak(){let n=0,d=today();if(!(st.days[d]||{}).xp)d=addD(d,-1);while((
 
 /* ---------- storage ---------- */
 function saveLocal(){try{localStorage.setItem(LSKEY,JSON.stringify(st))}catch(e){}}
-let svT=null,lastSave=0;function save(){lastSave=Date.now();saveLocal();lbPush();try{rkPush();shareMine()}catch(e){}accSave();lobbyPush();if(STAGE){clearTimeout(svT);svT=setTimeout(()=>{if(db&&cloudOK)db.doc('state/main').set(clone(st)).catch(()=>toast('雲端儲存失敗，已存在本機'))},1200);schedSync()}}
+let svT=null,lastSave=0;function save(){lastSave=Date.now();saveLocal();lbPush();try{rkPush();shareMine()}catch(e){}accSave();cloudSchedule();lobbyPush();if(STAGE){clearTimeout(svT);svT=setTimeout(()=>{if(db&&cloudOK)db.doc('state/main').set(clone(st)).catch(()=>toast('雲端儲存失敗，已存在本機'))},1200);schedSync()}}
 const waitCloud=()=>false;
 
 /* ---------- XP ---------- */
@@ -1187,8 +1187,9 @@ function vMe(){const days=[];for(let k=29;k>=0;k--)days.push((st.days[addD(today
   <h3>顯示設定</h3><div class="row" style="align-items:center"><button type="button" id="exMk" aria-pressed="${exMarkOn()}"${exMarkOn()?' class="on"':''}>${exMarkOn()?'✓ ':''}顯示「歷屆 ×N」標記</button><span class="note">單字在幾份歷屆統測／學測考卷出現過。不是考生可以關掉。</span></div>
   <div class="row" style="align-items:center;margin-top:8px"><b>發音語速</b>${RATES.map(([r,l])=>`<button type="button" data-rate="${r}" aria-pressed="${(+st.rate||1)===r}"${(+st.rate||1)===r?' class="on"':''}>${(+st.rate||1)===r?'✓ ':''}${l}</button>`).join('')}<span class="note">所有發音都照這個速度。按「🐢 慢速」一律用最慢的速度唸。</span><button type="button" id="sndGo">🔊 聲音檢查</button></div>
   <div class="row" style="align-items:center;margin-top:8px"><b>字體大小</b>${ZOOMS.map(([r,l])=>`<button type="button" data-zoom="${r}" aria-pressed="${(+st.zoom||1)===r}"${(+st.zoom||1)===r?' class="on"':''}>${(+st.zoom||1)===r?'✓ ':''}${l}</button>`).join('')}<span class="note">整個單字本一起放大，只影響這台裝置。</span></div>
-  <h3>資料存在哪裡</h3>
-  <div class="banner">${accSt()}</div>
+  <h3>跨裝置雲端存檔</h3>
+  ${cloudUi()}
+  <p class="note">使用電子郵件登入連結或驗證碼登入後，這台裝置的訪客進度會和帳號存檔合併；經驗、每日紀錄、單字熟練度及收藏會盡量保留，不會直接用空白資料覆蓋雲端存檔。登入後的變更會自動同步。存檔僅供你的帳號讀寫；同步內容包含遊戲進度、玩家名稱／ID、設定與頭像（若有）。電子郵件只用於登入驗證，不會寫入遊戲存檔。登出不會刪除這台裝置的本機資料。</p>
   <p class="note">單字庫是大家共用的：內建字加上作者每晚新增的生字，會自動出現在這裡。</p>
   <h3>備份與搬家</h3>
   <div class="row"><button type="button" id="bkCopy">複製備份碼</button><button type="button" id="bkFile">下載備份檔</button></div>
@@ -1893,6 +1894,78 @@ function accSt(){if(STAGE)return '測試版的進度存在這個網頁的雲端�
   if(accNo)return '<b>你的進度</b>目前只存在<b>這台裝置的這個瀏覽器</b>：這個連結還沒開放寫入雲端。換手機前請先用下面的「備份碼」搬家。';
   return `<b>你的進度已同步到登入帳號</b>${accAt?`（上次 ${esc(accAt)}）`:''}，只有你看得到。換手機或換瀏覽器時，使用同一個帳號登入，打開單字本就會讀回來。這台裝置也留一份。`}
 
+/* ---------- Supabase：公開版跨裝置存檔（前端只使用 publishable key） ---------- */
+const CLOUD_URL='https://rhlgufsaeymadzdczmns.supabase.co';
+const CLOUD_KEY='sb_publishable_WEitiM-WiYmw72wULbiUjA_dnVGbsXN';
+let cloudClient=null,cloudSession=null,cloudLoading=true,cloudReady=false,cloudBusy=false,cloudOtpSent=false,cloudEmail='',cloudError='',cloudMessage='',cloudSavedAt='',cloudRevision=0,cloudLoadedUser='',cloudTimer=null,cloudStarted=false,cloudChangeSeq=0;
+const cloudSame=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function cloudData(s){const d=norm(s);delete d.email;return d}
+function cloudMergeValue(a,b,key){
+  if(a==null)return b==null?a:clone(b);if(b==null)return clone(a);
+  if(Array.isArray(a)&&Array.isArray(b)){
+    if(key==='rng')return clone(b);
+    if(key==='custom'){const M=new Map(a.map(x=>[String(Array.isArray(x)?x[0]:''),x]));for(const x of b)M.set(String(Array.isArray(x)?x[0]:''),x);return [...M.values()]}
+    const M=new Map();for(const x of [...a,...b])M.set(JSON.stringify(x),x);return [...M.values()]
+  }
+  if(typeof a==='number'&&typeof b==='number')return Math.max(a,b);
+  if(a&&b&&typeof a==='object'&&typeof b==='object'){
+    const o={...a};for(const k of Object.keys(b))o[k]=Object.prototype.hasOwnProperty.call(a,k)?cloudMergeValue(a[k],b[k],k):clone(b[k]);return o
+  }
+  if(typeof a==='string'&&typeof b==='string'){
+    if(key==='due')return a<b?a:b;
+    if(['at','last','updated_at'].includes(key))return a>b?a:b;
+    return b||a
+  }
+  return clone(b)
+}
+function cloudMergeState(remote,local){
+  const r=norm(remote&&remote.cards?remote:{}),l=norm(local&&local.cards?local:{}),m=norm(cloudMergeValue(r,l,'state'));
+  if(r.uid)m.uid=r.uid;else if(l.uid)m.uid=l.uid;
+  if(!l.nick)m.nick=r.nick||'';if(!l.av)m.av=r.av||'';
+  return m
+}
+function cloudUi(){
+  if(cloudLoading&&!cloudClient)return '<div class="banner">正在準備安全的雲端登入…</div>';
+  if(cloudError&&!cloudClient)return `<div class="banner err">${esc(cloudError)}<br>遊戲仍可離線使用，進度會先保存在這台裝置。</div>`;
+  if(cloudSession){const who=cloudSession.user&&cloudSession.user.email||'已登入';return `<div class="banner"><b>已登入 ${esc(who)}</b><br>${cloudLoading?'正在讀取並合併存檔…':cloudBusy?'正在同步…':cloudMessage?esc(cloudMessage):cloudReady?'雲端存檔已連線。': '正在準備你的雲端存檔。'}${cloudSavedAt&&!cloudLoading?`<br><span class="note">上次同步：${esc(new Date(cloudSavedAt).toLocaleString('zh-TW'))}・版本 ${cloudRevision}</span>`:''}${cloudError?`<br><span class="note">${esc(cloudError)}</span>`:''}</div><div class="row"><button type="button" class="pri" data-cloud-sync${cloudBusy||cloudLoading?' disabled':''}>${cloudBusy?'同步中…':'立即同步'}</button><button type="button" data-cloud-out${cloudBusy?' disabled':''}>登出（保留本機存檔）</button></div>`}
+  if(!cloudClient)return `<div class="banner">目前無法連線到登入服務。遊戲仍可離線使用，進度會保存在這台裝置。${cloudError?`<br>${esc(cloudError)}`:''}</div><button type="button" data-cloud-retry>重新連線</button>`;
+  if(cloudOtpSent)return `<div class="banner">登入信已寄到 <b>${esc(cloudEmail)}</b>。若信件有 6 位數驗證碼，請輸入；若是登入連結，直接點連結回到遊戲就會登入。第一次登入會自動建立帳號。</div><form id="cloudVerifyForm" class="row"><input id="cloudOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="8" aria-label="電子郵件驗證碼" placeholder="6 位數驗證碼（若信件有）"><button type="submit" class="pri"${cloudBusy?' disabled':''}>${cloudBusy?'驗證中…':'驗證並登入'}</button><button type="button" data-cloud-change>改用其他電子郵件</button></form>${cloudError?`<p class="note" style="color:var(--bad)">${esc(cloudError)}</p>`:''}`;
+  return `<form id="cloudSendForm"><label for="cloudEmail" class="note">電子郵件地址</label><div class="row"><input id="cloudEmail" type="email" autocomplete="email" maxlength="254" required placeholder="name@example.com" value="${esc(cloudEmail)}" style="flex:1 1 200px"><button type="submit" class="pri"${cloudBusy?' disabled':''}>${cloudBusy?'寄送中…':'寄登入信'}</button></div></form><p class="note">登入信可能包含驗證碼或登入連結；用連結登入時，請確認 Supabase 已允許此遊戲網址作為回跳網址。</p>${cloudError?`<p class="note" style="color:var(--bad)">${esc(cloudError)}</p>`:''}`
+}
+function cloudRender(){if(view==='me')render()}
+function cloudSchedule(){if(STAGE||!cloudSession||!cloudReady||cloudLoading)return;cloudChangeSeq++;clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>cloudSaveNow(),1400)}
+async function cloudSendCode(){const e=($('cloudEmail')||{}).value||cloudEmail;cloudEmail=e.trim().toLowerCase();cloudError='';cloudMessage='';if(!cloudEmail){cloudError='請先輸入電子郵件地址。';cloudRender();return}
+  cloudBusy=true;cloudRender();try{const {error}=await cloudClient.auth.signInWithOtp({email:cloudEmail,options:{shouldCreateUser:true,emailRedirectTo:location.origin+location.pathname}});if(error)throw error;cloudOtpSent=true;cloudMessage='登入信已寄出';cloudError=''}catch(e){const m=e.message||'';cloudError=/email address not authorized/i.test(m)?'這個專案尚未設定可寄給一般玩家的登入信。請先在 Supabase Auth 設定自訂 SMTP。':/redirect.*not.*allow|not.*allow.*redirect/i.test(m)?'Supabase 尚未允許這個遊戲網址回跳；請在 Auth → URL Configuration 加入 GitHub Pages 網址。':m||'寄送登入信失敗，請稍後再試。'}finally{cloudBusy=false;cloudRender()}}
+async function cloudVerifyCode(){const token=(($('cloudOtp')||{}).value||'').replace(/\s/g,'');cloudError='';if(!token){cloudError='請輸入郵件收到的驗證碼。';cloudRender();return}cloudBusy=true;cloudRender();try{const {error}=await cloudClient.auth.verifyOtp({email:cloudEmail,token,type:'email'});if(error)throw error;cloudOtpSent=false;cloudError=''}catch(e){cloudError=e.message||'驗證碼錯誤或已過期，請重新寄送。'}finally{cloudBusy=false;cloudRender()}}
+async function cloudSignOut(){if(!cloudClient)return;cloudBusy=true;cloudRender();try{const {error}=await cloudClient.auth.signOut();if(error)throw error;cloudMessage='已登出；本機存檔保留。';cloudError=''}catch(e){cloudError=e.message||'登出失敗。'}finally{cloudBusy=false;cloudRender()}}
+async function cloudSaveNow(){if(!cloudClient||!cloudSession||!cloudReady||cloudBusy)return;const startedAtSeq=cloudChangeSeq;cloudBusy=true;cloudError='';cloudMessage='正在和雲端合併存檔…';cloudRender();
+  try{let done=false;for(let attempt=0;attempt<6;attempt++){
+    const uid=cloudSession.user.id;let {data:row,error}=await cloudClient.from('game_saves').select('state,revision,updated_at').eq('user_id',uid).maybeSingle();if(error)throw error;
+    if(!row){const payload={user_id:uid,state:cloudData(st),revision:1};const ins=await cloudClient.from('game_saves').insert(payload).select('revision,updated_at').maybeSingle();if(ins.error){if(ins.error.code==='23505')continue;throw ins.error}cloudRevision=Number(ins.data&&ins.data.revision||1);cloudSavedAt=ins.data&&ins.data.updated_at||new Date().toISOString();cloudMessage='已建立並同步雲端存檔。';done=true;break}
+    const old=cloudData(row.state),merged=cloudMergeState(row.state,st),out=cloudData(merged);st=merged;saveLocal();cloudRevision=Number(row.revision||1);cloudSavedAt=row.updated_at||cloudSavedAt;
+    if(cloudSame(out,old)){cloudMessage='已同步，雲端沒有較新的變更。';done=true;break}
+    const updated=await cloudClient.from('game_saves').update({state:out,revision:cloudRevision+1,updated_at:new Date().toISOString()}).eq('user_id',uid).eq('revision',cloudRevision).select('revision,updated_at').maybeSingle();if(updated.error)throw updated.error;if(!updated.data)continue;
+    cloudRevision=Number(updated.data.revision);cloudSavedAt=updated.data.updated_at||new Date().toISOString();cloudMessage='已同步最新進度。';done=true;break
+  }
+  if(!done)throw new Error('另一台裝置正在同時存檔，請稍後再按「立即同步」。');
+  cloudReady=true;cloudError='';
+  }catch(e){cloudError=e.message||'雲端同步失敗；本機進度仍已保留。'}finally{cloudBusy=false;if(cloudReady&&cloudChangeSeq>startedAtSeq){clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>cloudSaveNow(),300)}cloudRender()}}
+async function cloudBootstrap(session){const uid=session&&session.user&&session.user.id;if(!cloudClient||!uid||cloudLoadedUser===uid)return;cloudLoadedUser=uid;cloudLoading=true;cloudReady=false;cloudError='';cloudMessage='正在讀取存檔…';cloudRender();
+  try{const {data:row,error}=await cloudClient.from('game_saves').select('state,revision,updated_at').eq('user_id',uid).maybeSingle();if(error)throw error;
+    if(row){const remote=norm(row.state),local=norm(st),merged=cloudMergeState(remote,local),changed=!cloudSame(cloudData(remote),cloudData(merged));st=merged;saveLocal();cloudRevision=Number(row.revision||1);cloudSavedAt=row.updated_at||'';cloudMessage=changed?'已合併這台裝置與帳號中的進度。':'已讀取雲端進度。';cloudReady=true;cloudLoading=false;cloudRender();if(changed)await cloudSaveNow()}
+    else{cloudMessage='尚無雲端存檔，正在備份這台裝置的訪客進度。';cloudReady=true;cloudLoading=false;cloudRender();await cloudSaveNow()}
+  }catch(e){cloudLoading=false;cloudReady=false;cloudError=e.message||'讀取雲端存檔失敗；本機進度沒有變更。';cloudRender()}}
+function cloudSetSession(session){cloudSession=session||null;if(!cloudSession){cloudLoadedUser='';cloudReady=false;cloudLoading=false;cloudBusy=false;cloudRevision=0;cloudSavedAt='';if(view==='me')cloudRender();return}
+  cloudEmail=cloudSession.user&&cloudSession.user.email||cloudEmail;const uid=cloudSession.user&&cloudSession.user.id;if(uid&&uid!==cloudLoadedUser)setTimeout(()=>cloudBootstrap(cloudSession),0);else if(view==='me')cloudRender()}
+async function cloudInit(){if(cloudStarted||STAGE)return;cloudStarted=true;cloudLoading=true;cloudRender();try{
+    if(!window.supabase||!window.supabase.createClient){const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.crossOrigin='anonymous';await new Promise((resolve,reject)=>{s.onload=resolve;s.onerror=()=>reject(new Error('登入程式載入失敗，請檢查網路後重試。'));document.head.appendChild(s)})}
+    if(!window.supabase||!window.supabase.createClient)throw new Error('登入程式無法啟動。');
+    cloudClient=window.supabase.createClient(CLOUD_URL,CLOUD_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    cloudClient.auth.onAuthStateChange((_event,session)=>cloudSetSession(session));const {data,error}=await cloudClient.auth.getSession();if(error)throw error;cloudLoading=false;cloudSetSession(data.session);if(!data.session)cloudRender()
+  }catch(e){cloudLoading=false;cloudError=e.message||'雲端登入初始化失敗。';cloudRender()}}
+document.addEventListener('submit',e=>{if(e.target&&e.target.id==='cloudSendForm'){e.preventDefault();cloudSendCode()}else if(e.target&&e.target.id==='cloudVerifyForm'){e.preventDefault();cloudVerifyCode()}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-cloud-sync],[data-cloud-out],[data-cloud-change],[data-cloud-retry]');if(!b)return;if(b.hasAttribute('data-cloud-sync'))cloudSaveNow();else if(b.hasAttribute('data-cloud-out'))cloudSignOut();else if(b.hasAttribute('data-cloud-change')){cloudOtpSent=false;cloudError='';cloudRender()}else if(b.hasAttribute('data-cloud-retry')){cloudStarted=false;cloudError='';cloudInit()}});
+
 /* ---------- 線上大廳（room presence）＋作者轉交：沒有寫入權限的同學也能上榜、加好友 ---------- */
 let room=null,PEERS=[],relayDone={},lobbyT=null;
 const pState=p=>{const s=p&&(p.presence??p.state??p.data);return s&&typeof s==='object'?s:null};
@@ -2348,7 +2421,7 @@ if(STAGE){const a=document.createElement('a');a.className='n1seal';a.id='swap';a
   let last=0;a.addEventListener('click',e=>{const now=Date.now();if(now-last<500){last=0;return}last=now;e.preventDefault();toast('再點一下，切換到N1日文單字本')})}
 if(STAGE){const d=document.createElement('div');d.setAttribute('role','note');d.style.cssText='position:sticky;top:0;z-index:50;background:#3a2400;color:#ffd84d;text-align:center;font-size:13px;font-weight:700;padding:6px 10px';d.textContent='🧪 測試版（我的版本）：連著成長系統和 N1。這裡的新功能每天 00:00 自動同步到公開版。';document.body.prepend(d)}
 try{const l=JSON.parse(localStorage.getItem(LSKEY)||'null');if(l&&l.cards)st=norm(l)}catch(e){}
-render();exLoad();setTimeout(autoEx,8000);
+ render();cloudInit();exLoad();setTimeout(autoEx,8000);
 if(nick()&&!st.tutDone)setTimeout(()=>{if(tutI<0&&!st.tutDone)tutStart()},2600);
 // GitHub Pages standalone mode: no Claude SDK, remote database, or room service is initialized.
 }
