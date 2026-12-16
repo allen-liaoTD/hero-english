@@ -301,6 +301,7 @@ body.homev .home .tip{position:absolute;left:0;right:0;bottom:0;padding:8px 12px
 @keyframes plusUp{from{opacity:1;transform:translate(-50%,10px) scale(.7)}to{opacity:0;transform:translate(-50%,-40px) scale(1.2)}}
 .ft .fn{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:13px}.arena{min-height:0;padding-top:6px}
 @media (prefers-reduced-motion:reduce){.ft.lunge .fig,.arena .shot,.ft .plus{animation-duration:.01s}}
+#buildTag{position:fixed;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:90;padding:2px 7px;border-radius:999px;background:rgba(42,26,16,.68);color:#fff;font:11px/1.4 system-ui,sans-serif;pointer-events:none}
 </style>
 </head>
 <body>
@@ -335,7 +336,7 @@ body.homev .home .tip{position:absolute;left:0;right:0;bottom:0;padding:8px 12px
   </nav>
 </header>
 <main id="main"></main>
-<div class="toast" id="toast"></div><div id="pops" aria-live="polite"></div><div id="tutHole" hidden></div><div id="tut" role="dialog" aria-modal="false" aria-labelledby="tutT" hidden></div>
+<div class="toast" id="toast"></div><div id="pops" aria-live="polite"></div><div id="tutHole" hidden></div><div id="tut" role="dialog" aria-modal="false" aria-labelledby="tutT" hidden></div><span id="buildTag" title="頁面版本">v2.1</span>
 <script>
 {
 
@@ -1506,19 +1507,18 @@ function findH(){if(!lbOn)setTimeout(lbWatch,0);if(LBW===null)return '<p class="
 /* 同學改的中文／難度，跟著排行成績卡一起送出（作者在測試版的「同學加的」審核） */
 const sugOut=()=>(st.sugQ||[]).slice(-30).map(x=>[String(x.w).slice(0,40),String(x.p||'').slice(0,10),String(x.z).slice(0,40),Number.isInteger(x.l)?x.l:1,String(x.t||'').slice(0,10)]);
 const sugClean=a=>(Array.isArray(a)?a:[]).slice(-30).filter(r=>Array.isArray(r)&&typeof r[0]==='string'&&typeof r[2]==='string').map(r=>[r[0].slice(0,40),String(r[1]||'').slice(0,10),r[2].slice(0,40),Number.isInteger(r[3])&&r[3]>=0&&r[3]<5?r[3]:1,String(r[4]||'').slice(0,10)]);
-let LBW=null,lbOn=false,lbErr='',lbUid='',lbLast='',lbT=0,lbNo=false;
-function lbWatch(){if(lbOn||!db)return;lbOn=true;const tm=setTimeout(()=>{if(LBW===null){lbErr='世界排行讀取逾時，請稍後再看一次。';if(view==='friends')render()}},10000);
-  db.collection(STAGE?'lbpub':'lb').orderBy('xp','desc').limit(200).onSnapshot(qs=>{clearTimeout(tm);lbErr='';const L=[];for(const d of qs.docs){const c=cleanCard(d.data()||{});if(c&&!HIDE_LB.has(c.id))L.push({...c,key:d.id})}const M=new Map();for(const c of L){const o=M.get(c.id);if(!o||c.xp>o.xp||(c.xp===o.xp&&!c.key.startsWith('c_')))M.set(c.id,c)}LBW=[...M.values()].sort((a,b)=>b.xp-a.xp);if(view==='friends'&&!document.activeElement?.closest?.('#fIn,#fFind'))render()},e=>{clearTimeout(tm);lbErr='讀不到世界排行：'+((e&&(e.code||e.message))||'');if(view==='friends')render()})}
-function lbPush(now){clearTimeout(lbT);if(STAGE||!db||!lbUid||!nick()||lbNo)return;if(!now){lbT=setTimeout(()=>lbPush(true),4000);return}
-  const ref=db.doc('lb/'+lbUid);
-  if((st.lbOff||!st.lbJoin)){if(lbLast!=='off'){lbLast='off';ref.delete().catch(()=>{})}return}
-  const c={...myCard(),d:0,sug:sugOut()},k=JSON.stringify(c);if(k===lbLast)return;lbLast=k;ref.set(c).catch(()=>{lbLast='';lbNo=true;if(view==='friends'&&lbMode==='world')render()})}
+let LBW=null,lbOn=false,lbErr='',lbUid='',lbLast='',lbT=0,lbNo=false,lbChannel=null;
+async function lbLoad(){if(!cloudClient)return;const {data,error}=await cloudClient.from('hero_leaderboard_public').select('nickname,avatar_key,score').order('score',{ascending:false}).limit(200);if(error)throw error;LBW=(data||[]).map(r=>({id:'',key:'',n:String(r.nickname||'玩家').slice(0,12),xp:Math.max(0,Number(r.score)||0),f:'fr0',t:'auto',avatar_key:String(r.avatar_key||'a0')}));lbErr='';if(view==='friends'&&lbMode==='world')render()}
+function lbWatch(){if(lbOn||!cloudClient)return;lbOn=true;lbLoad().catch(e=>{lbErr='讀不到雲端排行：'+(e.message||'請檢查排行榜 SQL');if(view==='friends')render()})}
+function lbPush(now){clearTimeout(lbT);if(STAGE||!cloudClient||!cloudSession||!lbUid||!nick()||lbNo)return;if(!now){lbT=setTimeout(()=>lbPush(true),4000);return}
+  if(st.lbOff||!st.lbJoin){cloudClient.from('hero_leaderboard').delete().eq('user_id',lbUid).then(({error})=>{if(error)lbErr='退出排行失敗：'+error.message});return}
+  const a=st.eq.a||'a0',avatar_key=/^(a0|av\d{1,2}|ahh\d{1,2})$/.test(a)&&a!=='a0'&&ownK('a').includes(a)?a:'a0',c={user_id:lbUid,nickname:String(nick()).slice(0,12),avatar_key,score:Math.max(0,Math.floor(Number(st.xp)||0))},k=JSON.stringify(c);if(k===lbLast)return;lbLast=k;cloudClient.from('hero_leaderboard').upsert(c,{onConflict:'user_id'}).then(({error})=>{if(error){lbLast='';lbNo=true;lbErr='排行榜上傳失敗：'+error.message;if(view==='friends'&&lbMode==='world')render()}})}
 function lbAdd(i){const f=(LBW||[])[i];if(!f||f.id===st.uid)return;return sendReq(f);const had=!!st.friends[f.id];const {key,...c}=f;st.friends={...st.friends,[f.id]:{...c,added:(st.friends[f.id]||{}).added||today()}};save();render();toast(had?`已更新 ${f.n} 的成績`:`已加 ${f.n} 為好友！`)}
 async function lbDel(i){const f=(LBW||[])[i];if(!f||!isOwner)return;const ak='lbd'+f.key;if(arm!==ak){arm=ak;render();setTimeout(()=>{if(arm===ak){arm='';render()}},4000);return}arm='';
   try{await db.doc('lb/'+f.key).delete();toast('已從世界排行移除 '+f.n)}catch(e){toast('移除失敗：'+((e&&(e.code||e.message))||''))}}
-function vWorld(){if(!db)return `<div class="banner">排行榜與帳號同步將在後續階段接上；目前進度只存在這台裝置。</div>`;if(!lbOn)setTimeout(lbWatch,0);
+function vWorld(){if(!cloudClient)return `<div class="banner">排行榜服務尚未初始化，請重新載入頁面。</div>`;if(!lbOn)setTimeout(lbWatch,0);
   const opt=STAGE?`<div class="banner">🧪 測試版顯示的是<b>公開版</b>的世界排行，每天 00:00 更新一次；你在測試版的成績不會上榜。</div>`:`<label style="display:flex;gap:8px;align-items:flex-start;margin:8px 0;font-size:14px"><input type="checkbox" id="lbOpt" style="width:20px;height:20px;flex:none"${(st.lbOff||!st.lbJoin)?'':' checked'}><span>參加世界排行${st.lbGift?'':'（第一次勾選送 💎50）'}</span></label>`;
-  if(lbNo&&!(st.lbOff||!st.lbJoin))return opt+`<div class="banner">你可以看排行，但這個連結目前沒有開放上傳成績，所以你暫時不會上榜。（作者需要在分享設定開放「可互動」權限）</div>`+(lbErr?`<div class="banner">${esc(lbErr)}</div>`:'')+vWorldList();
+  if(lbNo&&!(st.lbOff||!st.lbJoin))return opt+(lbErr?`<div class="banner">${esc(lbErr)}</div>`:'')+vWorldList();
   if(lbErr)return opt+`<div class="banner">${esc(lbErr)}</div>`;return opt+vWorldList()}
 /* 世界排行的 NPC：200 位電腦角色，等級不高、每天慢慢成長，用角色當頭像，名字旁標示「NPC」，不能加好友 */
 let NPCL=null,NPCD='';
@@ -1528,14 +1528,11 @@ function npcList(){const t=today();if(NPCL&&NPCD===t)return NPCL;NPCD=t;
   NPCL=Array.from({length:200},(_,i)=>{const nm=rnd()<.25?E[Math.floor(rnd()*E.length)]+(rnd()<.5?'':Math.floor(rnd()*99)):F[Math.floor(rnd()*F.length)]+G[Math.floor(rnd()*G.length)]+G[Math.floor(rnd()*G.length)];
     const base=Math.floor(Math.pow(rnd(),2.2)*2600)+20,rate=Math.floor(rnd()*35)+3,xp=base+d0*rate;
     return {id:'npc'+i,n:nm.slice(0,12),xp,ln:Math.floor(xp/6),sk:1+Math.floor(rnd()*20),f:['fr0','fr0','fr0','fr1','fr2'][Math.floor(rnd()*5)],t:'auto',npc:1,h:hs[Math.floor(rnd()*hs.length)]}});return NPCL}
-function vWorldList(){if(LBW===null)return '<p class="note">讀取世界排行中…</p>';
-  const L=[...LBW,...npcList()].sort((a,b)=>b.xp-a.xp).slice(0,250),mi=L.findIndex(f=>f.id===st.uid);
-  return `<p class="note">所有玩家依經驗值排名。<b>點頭像就能送出好友申請</b>，對方在信箱按「同意」後就會變成好友。${(st.lbOff||!st.lbJoin)?'你目前沒有參加。':mi>=0?`你是第 <b>${mi+1}</b> 名。`:'你在 200 名外，或成績還在上傳中。'}</p>
+function vWorldList(){if(LBW===null)return `<p class="note">${esc(lbErr||'讀取雲端排行中…')}</p>`;
+  const L=LBW.slice().sort((a,b)=>b.xp-a.xp).slice(0,250),mi=L.findIndex(f=>f.id===lbUid);
+  return `<p class="note">${(st.lbOff||!st.lbJoin)?'你目前沒有參加。':mi>=0?`你是第 <b>${mi+1}</b> 名。`:'登入並勾選參加排行即可上榜。'}頭像、暱稱與分數會公開顯示。</p><div class="banner">休閒排行榜，分數由遊戲端上傳，可能被修改；不具防作弊或競賽驗證效力。請勿使用真名。</div>
   ${L.length?'':'<p class="note">還沒有人上榜，背幾個字你就是第一名！</p>'}
-  <table>${L.map((f,i)=>{const me=f.id===st.uid,fr=!!st.friends[f.id];return `<tr${me?' class="meRow"':''}><td style="width:2.4em;font-weight:800">${i<3?['🥇','🥈','🥉'][i]:i+1}</td>
-   <td style="width:52px">${f.npc?`<span class="avb"><span class="mini ${frCls(f.f)}"><span class="pic" style="background:${avBg('ah'+f.h)}">${avInner('ah'+f.h)}</span></span></span>`:`<button type="button" class="avb" data-lbf="${LBW.indexOf(f)}" aria-label="${me?'這是你':fr?esc(f.n)+' 已是好友':reqOut(f.key)?'已送出申請給 '+esc(f.n):'向 '+esc(f.n)+' 送出好友申請'}"${me?' disabled':''}><span class="mini ${frCls(f.f)}"><span class="pic"${me&&st.av?` style="background-image:url('${st.av}')"`:''}>${me&&st.av?'':esc([...f.n][0]||'？')}</span></span>${me?'':`<span class="avp">${fr?'✓':reqOut(f.key)?'…':'＋'}</span>`}</button>`}</td>
-   <td><b>${esc(f.n)}</b>${f.npc?'':me?'（我）':fr?' <span class="note">好友</span>':''} <span class="ttl">${esc(titleName(f.t,f.xp))}</span><br><span class="note">Lv${level(f.xp)}・已學 ${f.ln}・連續 ${f.sk} 天</span></td>
-   <td class="n">${f.xp} XP${isOwner&&!STAGE&&!me&&!f.npc?`<br><button type="button" data-lbd="${LBW.indexOf(f)}" style="min-height:30px;padding:0 8px;font-size:12px">${arm==='lbd'+f.key?'確定移除':'移除'}</button>`:''}</td></tr>`}).join('')}</table>`}
+  <table>${L.map((f,i)=>{const me=f.id===lbUid,k=f.avatar_key||(f.npc?'ah'+f.h:'a0'),pic=avInner(k),bg=avBg(k);return `<tr${me?' class="meRow"':''}><td style="width:2.4em;font-weight:800">${i<3?['🥇','🥈','🥉'][i]:i+1}</td><td style="width:52px"><span class="mini ${frCls(f.f)}"><span class="pic" style="${bg?`background:${bg}`:''}">${pic||esc([...f.n][0]||'？')}</span></span></td><td><b>${esc(f.n)}</b>${me?'（我）':''}</td><td class="n">${f.xp} XP</td></tr>`}).join('')}</table>`}
 function vFriends(){const ws=weekStart(),me={...myCard(),me:1},W=new Map((LBW||[]).map(f=>[f.id,f])),L0=[me,...Object.values(st.friends).map(f=>{const w=W.get(f.id);return w&&(w.at||'')>=(f.at||'')?{...f,...w}:f})];
   const val=f=>lbMode==='week'?(f.ws===ws?f.wk||0:0):f.xp,L=L0.sort((a,b)=>val(b)-val(a));
   const pin=FRQ_IN.filter(x=>x.st==='wait').length;
@@ -1901,7 +1898,7 @@ function accSt(){if(STAGE)return '測試版的進度存在這個網頁的雲端�
 /* ---------- Supabase：公開版跨裝置存檔（前端只使用 publishable key） ---------- */
 const CLOUD_URL='https://rhlgufsaeymadzdczmns.supabase.co';
 const CLOUD_KEY='sb_publishable_WEitiM-WiYmw72wULbiUjA_dnVGbsXN';
-let welcomeAuthOpen=false,cloudClient=null,cloudSession=null,cloudLoading=true,cloudReady=false,cloudBusy=false,cloudOtpSent=false,cloudEmail='',cloudError='',cloudMessage='',cloudSavedAt='',cloudRevision=0,cloudLoadedUser='',cloudTimer=null,cloudStarted=false,cloudChangeSeq=0;
+let welcomeAuthOpen=false,cloudClient=null,cloudSession=null,cloudLoading=true,cloudReady=false,cloudBusy=false,cloudOtpSent=false,cloudEmail='',cloudError='',cloudMessage='',cloudSavedAt='',cloudRevision=0,cloudLoadedUser='',cloudTimer=null,cloudStarted=false,cloudChangeSeq=0,cloudChannel=null,cloudChannelUser='',cloudRetry=0;
 const cloudSame=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 function cloudData(s){const d=norm(s);delete d.email;return d}
 function cloudMergeValue(a,b,key){
@@ -1933,9 +1930,9 @@ function cloudMergeState(remote,local,options={}){
 function cloudUi(){
   if(cloudLoading&&!cloudClient)return '<div class="banner">正在準備安全的雲端登入…</div>';
   if(cloudError&&!cloudClient)return `<div class="banner err">${esc(cloudError)}<br>遊戲仍可離線使用，進度會先保存在這台裝置。</div>`;
-  if(cloudSession){const who=cloudSession.user&&cloudSession.user.email||'已登入';return `<div class="banner"><b>已登入 ${esc(who)}</b><br>${cloudLoading?'正在讀取並合併存檔…':cloudBusy?'正在同步…':cloudMessage?esc(cloudMessage):cloudReady?'雲端存檔已連線。': '正在準備你的雲端存檔。'}${cloudSavedAt&&!cloudLoading?`<br><span class="note">上次同步：${esc(new Date(cloudSavedAt).toLocaleString('zh-TW'))}・版本 ${cloudRevision}</span>`:''}${cloudError?`<br><span class="note">${esc(cloudError)}</span>`:''}</div><div class="row"><button type="button" class="pri" data-cloud-sync${cloudBusy||cloudLoading?' disabled':''}>${cloudBusy?'同步中…':'立即同步'}</button><button type="button" data-cloud-out${cloudBusy?' disabled':''}>登出（保留本機存檔）</button></div>`}
+  if(cloudSession){const who=cloudSession.user&&cloudSession.user.email||'已登入';return `<div class="banner"><b>已登入 ${esc(who)}</b><br>${cloudLoading?'正在讀取並合併存檔…':cloudBusy?'正在同步…':cloudMessage?esc(cloudMessage):cloudReady?'雲端存檔已連線，自動同步中。': '正在準備你的雲端存檔。'}${cloudSavedAt&&!cloudLoading?`<br><span class="note">上次同步：${esc(new Date(cloudSavedAt).toLocaleString('zh-TW'))}・版本 ${cloudRevision}</span>`:''}${cloudError?`<br><span class="note">${esc(cloudError)}</span>`:''}</div><div class="row"><button type="button" data-cloud-out${cloudBusy?' disabled':''}>登出（保留本機存檔）</button></div>`}
   if(!cloudClient)return `<div class="banner">目前無法連線到登入服務。遊戲仍可離線使用，進度會保存在這台裝置。${cloudError?`<br>${esc(cloudError)}`:''}</div><button type="button" data-cloud-retry>重新連線</button>`;
-  if(cloudOtpSent)return `<div class="banner">登入信已寄到 <b>${esc(cloudEmail)}</b>。若信件有 6 位數驗證碼，請輸入；若是登入連結，直接點連結回到遊戲就會登入。第一次登入會自動建立帳號。</div><form id="cloudVerifyForm" class="row"><input id="cloudOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="8" aria-label="電子郵件驗證碼" placeholder="6 位數驗證碼（若信件有）"><button type="submit" class="pri"${cloudBusy?' disabled':''}>${cloudBusy?'驗證中…':'驗證並登入'}</button><button type="button" data-cloud-change>改用其他電子郵件</button></form>${cloudError?`<p class="note" style="color:var(--bad)">${esc(cloudError)}</p>`:''}`;
+  if(cloudOtpSent)return `<div class="banner">登入信已寄到 <b>${esc(cloudEmail)}</b>。請輸入信件中的 8 位數驗證碼；若收到登入連結，直接點連結回到遊戲就會登入。第一次登入會自動建立帳號。</div><form id="cloudVerifyForm" class="row"><input id="cloudOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="8" aria-label="電子郵件驗證碼" placeholder="8 位數驗證碼"><button type="submit" class="pri"${cloudBusy?' disabled':''}>${cloudBusy?'驗證中…':'驗證並登入'}</button><button type="button" data-cloud-change>改用其他電子郵件</button></form>${cloudError?`<p class="note" style="color:var(--bad)">${esc(cloudError)}</p>`:''}`;
   return `<form id="cloudSendForm"><label for="cloudEmail" class="note">電子郵件地址</label><div class="row"><input id="cloudEmail" type="email" autocomplete="email" maxlength="254" required placeholder="name@example.com" value="${esc(cloudEmail)}" style="flex:1 1 200px"><button type="submit" class="pri"${cloudBusy?' disabled':''}>${cloudBusy?'寄送中…':'寄登入信'}</button></div></form><p class="note">登入信可能包含驗證碼或登入連結；用連結登入時，請確認 Supabase 已允許此遊戲網址作為回跳網址。</p>${cloudError?`<p class="note" style="color:var(--bad)">${esc(cloudError)}</p>`:''}`
 }
 function cloudRender(){if(view==='me'||(view==='home'&&!nick()&&welcomeAuthOpen))render()}
@@ -1953,21 +1950,22 @@ async function cloudSaveNow(){if(!cloudClient||!cloudSession||!cloudReady||cloud
     const updated=await cloudClient.from('game_saves').update({state:out,revision:cloudRevision+1,updated_at:new Date().toISOString()}).eq('user_id',uid).eq('revision',cloudRevision).select('revision,updated_at').maybeSingle();if(updated.error)throw updated.error;if(!updated.data)continue;
     cloudRevision=Number(updated.data.revision);cloudSavedAt=updated.data.updated_at||new Date().toISOString();cloudMessage='已同步最新進度。';done=true;break
   }
-  if(!done)throw new Error('另一台裝置正在同時存檔，請稍後再按「立即同步」。');
-  cloudReady=true;cloudError='';
-  }catch(e){cloudError=e.message||'雲端同步失敗；本機進度仍已保留。'}finally{cloudBusy=false;if(cloudReady&&cloudChangeSeq>startedAtSeq){clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>cloudSaveNow(),300)}cloudRender()}}
+  if(!done)throw new Error('另一台裝置正在同時存檔，遊戲會自動重試；本機進度已保留。');
+  cloudReady=true;cloudError='';cloudRetry=0;
+  }catch(e){cloudError=e.message||'雲端同步失敗；本機進度仍已保留。';cloudRetry++;clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>cloudSaveNow(),Math.min(30000,1000*2**Math.min(cloudRetry,5)))}finally{cloudBusy=false;if(cloudReady&&cloudChangeSeq>startedAtSeq){clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>cloudSaveNow(),300)}cloudRender()}}
+function cloudWatch(uid){if(!cloudClient||!uid||cloudChannelUser===uid)return;if(cloudChannel)cloudClient.removeChannel(cloudChannel);cloudChannelUser=uid;cloudChannel=cloudClient.channel('game-save-'+uid).on('postgres_changes',{event:'*',schema:'public',table:'game_saves',filter:'user_id=eq.'+uid},()=>{if(cloudReady&&!cloudBusy){clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>cloudSaveNow(),350)}}).subscribe()}
 async function cloudBootstrap(session){const uid=session&&session.user&&session.user.id;if(!cloudClient||!uid||cloudLoadedUser===uid)return;cloudLoadedUser=uid;cloudLoading=true;cloudReady=false;cloudError='';cloudMessage='正在讀取存檔…';cloudRender();
   try{const {data:row,error}=await cloudClient.from('game_saves').select('state,revision,updated_at').eq('user_id',uid).maybeSingle();if(error)throw error;
-    if(row){const remote=norm(row.state),local=norm(st),merged=cloudMergeState(remote,local,{preferRemoteProfile:true}),changed=!cloudSame(cloudData(remote),cloudData(merged));st=merged;saveLocal();cloudRevision=Number(row.revision||1);cloudSavedAt=row.updated_at||'';cloudMessage=changed?'已合併這台裝置與帳號中的進度。':'已讀取雲端進度。';cloudReady=true;cloudLoading=false;cloudRender();if(changed)await cloudSaveNow()}
-    else{cloudMessage='尚無雲端存檔，正在備份這台裝置的訪客進度。';cloudReady=true;cloudLoading=false;cloudRender();await cloudSaveNow()}
+    if(row){const remote=norm(row.state),local=norm(st),merged=cloudMergeState(remote,local,{preferRemoteProfile:true}),changed=!cloudSame(cloudData(remote),cloudData(merged));st=merged;saveLocal();cloudRevision=Number(row.revision||1);cloudSavedAt=row.updated_at||'';cloudMessage=changed?'已合併這台裝置與帳號中的進度。':'已讀取雲端進度。';cloudReady=true;cloudLoading=false;if(view==='home'&&welcomeAuthOpen&&nick()){welcomeAuthOpen=false;view='today';cloudMessage='登入成功，已載入你的進度。'}cloudWatch(uid);cloudRender();lbPush();if(changed)await cloudSaveNow()}
+    else{cloudMessage='尚無雲端存檔，正在備份這台裝置的訪客進度。';cloudReady=true;cloudLoading=false;if(view==='home'&&welcomeAuthOpen&&nick()){welcomeAuthOpen=false;view='today'}cloudWatch(uid);cloudRender();lbPush();await cloudSaveNow()}
   }catch(e){cloudLoading=false;cloudReady=false;cloudError=e.message||'讀取雲端存檔失敗；本機進度沒有變更。';cloudRender()}}
-function cloudSetSession(session){cloudSession=session||null;if(!cloudSession){cloudLoadedUser='';cloudReady=false;cloudLoading=false;cloudBusy=false;cloudRevision=0;cloudSavedAt='';if(view==='me')cloudRender();return}
-  cloudEmail=cloudSession.user&&cloudSession.user.email||cloudEmail;const uid=cloudSession.user&&cloudSession.user.id;if(uid&&uid!==cloudLoadedUser)setTimeout(()=>cloudBootstrap(cloudSession),0);else if(view==='me')cloudRender()}
+function cloudSetSession(session){cloudSession=session||null;if(!cloudSession){clearTimeout(cloudTimer);lbUid='';if(cloudChannel){cloudClient&&cloudClient.removeChannel(cloudChannel);cloudChannel=null}cloudChannelUser='';cloudLoadedUser='';cloudReady=false;cloudLoading=false;cloudBusy=false;cloudRevision=0;cloudSavedAt='';if(view==='me'||(view==='home'&&welcomeAuthOpen))cloudRender();return}
+  cloudEmail=cloudSession.user&&cloudSession.user.email||cloudEmail;const uid=cloudSession.user&&cloudSession.user.id;lbUid=uid||'';if(uid&&uid!==cloudLoadedUser)setTimeout(()=>cloudBootstrap(cloudSession),0);else if(view==='me')cloudRender();if(cloudReady)lbPush()}
 async function cloudInit(){if(cloudStarted||STAGE)return;cloudStarted=true;cloudLoading=true;cloudRender();try{
     if(!window.supabase||!window.supabase.createClient){const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.crossOrigin='anonymous';await new Promise((resolve,reject)=>{s.onload=resolve;s.onerror=()=>reject(new Error('登入程式載入失敗，請檢查網路後重試。'));document.head.appendChild(s)})}
     if(!window.supabase||!window.supabase.createClient)throw new Error('登入程式無法啟動。');
     cloudClient=window.supabase.createClient(CLOUD_URL,CLOUD_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-    cloudClient.auth.onAuthStateChange((_event,session)=>cloudSetSession(session));const {data,error}=await cloudClient.auth.getSession();if(error)throw error;cloudLoading=false;cloudSetSession(data.session);if(!data.session)cloudRender()
+    cloudClient.auth.onAuthStateChange((_event,session)=>cloudSetSession(session));const {data,error}=await cloudClient.auth.getSession();if(error)throw error;cloudLoading=false;cloudSetSession(data.session);if(!data.session)cloudRender();if(view==='friends'&&lbMode==='world'){lbWatch();render()}
   }catch(e){cloudLoading=false;cloudError=e.message||'雲端登入初始化失敗。';cloudRender()}}
 document.addEventListener('submit',e=>{if(e.target&&e.target.id==='cloudSendForm'){e.preventDefault();cloudSendCode()}else if(e.target&&e.target.id==='cloudVerifyForm'){e.preventDefault();cloudVerifyCode()}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-cloud-sync],[data-cloud-out],[data-cloud-change],[data-cloud-retry]');if(!b)return;if(b.hasAttribute('data-cloud-sync'))cloudSaveNow();else if(b.hasAttribute('data-cloud-out'))cloudSignOut();else if(b.hasAttribute('data-cloud-change')){cloudOtpSent=false;cloudError='';cloudRender()}else if(b.hasAttribute('data-cloud-retry')){cloudStarted=false;cloudError='';cloudInit()}});
@@ -1996,6 +1994,9 @@ function queueClean(){let ch=0;const outK=new Set(FRQ_OUT.map(x=>x.to)),doneK=ne
 
 /* ---------- 對戰（room.join(房間代碼)，只用 presence） ---------- */
 let BT=null;
+const battleChannelName=code=>'hero-english:battle:'+String(code).replace(/[^A-Z0-9]/gi,'').slice(0,32);
+function battlePresenceList(ch){const all=ch.presenceState(),out=[];for(const [key,items] of Object.entries(all||{}))for(const item of items||[])out.push({...item,you:!!(cloudSession&&key===cloudSession.user.id)});return out}
+function battleWaitSubscribed(ch){return new Promise((resolve,reject)=>{let done=false;const timer=setTimeout(()=>{if(!done){done=true;reject(new Error('Realtime 連線逾時'))}},12000);ch.subscribe(status=>{if(done)return;if(status==='SUBSCRIBED'){done=true;clearTimeout(timer);resolve(ch)}else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED'){done=true;clearTimeout(timer);reject(new Error('Realtime '+status))}})})}
 const KREV=20,KINV=3000,KRVW=10000,BMAX=100,BATK=10,BMISS=5,BHEAL=15,BDEF=.6,BHN=3,BCD=3000,BEXE=.1,BLOW=30,BLS=5000;
 /* 角色被動：最大血量、藥水量、攻擊加成、防禦、免死 */
 const hmx=h=>h==='h1'?120:BMAX,hheal=h=>h==='h0'?20:BHEAL,myH=()=>heroOK(st.eq.h),oppH=()=>{const o=BT&&BT.opp;return o&&o.h?o.h:(BT&&BT.bot&&!(o&&o.ai)?'h7':'h0')};
@@ -2015,23 +2016,19 @@ function potPass(h,who){const me=who==='me',nm=me?'':BT.opp.n,S=me?BT:BT.opp;
   if(h==='h6'){if(me){fxTo('frz');BT.log.unshift('❄️ 冰凍對手：他下一題答了也不算')}else fxMe('frz',nm)}}
 function btNew(code){return {code,r:null,hp:hmx(heroOK(st.eq.h)),ef:{},mode:'atk',dmg:0,seen:0,opp:null,q:null,picked:null,over:'',log:[],combo:0,started:false,rew:0}}
 async function btJoin(code){code=String(code||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);if(code.length<4){toast('房間代碼要 4–8 個英文或數字');return}
-  const base=null;if(!base||!base.join){toast('多人房間尚未接上後端；第一階段先使用單人學習與本機進度。');return}
+  if(!cloudClient||!cloudSession){toast('真人對戰需要先登入帳號；也可以直接選下方機器人對戰。');welcomeAuthOpen=true;go('home');return}
   if(BT&&BT.r&&BT.r.leave)try{BT.r.leave()}catch(e){}
-  BT=btNew(code);if(mmNext){BT.mm=true;mmNext=false}try{BT.r=await Promise.resolve(base.join('battle-'+code));BT.r.onPeers(btPeers);btSend();btNextQ();render()}catch(e){BT=null;toast('進不了房間：'+((e&&(e.code||e.message))||''))}}
-function btLeave(){mmStop();if(BT&&BT.r&&BT.r.leave)try{BT.r.leave()}catch(e){}if(BT&&BT.tm)clearTimeout(BT.tm);BT=null;render()}
+  BT=btNew(code);if(mmNext){BT.mm=true;mmNext=false}try{const ch=cloudClient.channel(battleChannelName(code),{config:{private:true,presence:{key:cloudSession.user.id}}});BT.r={ch,leave:()=>cloudClient.removeChannel(ch)};ch.on('presence',{event:'sync'},()=>{if(BT&&BT.r&&BT.r.ch===ch)btPeers(battlePresenceList(ch))});await battleWaitSubscribed(ch);if(!BT||BT.r.ch!==ch){cloudClient.removeChannel(ch);return}btNextQ();await ch.track({v:1,n:nick(),f:st.eq.f,h:heroOK(st.eq.h),b:BGS[st.eq.b]?st.eq.b:'b0',lv:level(st.xp),hp:BT.hp,mx:hmx(myH()),mode:BT.mode,dmg:0,ex:0,over:''});btPeers(battlePresenceList(ch));render()}catch(e){if(BT&&BT.r&&BT.r.ch)cloudClient.removeChannel(BT.r.ch);BT=null;toast('連線失敗：請確認已執行 Realtime SQL 並登入；'+((e&&(e.code||e.message))||''))}}
+function btLeave(){mmStop();if(BT&&BT.r){try{BT.r.ch&&BT.r.ch.untrack()}catch(e){}try{BT.r.leave&&BT.r.leave()}catch(e){}}if(BT&&BT.tm)clearTimeout(BT.tm);BT=null;render()}
 const BOT={easy:['簡單',6000,10],hard:['困難',3500,15],xhard:['極難',2500,20],hell:['地獄',1800,25]},BOTACC=.8;
 /* 隨機配對：先在配對房間等 10 秒，有同學就一起進同一個對戰房；沒有就配一位 AI 對手（名字、角色、頭像隨機，但會標示「AI」） */
 const AIN=['小安','阿哲','Mina','柏宇','子晴','Kevin','品妤','冠廷','Yuki','宥辰','思妤','承恩','Amy','家豪','欣怡','Leo','詠晴','睿哲','Ruby','奕廷','佳穎','Ken','雅筑','宇翔','Nina','俊傑','芷晴','Ian','于婷','昱翔'];
 let MM=null,mmNext=false;
 const mmHash=t=>{let h=2166136261;for(const c of t)h=Math.imul(h^c.charCodeAt(0),16777619);return (h>>>0).toString(36).toUpperCase().slice(0,6)};
-async function mmStart(){if(wFull()){toast(`錯題本滿了（${wCnt()} / ${wCap()}），先克服錯題才能對戰`);go('battle');return}if(BT)btLeave();mmStop();MM={t0:Date.now(),sec:0};lobbyPush();go('battle');let base=null;try{base=await Promise.resolve(null)}catch(e){}
-  MM&&(MM.tk=setInterval(()=>{if(!MM)return;MM.sec=Math.floor((Date.now()-MM.t0)/1000);if(MM.sec>=45){mmStop();btAiMatch()}else{const e=document.getElementById('mmSec');if(e)e.textContent=MM.sec;else if(view==='battle')render()}},1000));
-  if(!MM||!base||!base.join)return;
-  try{const r=await Promise.resolve(base.join('battle-match'));if(!MM){try{r.leave&&r.leave()}catch(e){}return}MM.r=r;
-    r.onPeers(L=>{if(!MM)return;const o=(Array.isArray(L)?L:[]).filter(p=>!pYou(p)).map(pState).filter(x=>x&&x.mm===1&&typeof x.id==='string'&&x.id!==st.uid).sort((a,b)=>(a.ts||0)-(b.ts||0)||(a.id<b.id?-1:1))[0];
-      if(o){const code='M'+mmHash([st.uid,o.id].sort().join('|'));mmStop();mmNext=true;btJoin(code).then(()=>{if(BT){setTimeout(()=>{if(BT&&BT.mm&&!BT.opp){btLeave();btAiMatch()}},10000)}})}});
-    r.presence({v:2,mm:1,id:st.uid,ts:MM.t0})}catch(e){}}
-function mmStop(){if(!MM)return;clearInterval(MM.tk);try{MM.r&&MM.r.leave&&MM.r.leave()}catch(e){}MM=null;lobbyPush()}
+async function mmStart(){if(wFull()){toast(`錯題本滿了（${wCnt()} / ${wCap()}），先克服錯題才能對戰`);go('battle');return}if(BT)btLeave();mmStop();if(!cloudClient||!cloudSession){toast('隨機真人配對需要先登入；登入後可配對，未登入仍可選機器人。');welcomeAuthOpen=true;go('home');return}MM={t0:Date.now(),sec:0};lobbyPush();go('battle');MM.tk=setInterval(()=>{if(!MM)return;MM.sec=Math.floor((Date.now()-MM.t0)/1000);if(MM.sec>=45){mmStop();btAiMatch()}else{const e=document.getElementById('mmSec');if(e)e.textContent=MM.sec;else if(view==='battle')render()}},1000);
+  try{const ch=cloudClient.channel('hero-english:matchmaking',{config:{private:true,presence:{key:cloudSession.user.id}}});MM.r={ch,leave:()=>cloudClient.removeChannel(ch)};ch.on('presence',{event:'sync'},()=>{if(!MM||MM.r.ch!==ch)return;const byId=new Map();for(const [key,items] of Object.entries(ch.presenceState()||{}))for(const p of items||[])if(p&&p.mm===1){const old=byId.get(key);if(!old||(p.ts||0)<(old.ts||0))byId.set(key,{...p,id:key})}const players=[...byId.values()].sort((a,b)=>(a.ts||0)-(b.ts||0)||(a.id<b.id?-1:1));if(players.length>=2&&players.slice(0,2).some(p=>p.id===cloudSession.user.id)&&!MM.matching){const pair=players.slice(0,2).map(p=>p.id),code='M'+mmHash(pair.slice().sort().join('|'));MM.matching=true;mmNext=true;btJoin(code).then(()=>{if(BT&&BT.r&&MM)mmStop();else if(MM)MM.matching=false;if(BT&&BT.mm)setTimeout(()=>{if(BT&&BT.mm&&!BT.opp&&!BT.over){btLeave();btAiMatch()}},12000)})}});await battleWaitSubscribed(ch);if(!MM||MM.r.ch!==ch){cloudClient.removeChannel(ch);return}await ch.track({v:1,mm:1,ts:MM.t0});}catch(e){if(MM){mmStop();toast('真人配對連線失敗：'+(e.message||'請檢查 Realtime SQL'))}}
+}
+function mmStop(){if(!MM)return;clearInterval(MM.tk);try{MM.r&&MM.r.ch&&MM.r.ch.untrack()}catch(e){}try{MM.r&&MM.r.leave&&MM.r.leave()}catch(e){}MM=null;lobbyPush()}
 function btAiMatch(){const ks=['easy','easy','hard','hard','xhard','hell'],k=ks[Math.floor(Math.random()*ks.length)],hs=Object.keys(HEROES).filter(h=>h!=='h7'),h=hs[Math.floor(Math.random()*hs.length)];
   const lv={easy:[2,6],hard:[5,10],xhard:[8,13],hell:[11,16]}[k];btBot(k);if(!BT)return;BT.opp={...BT.opp,n:AIN[Math.floor(Math.random()*AIN.length)],h,ai:1,lv:lv[0]+Math.floor(Math.random()*(lv[1]-lv[0]+1)),f:['fr0','fr0','fr1','fr2'][Math.floor(Math.random()*4)]};BT.opp.hp=hmx(h);render()}
 function btBot(k){if(!BOT[k])return;if(BT)btLeave();const [nm,ms]=BOT[k];BT=btNew('AI');BT.bot=k;BT.opp={n:'🤖 '+nm+'機器人',f:k==='hell'?'fr2':k==='hard'?'fr1':'fr0',lv:k==='hell'?30:k==='hard'?15:5,hp:BMAX,mode:'atk',ef:{}};BT.started=true;btNextQ();botLoop();go('battle')}
@@ -2050,7 +2047,7 @@ function botAct(){if(!BT||!BT.bot||BT.over)return;const o=BT.opp,oh=oppH(),E=o.e
     else{o.combo=0;hurt(o,oh,BMISS,'opp');BT.log.unshift(`😵 ${o.n} 答錯，自己 −${BMISS}`)}}
   o.mode=o.hp<=BLOW?'def':'atk';
   BT.log=BT.log.slice(0,6);if(BT.hp<=0)btEnd('lose');else if(o.hp<=0)btEnd('win');if(view==='battle')render()}
-function btSend(){if(!BT||!BT.r)return;btAuto();const o={v:1,n:nick(),f:st.eq.f,h:heroOK(st.eq.h),b:BGS[st.eq.b]?st.eq.b:'b0',lv:level(st.xp),hp:BT.hp,mx:hmx(myH()),mode:BT.mode,dmg:BT.dmg,ex:BT.exn||0,ls:BT.ls>Date.now()?1:0,fz:BT.ef&&BT.ef.frz?1:0,fx:BT.fxo||[],over:BT.over},j=JSON.stringify(o);if(j===BT.sent)return;BT.sent=j;setTimeout(()=>{try{BT&&BT.r&&BT.r.presence(o)}catch(e){}},0)}
+function btSend(){if(!BT||!BT.r||!BT.r.ch)return;btAuto();const o={v:1,n:nick(),f:st.eq.f,h:heroOK(st.eq.h),b:BGS[st.eq.b]?st.eq.b:'b0',lv:level(st.xp),hp:BT.hp,mx:hmx(myH()),mode:BT.mode,dmg:BT.dmg,ex:BT.exn||0,ls:BT.ls>Date.now()?1:0,fz:BT.ef&&BT.ef.frz?1:0,fx:BT.fxo||[],over:BT.over},j=JSON.stringify(o);if(j===BT.sent)return;BT.sent=j;setTimeout(()=>{try{BT&&BT.r&&BT.r.ch.track(o)}catch(e){}},0)}
 function btPeers(L){if(!BT)return;const o=(Array.isArray(L)?L:[]).filter(p=>!pYou(p)).map(pState).filter(s=>s&&s.v===1&&typeof s.dmg==='number')[0]||null;
   if(o){const on=String(o.n||'對手').slice(0,12),d=Math.max(0,Math.min(1000,o.dmg))-BT.seen,exe=(+o.ex||0)>(BT.exSeen||0);BT.exSeen=Math.max(BT.exSeen||0,+o.ex||0);
     if(d>0&&!BT.over){const [d2,msg]=defend(BT,myH(),d);btFx('atk','opp');if(d2>0){hurt(BT,myH(),d2,'me');BT.log.unshift(exe?`👑 ${on} 斬殺！你被直接擊倒`:`💥 ${on} 打中你 −${d2}`);if(exe)btExe('opp')}else BT.log.unshift(msg)}BT.seen=Math.max(BT.seen,Math.min(1000,o.dmg));
@@ -2059,7 +2056,7 @@ function btPeers(L){if(!BT)return;const o=(Array.isArray(L)?L:[]).filter(p=>!pYo
   else BT.opp=null;
   BT.log=BT.log.slice(0,6);if(!BT.over&&BT.hp<=0)btEnd('lose');else if(!BT.over&&BT.opp&&BT.opp.hp<=0&&BT.started)btEnd('win');
   btSend();if(view==='battle')render()}
-function btEnd(r){if(BT.over)return;BT.over=r;try{st.btHist=[{t:(()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`})(),n:String(BT.opp?BT.opp.n:'？').slice(0,14),r,k:btKind(),h:BT.opp&&BT.opp.h||(BT.bot?'h7':''),hp:BT.hp},...(st.btHist||[])].slice(0,10)}catch(e){}if(BT.tm)clearTimeout(BT.tm);BT.log.unshift(r==='win'?'🏆 你贏了！':'💀 你輸了…');const x=r==='win'?(BT.bot?BOT[BT.bot][2]:15):5;gain(x,'battle');BT.rew=x;pop(r==='win'?'🏆':'⚔️',r==='win'?`對戰勝利 +${x} XP`:`對戰結束 +${x} XP`,'');btSend()}
+function btEnd(r){if(BT.over)return;BT.over=r;battleSound(r==='win'?'win':'lose');try{st.btHist=[{t:(()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`})(),n:String(BT.opp?BT.opp.n:'？').slice(0,14),r,k:btKind(),h:BT.opp&&BT.opp.h||(BT.bot?'h7':''),hp:BT.hp},...(st.btHist||[])].slice(0,10)}catch(e){}if(BT.tm)clearTimeout(BT.tm);BT.log.unshift(r==='win'?'🏆 你贏了！':'💀 你輸了…');const x=r==='win'?(BT.bot?BOT[BT.bot][2]:15):5;gain(x,'battle');BT.rew=x;pop(r==='win'?'🏆':'⚔️',r==='win'?`對戰勝利 +${x} XP`:`對戰結束 +${x} XP`,'');btSend()}
 function btNextQ(){let pool=all().filter(inRng),src=pool.length>=8?pool:all(),hell=false;
   if(BT.ef&&BT.ef.hell){BT.ef.hell=0;let h=[];for(const t of [4,3,2]){h=all().filter(x=>lvOf(x)>=t);if(h.length>=8)break}if(h.length>=4){src=h;hell=true}}
   const x=src[Math.floor(Math.random()*src.length)];BT.q=x?{...makeQ(x,src),pos:x.pos,hell}:null;BT.picked=null;if(BT.elimNext&&BT.q){BT.elimNext=0;btElim()}if(BT.q&&!(BT.ef&&BT.ef.cov>Date.now()))setTimeout(()=>{try{if(BT&&BT.q&&!BT.over)speak(BT.q.w)}catch(e){}},150)}
@@ -2132,7 +2129,8 @@ const WSCEP=`<rect x="94" y="40" width="6" height="68" rx="3" fill="#d69e2e" str
 const WTRI=`<rect x="94" y="30" width="5" height="76" rx="2" fill="#f6c453" stroke="#8a6d1d"/><path d="M86 36v-14M96.5 31v-16M107 36v-14M86 36q10.5 9 21 0" stroke="#f6c453" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
 const WBOW=P=>`<path d="M100 28q22 44 0 92" stroke="#7a4a1a" stroke-width="5" fill="none" stroke-linecap="round"/><line x1="100" y1="28" x2="100" y2="120" stroke="#f5f5f5" stroke-width="1.5"/><path d="M78 94h26" stroke="#7a4a1a" stroke-width="2.5"/><path d="M104 94l-6-4v8z" fill="#9e9e9e"/>`;
 const WWAND=P=>`<g transform="rotate(-14 96 92)"><rect x="93" y="44" width="6" height="58" rx="3" fill="#5d3a1a"/><path d="M96 26l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="${P.em}" stroke="#a37b00" stroke-width="1.5"/></g><circle cx="96" cy="36" r="14" fill="${P.em}" opacity=".25"/>`;
-function btFx(type,who){setTimeout(()=>{const ar=document.querySelector('.arena'),me=$('ftMe'),op=$('ftOpp');if(!ar)return;const src=who==='me'?me:op,dst=who==='me'?op:me;if(!src)return;
+let battleAudio=null;function battleSound(kind){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=battleAudio||(battleAudio=new C());if(c.state==='suspended')c.resume();const t=c.currentTime,seq=kind==='win'?[659,784,988]:kind==='lose'?[392,330,262]:kind==='heal'?[523,659]:kind==='hurt'?[180,130]:[440,660];seq.forEach((hz,i)=>{const o=c.createOscillator(),g=c.createGain();o.type=kind==='hurt'?'triangle':'sine';o.frequency.setValueAtTime(hz,t+i*.09);g.gain.setValueAtTime(.0001,t+i*.09);g.gain.exponentialRampToValueAtTime(kind==='hurt'?.045:.035,t+i*.09+.012);g.gain.exponentialRampToValueAtTime(.0001,t+i*.09+.12);o.connect(g);g.connect(c.destination);o.start(t+i*.09);o.stop(t+i*.09+.13)})}catch(e){}}
+function btFx(type,who){battleSound(type==='heal'?'heal':who==='opp'?'hurt':'attack');setTimeout(()=>{const ar=document.querySelector('.arena'),me=$('ftMe'),op=$('ftOpp');if(!ar)return;const src=who==='me'?me:op,dst=who==='me'?op:me;if(!src)return;
   if(type==='heal'){const p=document.createElement('span');p.className='plus';p.textContent='＋';src.appendChild(p);setTimeout(()=>p.remove(),1100);return}
   const hk=who==='me'?heroOK(st.eq.h):((BT&&BT.opp&&BT.opp.h)||(BT&&BT.bot?'h7':'h0')),sh=RANGED[hk];
   if(sh){const s=document.createElement('span');s.className='shot '+(who==='me'?'toR':'toL')+(hk==='h7'?' laser':hk==='h4'?' spin':hk==='h6'?' ice':hk==='h5'?' sak':'');s.textContent=sh;ar.appendChild(s);setTimeout(()=>s.remove(),700)}
