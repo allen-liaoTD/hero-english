@@ -336,7 +336,7 @@ body.homev .home .tip{position:absolute;left:0;right:0;bottom:0;padding:8px 12px
   </nav>
 </header>
 <main id="main"></main>
-<div class="toast" id="toast"></div><div id="pops" aria-live="polite"></div><div id="tutHole" hidden></div><div id="tut" role="dialog" aria-modal="false" aria-labelledby="tutT" hidden></div><span id="buildTag" title="頁面版本">v2.2</span>
+<div class="toast" id="toast"></div><div id="pops" aria-live="polite"></div><div id="tutHole" hidden></div><div id="tut" role="dialog" aria-modal="false" aria-labelledby="tutT" hidden></div><span id="buildTag" title="頁面版本">v2.3</span>
 <script>
 {
 
@@ -2052,7 +2052,7 @@ function botAct(){if(!BT||!BT.bot||BT.over)return;const o=BT.opp,oh=oppH(),E=o.e
   o.mode=o.hp<=BLOW?'def':'atk';
   BT.log=BT.log.slice(0,6);if(BT.hp<=0)btEnd('lose');else if(o.hp<=0)btEnd('win');if(view==='battle')render()}
 function btSend(){if(!BT||!BT.r||!BT.r.ch)return;btAuto();const q=BT.role==='host'&&BT.roomStarted&&BT.q?{w:BT.q.w,pos:BT.q.pos,opts:BT.q.opts,ans:BT.q.ans,hell:!!BT.q.hell,elim:Array.isArray(BT.q.elim)?BT.q.elim:[]}:null,o={v:1,ready:true,hostUid:BT.hostUid||'',role:BT.role||'',roomStarted:!!BT.roomStarted,qid:BT.qid||0,q,n:nick(),f:st.eq.f,h:heroOK(st.eq.h),b:BGS[st.eq.b]?st.eq.b:'b0',lv:level(st.xp),hp:BT.hp,mx:hmx(myH()),mode:BT.mode,dmg:BT.dmg,ex:BT.exn||0,ls:BT.ls>Date.now()?1:0,fz:BT.ef&&BT.ef.frz?1:0,fx:BT.fxo||[],over:BT.over},j=JSON.stringify(o);if(j===BT.sent)return;BT.sent=j;setTimeout(()=>{try{BT&&BT.r&&BT.r.ch.track(o)}catch(e){}},0)}
-function btPeers(L){if(!BT)return;const peers=(Array.isArray(L)?L:[]).filter(p=>!pYou(p)).map(p=>{const s=pState(p);return s&&{...s,peerUid:p.peerUid||s.peerUid}}).filter(s=>s&&s.v===1&&typeof s.dmg==='number').sort((a,b)=>String(a.peerUid||'').localeCompare(String(b.peerUid||''))),o=peers[0]||null;
+function btPeers(L){if(!BT)return;const peers=(Array.isArray(L)?L:[]).filter(p=>!pYou(p)).map(p=>{const s=pState(p)||p;return s&&{...s,peerUid:p.peerUid||s.peerUid}}).filter(s=>s&&s.v===1&&typeof s.dmg==='number').sort((a,b)=>String(a.peerUid||'').localeCompare(String(b.peerUid||''))),o=peers[0]||null;
   if(o){if(!BT.hostUid&&o.peerUid&&cloudSession){BT.hostUid=[cloudSession.user.id,o.peerUid].sort()[0];BT.role=cloudSession.user.id===BT.hostUid?'host':'guest'}
     const on=String(o.n||'對手').slice(0,12),d=Math.max(0,Math.min(1000,o.dmg))-BT.seen,exe=(+o.ex||0)>(BT.exSeen||0);BT.exSeen=Math.max(BT.exSeen||0,+o.ex||0);
     if(d>0&&!BT.over){const [d2,msg]=defend(BT,myH(),d);btFx('atk','opp');if(d2>0){hurt(BT,myH(),d2,'me');BT.log.unshift(exe?`👑 ${on} 斬殺！你被直接擊倒`:`💥 ${on} 打中你 −${d2}`);if(exe)btExe('opp')}else BT.log.unshift(msg)}BT.seen=Math.max(BT.seen,Math.min(1000,o.dmg));
@@ -2178,8 +2178,8 @@ function vBattle(){btAuto();if(!BT&&!MM&&wFull())return `<h2>⚔️ 單字對戰
   ${btStH()}${o&&q?`${BT.ef.cov>Date.now()?`<div class="qw cov">🌸🌸 櫻花遮住了單字（${Math.ceil((BT.ef.cov-Date.now())/1000)} 秒）🌸🌸</div>`:`<div class="qw" style="font-size:28px;font-weight:800;text-align:center;margin:4px 0">${q.hell?'<span class="hellq">🤖 地獄題</span> ':''}${esc(q.w)} <span class="note">${esc(q.pos||'')}</span></div>`}<div class="opts">${q.opts.map((t,i)=>{const el=q.elim&&q.elim.includes(i)&&BT.picked==null;return `<button type="button" class="opt${el?' elim':''}${BT.picked!=null?(i===q.ans?' right':i===BT.picked?' wrong':''):''}" data-bto="${i}"${BT.picked!=null||el?' disabled':''}>${esc(t)}</button>`}).join('')}</div>`:'<p class="note" style="text-align:center">對手進來後就會出題。</p>'}
   <div class="row" style="margin-top:10px"><button type="button" id="btQuit">離開房間</button></div>`}
   <div class="blog">${BT.log.map(x=>`<div>${esc(x)}</div>`).join('')}</div>`}
-document.addEventListener('click',e=>{const b=e.target.closest('#btGo,#btRand,#btQuit,#btAgain,#mmGo,#mmX,[data-btm],[data-bto],[data-bot]');if(!b)return;
-  if(b.id==='mmGo'){mmStart();return}if(b.id==='mmX'){mmStop();render();return}if(b.id==='mmAI'){mmStop();btAiMatch();return}if(b.id==='mmGo'){mmStart();return}
+document.addEventListener('click',e=>{const b=e.target.closest('#btGo,#btRand,#btQuit,#btAgain,#mmGo,#mmAI,#mmX,[data-btm],[data-bto],[data-bot]');if(!b)return;
+  if(b.id==='mmGo'){mmStart();return}if(b.id==='mmX'){mmStop();render();return}if(b.id==='mmAI'){mmStop();btAiMatch();return}
   if(b.id==='btGo'){btJoin(($('btCode')||{}).value);return}
   if(b.id==='btRand'){const c=Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join('');$('btCode').value=c;return}
   if(b.id==='btQuit'){btLeave();return}
