@@ -971,7 +971,7 @@ function vHome(){const L=homeItems(),N=L.length,q=quests(),left=q.filter(x=>!x.d
   let frb='linear-gradient(#fff,#fff)',frs='0 0 0 transparent';try{const fs=getComputedStyle($('ava'));if(fs.backgroundImage&&fs.backgroundImage!=='none')frb=fs.backgroundImage;if(fs.boxShadow&&fs.boxShadow!=='none')frs=fs.boxShadow}catch(e){}
   const ic=L.map(([v,e,t,b,done],i)=>{const a=-Math.PI/2+i*2*Math.PI/N,x=50+43*Math.cos(a),y=50+43*Math.sin(a);
     return `<button type="button" class="ic${done?' done':''}" data-v="${v}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%" aria-label="${t}${b?`（${b}）`:''}"><span class="o">${e}${b?`<span class="b">${esc(b)}</span>`:''}</span><span class="t">${t}</span></button>`}).join('');
-  return `<div class="home" style="--icw:${icw}cqw;--frb:${esc(frb)};--frs:${esc(frs)}">${bgSvg(st.eq.b).replace('<svg class="bg"','<svg class="bg" id="homeBg"')}<div class="ring"><div class="hero"><div class="bub" id="heroBub" hidden></div><button type="button" class="fig herob" id="heroB" aria-label="點主角，跟你說話">${ART('l','atk',HEROES[hk][3].bot,hk)}</button><span class="hn">${esc(nick())}</span><span class="hl">Lv${level(st.xp)}・${esc(myTitle())}</span></div>${ic}</div>
+  return `${browserEscapeH()}<div class="home" style="--icw:${icw}cqw;--frb:${esc(frb)};--frs:${esc(frs)}">${bgSvg(st.eq.b).replace('<svg class="bg"','<svg class="bg" id="homeBg"')}<div class="ring"><div class="hero"><div class="bub" id="heroBub" hidden></div><button type="button" class="fig herob" id="heroB" aria-label="點主角，跟你說話">${ART('l','atk',HEROES[hk][3].bot,hk)}</button><span class="hn">${esc(nick())}</span><span class="hl">Lv${level(st.xp)}・${esc(myTitle())}</span></div>${ic}</div>
    <p class="tip">${left.length?`今天還有 ${left.length} 項任務：${esc(left[0].t)}${left.length>1?' 等':''}・點「今日任務」看全部`:'今天的任務全部完成了！🎉 想多練就點「歷屆試題」或「對戰」'}</p></div>`}
 /* ---------- 點主角：張嘴說一句日常英文（有中文），換表情、做動作，會依你的進度說不同的話 ---------- */
 let heroLast=-1,heroTaps=[],heroT=0;
@@ -1199,6 +1199,9 @@ function vMe(){const days=[];for(let k=29;k>=0;k--)days.push((st.days[addD(today
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('button,#card,#wcard');if(!b)return;
+  if(b.id==='welcomeLogin'){welcomeAuthOpen=true;render();return}
+  if(b.hasAttribute('data-welcome-back')){welcomeAuthOpen=false;render();return}
+  if(b.hasAttribute('data-copy-game-link')){copyGameUrl();return}
   if(b.dataset.v){if(b.dataset.v!==view){sess=null;wc=null;if(qz&&(qz.done||!['quiz','wrong'].includes(b.dataset.v)))qz=null;if(exS&&(exS.done||!['exam','wrong'].includes(b.dataset.v)))exS=null}go(b.dataset.v);return}
   if(b.dataset.go){go(b.dataset.go);return}
   if(b.dataset.say){if(sayW===sayKey(b)&&saySt)stopSay();else speak(b.dataset.say,b.dataset.voice,!!b.dataset.slow);return}
@@ -1478,13 +1481,14 @@ function award(){const key=(rep.type==='學習紀錄'?'紀錄'+today():rep.type+
   st.repSeen=[...st.repSeen,key].slice(-200);st.diaLog={...st.diaLog,[today()]:diaToday()+1};st.dia=(st.dia||0)+DIA.rep;save();header();pop('💎',`回報獎勵 +${DIA.rep}`,'謝謝你的回報！');return ''}
 const newUid=()=>{const a=new Uint8Array(6);crypto.getRandomValues(a);return [...a].map(x=>x.toString(16).padStart(2,'0')).join('')};
 function setNick(v){const n=String(v||'').replace(/\s+/g,' ').trim().slice(0,12);if(!n){toast('取個名字吧');return false}st.nick=n;if(!st.uid)st.uid=newUid();save();watchMail();return true}
-function vWelcome(){return `<div style="max-width:440px;margin:30px auto 0;text-align:center"><h2>歡迎來到統測英文單字本</h2>
-  <p>先取個名字。好友和作者看到的都是這個名字，之後回報問題不用再打。</p>
-  ${/Instagram|FBAN|FBAV|FB_IAB|Line\/|MicroMessenger|Threads/i.test(navigator.userAgent||'')?`<div style="background:#fff3cd;border:2px solid #f0b400;border-radius:12px;padding:10px 12px;margin:10px 0;text-align:left;font-size:15px;line-height:1.6">⚠️ <b>你現在是用 IG / LINE / FB 裡面的瀏覽器打開的</b>，這裡看不到你原本的帳號和進度。<br>請按右上角 <b>⋮</b> → 選「<b>在瀏覽器中開啟</b>」（Chrome 或 Safari），並登入 Claude，舊進度就會回來。<b>先不要在這裡取名字。</b></div>`:''}
-  <input id="wn" maxlength="12" placeholder="例如：小明" style="text-align:center;font-size:18px;margin-top:8px" autocomplete="nickname">
-  ${rngH()}
-  <button type="button" class="pri" id="wGo" style="width:100%;min-height:52px;margin-top:12px">開始背單字</button>
-  <p class="note" style="margin-top:12px">名字最多 12 個字，之後點左上角的頭像就能改名、換頭像。目前以本機模式遊玩，進度存在這個瀏覽器；清除瀏覽器資料可能會刪除進度。跨裝置同步會在帳號服務接上後開放。</p></div>`}
+const GAME_PAGE='https://allen-liaotd.github.io/hero-english/';
+const SOCIAL_WEBVIEW_RE=/Instagram|FBAN|FBAV|FB_IAB|Line\/|LIFF|MicroMessenger|Threads/i;
+function browserEscapeH(){const ua=navigator.userAgent||'';if(!SOCIAL_WEBVIEW_RE.test(ua))return '';const android=/Android/i.test(ua),href=android?'intent://allen-liaotd.github.io/hero-english/#Intent;scheme=https;package=com.android.chrome;end':GAME_PAGE,label=android?'用 Chrome 開啟遊戲':'用外部瀏覽器開啟遊戲';
+  return `<div class="banner" role="note" style="text-align:left;margin:10px 0">⚠️ 你目前在 LINE、Facebook 或 Instagram 的內建瀏覽器。登入和跨裝置存檔建議改用一般瀏覽器。<div class="row" style="margin-top:8px"><a class="btn pri" href="${esc(href)}" target="_blank" rel="noopener">${label}</a><button type="button" data-copy-game-link>複製遊戲網址</button></div><p class="note" style="margin:6px 0 0">若按鈕沒有跳出瀏覽器，點右上角「⋮」或「分享」，選「在瀏覽器中開啟」。</p></div>`}
+async function copyGameUrl(){try{await navigator.clipboard.writeText(GAME_PAGE);toast('已複製遊戲網址，請貼到 Chrome 或 Safari')}catch(_){const t=document.createElement('textarea');t.value=GAME_PAGE;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();toast(ok?'已複製遊戲網址，請貼到 Chrome 或 Safari':'請用右上角選單在瀏覽器中開啟遊戲')}}
+function vWelcome(){const guest=`<div style="text-align:left;margin-top:14px"><p class="note">第一次使用或想先試玩，取一個暱稱即可。以後可以在「我的資料」改名。</p><input id="wn" maxlength="12" placeholder="例如：小明" style="text-align:center;font-size:18px;margin-top:8px" autocomplete="nickname">${rngH()}<button type="button" class="pri" id="wGo" style="width:100%;min-height:52px;margin-top:12px">建立新玩家並開始</button></div>`;
+  if(welcomeAuthOpen)return `<div style="max-width:480px;margin:24px auto 0;text-align:center">${browserEscapeH()}<h2>我有帳號</h2><p>輸入原本使用的電子郵件，收取驗證碼或登入連結。成功登入後會讀取該帳號的雲端暱稱、經驗和學習進度，不必先取新名字。</p>${cloudUi()}${cloudSession&&cloudReady&&!nick()?`<div class="banner" style="margin-top:10px;text-align:left">此帳號還沒有遊戲暱稱。第一次使用請建立暱稱。<input id="wn" maxlength="12" placeholder="例如：小明" style="margin-top:8px" autocomplete="nickname"><button type="button" class="pri" id="wGo" style="width:100%;margin-top:8px">建立遊戲暱稱並開始</button></div>`:''}<button type="button" data-welcome-back style="margin-top:12px">返回新玩家畫面</button></div>`;
+  return `<div style="max-width:480px;margin:24px auto 0;text-align:center">${browserEscapeH()}<h2>歡迎來到統測英文單字本</h2><p>有舊帳號嗎？先登入就能找回同一個玩家資料，不必重新取名。</p><button type="button" id="welcomeLogin" class="pri" style="width:100%;min-height:52px">我有帳號・登入並找回進度</button><p class="note">同一個電子郵件會回到同一個遊戲帳號。第一次使用才需要建立暱稱。</p><hr style="border:0;border-top:1px solid var(--line);margin:16px 0">${guest}<p class="note" style="margin-top:12px">訪客進度先保存在這台裝置。登入帳號後可同步到其他裝置。</p></div>`}
 /* ---------- 好友 ---------- */
 const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const b64d=t=>JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,'+').replace(/_/g,'/')))));
@@ -1897,7 +1901,7 @@ function accSt(){if(STAGE)return '測試版的進度存在這個網頁的雲端�
 /* ---------- Supabase：公開版跨裝置存檔（前端只使用 publishable key） ---------- */
 const CLOUD_URL='https://rhlgufsaeymadzdczmns.supabase.co';
 const CLOUD_KEY='sb_publishable_WEitiM-WiYmw72wULbiUjA_dnVGbsXN';
-let cloudClient=null,cloudSession=null,cloudLoading=true,cloudReady=false,cloudBusy=false,cloudOtpSent=false,cloudEmail='',cloudError='',cloudMessage='',cloudSavedAt='',cloudRevision=0,cloudLoadedUser='',cloudTimer=null,cloudStarted=false,cloudChangeSeq=0;
+let welcomeAuthOpen=false,cloudClient=null,cloudSession=null,cloudLoading=true,cloudReady=false,cloudBusy=false,cloudOtpSent=false,cloudEmail='',cloudError='',cloudMessage='',cloudSavedAt='',cloudRevision=0,cloudLoadedUser='',cloudTimer=null,cloudStarted=false,cloudChangeSeq=0;
 const cloudSame=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 function cloudData(s){const d=norm(s);delete d.email;return d}
 function cloudMergeValue(a,b,key){
@@ -1918,10 +1922,12 @@ function cloudMergeValue(a,b,key){
   }
   return clone(b)
 }
-function cloudMergeState(remote,local){
+function cloudMergeState(remote,local,options={}){
   const r=norm(remote&&remote.cards?remote:{}),l=norm(local&&local.cards?local:{}),m=norm(cloudMergeValue(r,l,'state'));
   if(r.uid)m.uid=r.uid;else if(l.uid)m.uid=l.uid;
-  if(!l.nick)m.nick=r.nick||'';if(!l.av)m.av=r.av||'';
+  if(options.preferRemoteProfile&&r.nick)m.nick=r.nick;else m.nick=l.nick||r.nick||'';
+  m.xp=Math.max(Number(r.xp)||0,Number(l.xp)||0);
+  if(!l.av)m.av=r.av||'';
   return m
 }
 function cloudUi(){
@@ -1932,7 +1938,7 @@ function cloudUi(){
   if(cloudOtpSent)return `<div class="banner">登入信已寄到 <b>${esc(cloudEmail)}</b>。若信件有 6 位數驗證碼，請輸入；若是登入連結，直接點連結回到遊戲就會登入。第一次登入會自動建立帳號。</div><form id="cloudVerifyForm" class="row"><input id="cloudOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="8" aria-label="電子郵件驗證碼" placeholder="6 位數驗證碼（若信件有）"><button type="submit" class="pri"${cloudBusy?' disabled':''}>${cloudBusy?'驗證中…':'驗證並登入'}</button><button type="button" data-cloud-change>改用其他電子郵件</button></form>${cloudError?`<p class="note" style="color:var(--bad)">${esc(cloudError)}</p>`:''}`;
   return `<form id="cloudSendForm"><label for="cloudEmail" class="note">電子郵件地址</label><div class="row"><input id="cloudEmail" type="email" autocomplete="email" maxlength="254" required placeholder="name@example.com" value="${esc(cloudEmail)}" style="flex:1 1 200px"><button type="submit" class="pri"${cloudBusy?' disabled':''}>${cloudBusy?'寄送中…':'寄登入信'}</button></div></form><p class="note">登入信可能包含驗證碼或登入連結；用連結登入時，請確認 Supabase 已允許此遊戲網址作為回跳網址。</p>${cloudError?`<p class="note" style="color:var(--bad)">${esc(cloudError)}</p>`:''}`
 }
-function cloudRender(){if(view==='me')render()}
+function cloudRender(){if(view==='me'||(view==='home'&&!nick()&&welcomeAuthOpen))render()}
 function cloudSchedule(){if(STAGE||!cloudSession||!cloudReady||cloudLoading)return;cloudChangeSeq++;clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>cloudSaveNow(),1400)}
 async function cloudSendCode(){const e=($('cloudEmail')||{}).value||cloudEmail;cloudEmail=e.trim().toLowerCase();cloudError='';cloudMessage='';if(!cloudEmail){cloudError='請先輸入電子郵件地址。';cloudRender();return}
   cloudBusy=true;cloudRender();try{const {error}=await cloudClient.auth.signInWithOtp({email:cloudEmail,options:{shouldCreateUser:true,emailRedirectTo:location.origin+location.pathname}});if(error)throw error;cloudOtpSent=true;cloudMessage='登入信已寄出';cloudError=''}catch(e){const m=e.message||'';cloudError=/email address not authorized/i.test(m)?'這個專案尚未設定可寄給一般玩家的登入信。請先在 Supabase Auth 設定自訂 SMTP。':/redirect.*not.*allow|not.*allow.*redirect/i.test(m)?'Supabase 尚未允許這個遊戲網址回跳；請在 Auth → URL Configuration 加入 GitHub Pages 網址。':m||'寄送登入信失敗，請稍後再試。'}finally{cloudBusy=false;cloudRender()}}
@@ -1952,7 +1958,7 @@ async function cloudSaveNow(){if(!cloudClient||!cloudSession||!cloudReady||cloud
   }catch(e){cloudError=e.message||'雲端同步失敗；本機進度仍已保留。'}finally{cloudBusy=false;if(cloudReady&&cloudChangeSeq>startedAtSeq){clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>cloudSaveNow(),300)}cloudRender()}}
 async function cloudBootstrap(session){const uid=session&&session.user&&session.user.id;if(!cloudClient||!uid||cloudLoadedUser===uid)return;cloudLoadedUser=uid;cloudLoading=true;cloudReady=false;cloudError='';cloudMessage='正在讀取存檔…';cloudRender();
   try{const {data:row,error}=await cloudClient.from('game_saves').select('state,revision,updated_at').eq('user_id',uid).maybeSingle();if(error)throw error;
-    if(row){const remote=norm(row.state),local=norm(st),merged=cloudMergeState(remote,local),changed=!cloudSame(cloudData(remote),cloudData(merged));st=merged;saveLocal();cloudRevision=Number(row.revision||1);cloudSavedAt=row.updated_at||'';cloudMessage=changed?'已合併這台裝置與帳號中的進度。':'已讀取雲端進度。';cloudReady=true;cloudLoading=false;cloudRender();if(changed)await cloudSaveNow()}
+    if(row){const remote=norm(row.state),local=norm(st),merged=cloudMergeState(remote,local,{preferRemoteProfile:true}),changed=!cloudSame(cloudData(remote),cloudData(merged));st=merged;saveLocal();cloudRevision=Number(row.revision||1);cloudSavedAt=row.updated_at||'';cloudMessage=changed?'已合併這台裝置與帳號中的進度。':'已讀取雲端進度。';cloudReady=true;cloudLoading=false;cloudRender();if(changed)await cloudSaveNow()}
     else{cloudMessage='尚無雲端存檔，正在備份這台裝置的訪客進度。';cloudReady=true;cloudLoading=false;cloudRender();await cloudSaveNow()}
   }catch(e){cloudLoading=false;cloudReady=false;cloudError=e.message||'讀取雲端存檔失敗；本機進度沒有變更。';cloudRender()}}
 function cloudSetSession(session){cloudSession=session||null;if(!cloudSession){cloudLoadedUser='';cloudReady=false;cloudLoading=false;cloudBusy=false;cloudRevision=0;cloudSavedAt='';if(view==='me')cloudRender();return}
