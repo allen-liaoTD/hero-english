@@ -283,7 +283,7 @@ body.homev .home .tip{position:absolute;left:0;right:0;bottom:0;padding:8px 12px
 .arena{position:relative;overflow:hidden;border-radius:18px;padding:10px 8px 8px;margin:8px 0;min-height:190px}
 .arena .abg{position:absolute;inset:0;width:100%;height:100%;z-index:0}.arena>.ft,.arena>.vs{position:relative;z-index:1}
 .arena .vs{color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.6)}
-.ft .fig{width:92px;height:108px;background:none}
+.ft .fig{position:relative;width:92px;height:108px;background:none}.btDiff{position:absolute;z-index:4;left:50%;top:-12px;transform:translateX(-50%);padding:1px 9px;border-radius:999px;background:#fff1ad;color:#4a2a00;font-size:12px;font-weight:900;line-height:1.5;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .ft .fn,.ft .hpt{display:inline-block;background:rgba(255,255,255,.88);border-radius:999px;padding:1px 10px;font-size:14px}.ft .hpt{font-size:12px;margin-top:3px}
 .ft .hpb{background:rgba(255,255,255,.7)}
 .ft.lunge .fig{animation:lungeR .55s ease-in-out}.ft.r.lunge .fig{animation:lungeL .55s ease-in-out}
@@ -336,7 +336,7 @@ body.homev .home .tip{position:absolute;left:0;right:0;bottom:0;padding:8px 12px
   </nav>
 </header>
 <main id="main"></main>
-<div class="toast" id="toast"></div><div id="pops" aria-live="polite"></div><div id="tutHole" hidden></div><div id="tut" role="dialog" aria-modal="false" aria-labelledby="tutT" hidden></div><span id="buildTag" title="頁面版本">v2.3</span>
+<div class="toast" id="toast"></div><div id="pops" aria-live="polite"></div><div id="tutHole" hidden></div><div id="tut" role="dialog" aria-modal="false" aria-labelledby="tutT" hidden></div><span id="buildTag" title="頁面版本">v2.4</span>
 <script>
 {
 
@@ -2019,10 +2019,10 @@ function btNew(code){return {code,r:null,hp:hmx(heroOK(st.eq.h)),ef:{},mode:'atk
 async function btJoin(code){code=String(code||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);if(code.length<4){toast('房間代碼要 4–8 個英文或數字');return}
   if(!cloudClient||!cloudSession){toast('真人對戰需要先登入帳號；也可以直接選下方機器人對戰。');welcomeAuthOpen=true;go('home');return}
   if(BT&&BT.r&&BT.r.leave)try{BT.r.leave()}catch(e){}
-  const auto=mmNext,hostUid=mmHostUid;BT=btNew(code);if(auto){BT.mm=true;BT.hostUid=hostUid;BT.role=cloudSession.user.id===hostUid?'host':'guest';mmNext=false;mmHostUid=''}
-  try{const ch=cloudClient.channel(battleChannelName(code),{config:{private:true,presence:{key:cloudSession.user.id}}});BT.r={ch,leave:()=>cloudClient.removeChannel(ch)};ch.on('presence',{event:'sync'},()=>{if(BT&&BT.r&&BT.r.ch===ch)btPeers(battlePresenceList(ch))});await battleWaitSubscribed(ch);if(!BT||BT.r.ch!==ch){cloudClient.removeChannel(ch);return}
-    await ch.track({v:1,ready:true,n:nick(),f:st.eq.f,h:heroOK(st.eq.h),b:BGS[st.eq.b]?st.eq.b:'b0',lv:level(st.xp),hp:BT.hp,mx:hmx(myH()),mode:BT.mode,dmg:0,ex:0,over:'',roomStarted:false,qid:0,q:null});btPeers(battlePresenceList(ch));render()
-  }catch(e){if(BT&&BT.r&&BT.r.ch)cloudClient.removeChannel(BT.r.ch);BT=null;toast('連線失敗：請確認已執行 Realtime SQL 並登入；'+((e&&(e.code||e.message))||''))}}
+  const auto=mmNext,hostUid=mmHostUid;BT=btNew(code);const game=BT;if(auto){game.mm=true;game.hostUid=hostUid;game.role=cloudSession.user.id===hostUid?'host':'guest';mmNext=false;mmHostUid=''}
+  try{const ch=cloudClient.channel(battleChannelName(code),{config:{private:true,presence:{key:cloudSession.user.id}}});game.r={ch,leave:()=>cloudClient.removeChannel(ch)};ch.on('presence',{event:'sync'},()=>{if(BT===game&&game.r&&game.r.ch===ch)btPeers(battlePresenceList(ch))});await battleWaitSubscribed(ch);if(BT!==game){cloudClient.removeChannel(ch);return}
+    await ch.track({v:1,ready:true,n:nick(),f:st.eq.f,h:heroOK(st.eq.h),b:BGS[st.eq.b]?st.eq.b:'b0',lv:level(st.xp),diff:rng()[1],hp:game.hp,mx:hmx(myH()),mode:game.mode,dmg:0,ex:0,over:'',roomStarted:false,qk:'',fx:[]});if(BT!==game){cloudClient.removeChannel(ch);return}btPeers(battlePresenceList(ch));render()
+  }catch(e){if(game.r&&game.r.ch)cloudClient.removeChannel(game.r.ch);if(BT===game){BT=null;toast('連線失敗：請確認已執行 Realtime SQL 並登入；'+((e&&(e.code||e.message))||''))}}}
 function btLeave(){mmStop();if(BT&&BT.r){try{BT.r.ch&&BT.r.ch.untrack()}catch(e){}try{BT.r.leave&&BT.r.leave()}catch(e){}}if(BT&&BT.tm)clearTimeout(BT.tm);BT=null;render()}
 const BOT={easy:['簡單',6000,10],hard:['困難',3500,15],xhard:['極難',2500,20],hell:['地獄',1800,25]},BOTACC=.8;
 /* 隨機配對：先在配對房間等 10 秒，有同學就一起進同一個對戰房；沒有就配一位 AI 對手（名字、角色、頭像隨機，但會標示「AI」） */
@@ -2034,8 +2034,8 @@ async function mmStart(){if(wFull()){toast(`錯題本滿了（${wCnt()} / ${wCap
 }
 function mmStop(){if(!MM)return;clearInterval(MM.tk);try{MM.r&&MM.r.ch&&MM.r.ch.untrack()}catch(e){}try{MM.r&&MM.r.leave&&MM.r.leave()}catch(e){}MM=null;lobbyPush()}
 function btAiMatch(){const ks=['easy','easy','hard','hard','xhard','hell'],k=ks[Math.floor(Math.random()*ks.length)],hs=Object.keys(HEROES).filter(h=>h!=='h7'),h=hs[Math.floor(Math.random()*hs.length)];
-  const lv={easy:[2,6],hard:[5,10],xhard:[8,13],hell:[11,16]}[k];btBot(k);if(!BT)return;BT.opp={...BT.opp,n:AIN[Math.floor(Math.random()*AIN.length)],h,ai:1,lv:lv[0]+Math.floor(Math.random()*(lv[1]-lv[0]+1)),f:['fr0','fr0','fr1','fr2'][Math.floor(Math.random()*4)]};BT.opp.hp=hmx(h);render()}
-function btBot(k){if(!BOT[k])return;if(BT)btLeave();const [nm,ms]=BOT[k];BT=btNew('AI');BT.bot=k;BT.opp={n:'🤖 '+nm+'機器人',f:k==='hell'?'fr2':k==='hard'?'fr1':'fr0',lv:k==='hell'?30:k==='hard'?15:5,hp:BMAX,mode:'atk',ef:{}};BT.started=true;btNextQ();botLoop();go('battle')}
+  const lv={easy:[2,6],hard:[5,10],xhard:[8,13],hell:[11,16]}[k];btBot(k);if(!BT)return;BT.opp={...BT.opp,n:AIN[Math.floor(Math.random()*AIN.length)],h,ai:1,diff:({easy:0,hard:2,xhard:3,hell:4}[k]??0),lv:lv[0]+Math.floor(Math.random()*(lv[1]-lv[0]+1)),f:['fr0','fr0','fr1','fr2'][Math.floor(Math.random()*4)]};BT.opp.hp=hmx(h);render()}
+function btBot(k){if(!BOT[k])return;if(BT)btLeave();const [nm,ms]=BOT[k];BT=btNew('AI');BT.bot=k;BT.opp={n:'🤖 '+nm+'機器人',f:k==='hell'?'fr2':k==='hard'?'fr1':'fr0',lv:k==='hell'?30:k==='hard'?15:5,diff:({easy:0,hard:2,xhard:3,hell:4}[k]??0),hp:BMAX,mode:'atk',ef:{}};BT.started=true;btNextQ();botLoop();go('battle')}
 function botLoop(){if(!BT||!BT.bot||BT.over)return;const ms=BOT[BT.bot][1];BT.tm=setTimeout(()=>{botAct();botLoop()},ms*(.8+Math.random()*.4))}
 function botAct(){if(!BT||!BT.bot||BT.over)return;const o=BT.opp,oh=oppH(),E=o.ef||(o.ef={}),now=Date.now();
   if(E.cov>now)return;
@@ -2051,23 +2051,25 @@ function botAct(){if(!BT||!BT.bot||BT.over)return;const o=BT.opp,oh=oppH(),E=o.e
     else{o.combo=0;hurt(o,oh,BMISS,'opp');BT.log.unshift(`😵 ${o.n} 答錯，自己 −${BMISS}`)}}
   o.mode=o.hp<=BLOW?'def':'atk';
   BT.log=BT.log.slice(0,6);if(BT.hp<=0)btEnd('lose');else if(o.hp<=0)btEnd('win');if(view==='battle')render()}
-function btSend(){if(!BT||!BT.r||!BT.r.ch)return;btAuto();const q=BT.role==='host'&&BT.roomStarted&&BT.q?{w:BT.q.w,pos:BT.q.pos,opts:BT.q.opts,ans:BT.q.ans,hell:!!BT.q.hell,elim:Array.isArray(BT.q.elim)?BT.q.elim:[]}:null,o={v:1,ready:true,hostUid:BT.hostUid||'',role:BT.role||'',roomStarted:!!BT.roomStarted,qid:BT.qid||0,q,n:nick(),f:st.eq.f,h:heroOK(st.eq.h),b:BGS[st.eq.b]?st.eq.b:'b0',lv:level(st.xp),hp:BT.hp,mx:hmx(myH()),mode:BT.mode,dmg:BT.dmg,ex:BT.exn||0,ls:BT.ls>Date.now()?1:0,fz:BT.ef&&BT.ef.frz?1:0,fx:BT.fxo||[],over:BT.over},j=JSON.stringify(o);if(j===BT.sent)return;BT.sent=j;setTimeout(()=>{try{BT&&BT.r&&BT.r.ch.track(o)}catch(e){}},0)}
+function btSend(){if(!BT||!BT.r||!BT.r.ch)return;const game=BT,ch=game.r.ch;btAuto();const qk=game.q&&game.q.w?mmHash(String(game.q.w).toLowerCase()):'',o={v:1,ready:true,role:game.role||'',roomStarted:!!game.roomStarted,qk,diff:rng()[1],n:nick(),f:st.eq.f,h:heroOK(st.eq.h),b:BGS[st.eq.b]?st.eq.b:'b0',lv:level(st.xp),hp:game.hp,mx:hmx(myH()),mode:game.mode,dmg:game.dmg,ex:game.exn||0,ls:game.ls>Date.now()?1:0,fz:game.ef&&game.ef.frz?1:0,fx:game.fxo||[],over:game.over},j=JSON.stringify(o);if(j===game.sent)return;game.sent=j;setTimeout(()=>{try{if(BT===game&&game.r&&game.r.ch===ch)ch.track(o)}catch(e){}},0)}
 function btPeers(L){if(!BT)return;const peers=(Array.isArray(L)?L:[]).filter(p=>!pYou(p)).map(p=>{const s=pState(p)||p;return s&&{...s,peerUid:p.peerUid||s.peerUid}}).filter(s=>s&&s.v===1&&typeof s.dmg==='number').sort((a,b)=>String(a.peerUid||'').localeCompare(String(b.peerUid||''))),o=peers[0]||null;
   if(o){if(!BT.hostUid&&o.peerUid&&cloudSession){BT.hostUid=[cloudSession.user.id,o.peerUid].sort()[0];BT.role=cloudSession.user.id===BT.hostUid?'host':'guest'}
     const on=String(o.n||'對手').slice(0,12),d=Math.max(0,Math.min(1000,o.dmg))-BT.seen,exe=(+o.ex||0)>(BT.exSeen||0);BT.exSeen=Math.max(BT.exSeen||0,+o.ex||0);
     if(d>0&&!BT.over){const [d2,msg]=defend(BT,myH(),d);btFx('atk','opp');if(d2>0){hurt(BT,myH(),d2,'me');BT.log.unshift(exe?`👑 ${on} 斬殺！你被直接擊倒`:`💥 ${on} 打中你 −${d2}`);if(exe)btExe('opp')}else BT.log.unshift(msg)}BT.seen=Math.max(BT.seen,Math.min(1000,o.dmg));
-    const hk=HEROES[o.h]&&o.h!=='h0'?o.h:'',mx=hmx(hk||'h0'),prev=BT.opp;BT.opp={b:BGS[o.b]?o.b:'',n:on,f:FR[o.f]?o.f:'fr0',h:hk,lv:Math.max(1,Math.min(999,+o.lv||1)),hp:Math.max(0,Math.min(mx,+o.hp||0)),mode:o.mode==='def'?'def':'atk',fz:o.fz?1:0,ls:o.ls?(prev&&prev.ls>Date.now()?prev.ls:Date.now()+BLS):0};if(prev&&BT.opp.hp>prev.hp&&!BT.over)btFx('heal','opp');BT.started=!!o.ready;
-    if(BT.role==='host'&&o.ready&&!BT.roomStarted){BT.roomStarted=true;BT.qid=1;btNextQ()}
-    if(BT.role==='guest'&&o.roomStarted&&o.q&&Number(o.qid)>(BT.qid||0)&&Array.isArray(o.q.opts)&&o.q.opts.length>=2){BT.roomStarted=true;BT.qid=Number(o.qid);BT.q={w:String(o.q.w||''),pos:String(o.q.pos||''),opts:o.q.opts.map(x=>String(x)),ans:Math.max(0,Math.min(o.q.opts.length-1,Number(o.q.ans)||0)),hell:!!o.q.hell,elim:Array.isArray(o.q.elim)?o.q.elim.filter(i=>Number.isInteger(i)&&i>=0&&i<o.q.opts.length):[]};BT.picked=null;setTimeout(()=>{try{if(BT&&BT.q)speak(BT.q.w)}catch(e){}},120)}
+    const hk=HEROES[o.h]&&o.h!=='h0'?o.h:'',mx=hmx(hk||'h0'),prev=BT.opp;BT.opp={b:BGS[o.b]?o.b:'',n:on,f:FR[o.f]?o.f:'fr0',h:hk,lv:Math.max(1,Math.min(999,+o.lv||1)),diff:Math.max(0,Math.min(4,Number(o.diff)||0)),qk:String(o.qk||''),hp:Math.max(0,Math.min(mx,+o.hp||0)),mode:o.mode==='def'?'def':'atk',fz:o.fz?1:0,ls:o.ls?(prev&&prev.ls>Date.now()?prev.ls:Date.now()+BLS):0};if(prev&&BT.opp.hp>prev.hp&&!BT.over)btFx('heal','opp');BT.started=!!o.ready;
+    if(o.ready&&!BT.roomStarted){BT.roomStarted=true;BT.qid=1;btNextQ()}
+    if(BT.role==='guest'&&!BT.picked&&BT.q&&BT.opp.qk&&mmHash(String(BT.q.w).toLowerCase())===BT.opp.qk){BT.qid=(BT.qid||0)+1;btNextQ()}
     if(Array.isArray(o.fx))for(const f of o.fx.slice(-4)){const id=Array.isArray(f)?+f[0]:0,k=Array.isArray(f)?f[1]:'';if(id>(BT.fxSeen||0)&&['hell','cov','frz'].includes(k)&&!BT.over){BT.fxSeen=id;fxMe(k,on)}}}
   else{BT.opp=null;BT.roomStarted=false}
-  if(BT.role==='host'&&BT.roomStarted)btSend();BT.log=BT.log.slice(0,6);if(!BT.over&&BT.hp<=0)btEnd('lose');else if(!BT.over&&BT.opp&&BT.opp.hp<=0&&BT.started)btEnd('win');btSend();if(view==='battle')render()}
+  BT.log=BT.log.slice(0,6);if(!BT.over&&BT.hp<=0)btEnd('lose');else if(!BT.over&&BT.opp&&BT.opp.hp<=0&&BT.started)btEnd('win');btSend();if(view==='battle')render()}
 function btEnd(r){if(BT.over)return;BT.over=r;battleSound(r==='win'?'win':'lose');try{st.btHist=[{t:(()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`})(),n:String(BT.opp?BT.opp.n:'？').slice(0,14),r,k:btKind(),h:BT.opp&&BT.opp.h||(BT.bot?'h7':''),hp:BT.hp},...(st.btHist||[])].slice(0,10)}catch(e){}if(BT.tm)clearTimeout(BT.tm);BT.log.unshift(r==='win'?'🏆 你贏了！':'💀 你輸了…');const x=r==='win'?(BT.bot?BOT[BT.bot][2]:15):5;gain(x,'battle');BT.rew=x;pop(r==='win'?'🏆':'⚔️',r==='win'?`對戰勝利 +${x} XP`:`對戰結束 +${x} XP`,'');btSend()}
-function btNextQ(){let pool=all().filter(inRng),src=pool.length>=8?pool:all(),hell=false;
-  if(BT.ef&&BT.ef.hell){BT.ef.hell=0;let h=[];for(const t of [4,3,2]){h=all().filter(x=>lvOf(x)>=t);if(h.length>=8)break}if(h.length>=4){src=h;hell=true}}
-  const x=src[Math.floor(Math.random()*src.length)];BT.q=x?{...makeQ(x,src),pos:x.pos,hell}:null;BT.picked=null;if(BT.elimNext&&BT.q){BT.elimNext=0;btElim()}if(BT.q&&!(BT.ef&&BT.ef.cov>Date.now()))setTimeout(()=>{try{if(BT&&BT.q&&!BT.over)speak(BT.q.w)}catch(e){}},150)}
+function btNextQ(){if(!BT||BT.over)return;const game=BT,[lo,hi]=rng(),words=all();let src=words.filter(x=>{const d=lvOf(x);return d>=lo&&d<=hi}),hell=false;
+  if(game.ef&&game.ef.hell){game.ef.hell=0;let h=[];for(const t of [4,3,2]){h=words.filter(x=>{const d=lvOf(x);return d>=Math.max(t,lo)&&d<=hi});if(h.length>=4)break}if(h.length){src=h;hell=true}}
+  if(game.role==='guest'&&game.opp&&game.opp.qk){const unique=src.filter(x=>mmHash(String(x.w).toLowerCase())!==game.opp.qk);if(unique.length)src=unique}
+  if(!src.length){game.q=null;game.picked=null;toast('目前單字庫沒有符合你設定難度的單字，請調整每日任務下方的難度範圍。');return}
+  const x=src[Math.floor(Math.random()*src.length)];game.q=x?{...makeQ(x,src),pos:x.pos,hell}:null;game.picked=null;if(game.elimNext&&game.q){game.elimNext=0;btElim()}const q=game.q;if(q&&!(game.ef&&game.ef.cov>Date.now()))setTimeout(()=>{try{if(BT===game&&game.q===q&&!game.over)speak(q.w)}catch(e){}},150)}
 const btAuto=()=>{if(BT)BT.mode=BT.hp<=BLOW?'def':'atk'};
-function btPick(i){if(!BT||!BT.q||BT.picked!=null||BT.over||!BT.opp)return;if(BT.q.elim&&BT.q.elim.includes(i))return;btAuto();BT.picked=i;const ok=i===BT.q.ans,mh=myH(),o=BT.opp,oh=oppH(),now=Date.now();
+function btPick(i){if(!BT||!BT.q||BT.picked!=null||BT.over||!BT.opp)return;if(BT.q.elim&&BT.q.elim.includes(i))return;const game=BT,question=BT.q;btAuto();BT.picked=i;const ok=i===BT.q.ans,mh=myH(),o=BT.opp,oh=oppH(),now=Date.now();
   if(BT.nimm>0)BT.nimm--;
   if(BT.ef.frz){BT.ef.frz=0;BT.log.unshift(`❄️ 你被冰凍了，這題${ok?'答對也':''}不算`)}
   else if(ok){let d=Math.round(BATK*atkMul(BT,mh)*(o.hp<=BLOW?BDEF:1)),exe=false;BT.combo++;if(mh==='h9'&&BT.ls>now){BT.hp=Math.min(hmx(mh),BT.hp+5);BT.log.unshift('🧜‍♀️ 免死中答對，回 5 血');btFx('heal','me')}
@@ -2077,7 +2079,7 @@ function btPick(i){if(!BT||!BT.q||BT.picked!=null||BT.over||!BT.opp)return;if(BT
     else{BT.dmg+=d;if(exe){BT.exn=(BT.exn||0)+1;btExe('me')}BT.log.unshift(exe?`👑 斬殺！${o.n} 血量低於 10%，直接擊倒`:`⚔️ ${BT.q.w} 答對，打 ${o.n} −${d}`)}}
   else{BT.combo=0;hurt(BT,mh,BMISS,'me');BT.log.unshift(`😵 ${BT.q.w} 答錯，自己 −${BMISS}`);btShake('me')}
   if(!ok)markWrong&&markWrong(BT.q.w);
-  BT.log=BT.log.slice(0,6);if(BT.hp<=0)btEnd('lose');else if(BT.bot&&o.hp<=0)btEnd('win');btSend();render();setTimeout(()=>{if(BT&&!BT.over&&(!BT.role||BT.role==='host')){btNextQ();if(BT.role==='host')BT.qid=(BT.qid||0)+1;btSend();render()}},ok?700:2000)}
+  BT.log=BT.log.slice(0,6);if(BT.hp<=0)btEnd('lose');else if(BT.bot&&o.hp<=0)btEnd('win');btSend();render();setTimeout(()=>{if(BT!==game||game.over||game.q!==question||game.picked!==i)return;game.qid=(game.qid||0)+1;btNextQ();btSend();render()},ok?700:2000)}
 /* 計時效果：人魚免死倒數、櫻花遮眼、藥水冷卻 */
 setInterval(()=>{if(!BT||BT.over)return;const now=Date.now(),o=BT.opp;let r=false;
   if(BT.ls){if(now>=BT.ls){BT.ls=0;if(BT.hp<=1){BT.hp=0;BT.log.unshift('🧜‍♀️ 免死時間結束');btEnd('lose');btSend()}}r=true}
@@ -2160,7 +2162,7 @@ function btPotion(){if(!BT||BT.over||!BT.opp)return;const n=BHN-(BT.heals||0),mh
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#btPot'))btPotion()});
 /* 國王斬殺動畫 */
 function btExe(who){setTimeout(()=>{const ar=document.querySelector('.arena');if(!ar)return;const x=document.createElement('div');x.className='exe '+(who==='me'?'onR':'onL');x.innerHTML='<i></i><b>斬殺！</b>';ar.appendChild(x);setTimeout(()=>x.remove(),1400)},320)}
-const fighter=(id,n,f,hp,mode,side,bot,hk,x={})=>{const mx=x.mx||BMAX,ls=x.ls>Date.now()?Math.ceil((x.ls-Date.now())/1000):0;return `<div class="ft ${side}" id="${id}"><div class="fig ${frCls(f)}${x.frz?' frz':''}">${ART(side,mode,bot,hk)}${x.frz?'<span class="icec">❄️</span>':''}</div>
+const fighter=(id,n,f,hp,mode,side,bot,hk,x={})=>{const mx=x.mx||BMAX,ls=x.ls>Date.now()?Math.ceil((x.ls-Date.now())/1000):0,diff=Number.isInteger(+x.diff)&&x.diff!=null?LV[Math.max(0,Math.min(4,+x.diff))]:'';return `<div class="ft ${side}" id="${id}"><div class="fig ${frCls(f)}${x.frz?' frz':''}">${diff?`<span class="btDiff">${esc(diff)}</span>`:''}${ART(side,mode,bot,hk)}${x.frz?'<span class="icec">❄️</span>':''}</div>
   <div class="fn">${esc(n)}</div><div class="hpb"><i style="width:${Math.max(0,Math.min(100,hp/mx*100))}%;background:${ls?'#0f9b8e':'#e53935'}"></i></div><div class="hpt">${ls?`🧜‍♀️ 免死 ${ls} 秒`:`${hp} / ${mx}${mode==='def'?'・🛡️ 減傷':''}`}</div></div>`};
 function vBattle(){btAuto();if(!BT&&!MM&&wFull())return `<h2>⚔️ 單字對戰</h2>`+wBlockH('對戰');if(!BT&&MM)return `<h2>⚔️ 單字對戰</h2><div class="empty"><div class="big">🔎 正在找對手…</div><p>已經找了 <b id="mmSec">${MM.sec||0}</b> 秒…（最多等 45 秒，沒人就改打機器人）</p><p class="note">線上的同學會收到「有人在找對手」的通知。</p><div class="row" style="justify-content:center"><button type="button" id="mmAI">不等了，打機器人</button><button type="button" id="mmX">取消</button></div></div>`;
   if(!BT)return `<h2>⚔️ 單字對戰</h2><button type="button" class="pri" id="mmGo" style="width:100%;min-height:58px;font-size:20px;margin:6px 0 12px">🎲 隨機配對</button><p class="note" style="margin-top:-6px">按下去就開始幫你找對手。</p><p>或是兩個人輸入<b>同一個房間代碼</b>對戰。每人 ${BMAX} 滴血（藍色騎士 120），答對單字就攻擊，先把對方打到 0 的人贏。</p>
@@ -2172,7 +2174,7 @@ function vBattle(){btAuto();if(!BT&&!MM&&wFull())return `<h2>⚔️ 單字對戰
   <div class="row">${Object.entries(BOT).map(([k,[nm,ms,x]])=>`<button type="button" data-bot="${k}"${k==='hell'?' class="pri"':''}>${nm}（約 ${(ms/1000).toFixed(ms<2000?1:0)} 秒答一題・勝 +${x} XP）</button>`).join('')}</div>`;
   const o=BT.opp,q=BT.q;
   return `<h2>⚔️ 單字對戰 <span class="note">${BT.bot?(BT.opp&&BT.opp.ai?'隨機配對':'練習模式'):BT.mm?'隨機配對':'房間 '+esc(BT.code)}</span></h2>
-  <div class="arena">${btBg()}${fighter('ftMe',nick()+'（我）',st.eq.f,BT.hp,BT.mode,'l',false,heroOK(st.eq.h),{mx:hmx(myH()),frz:BT.ef.frz,ls:BT.ls})}<div class="vs">VS</div>${o?fighter('ftOpp',o.n,o.f,o.hp,o.mode,'r',!!BT.bot&&!o.h,o.h||'',{mx:hmx(oppH()),frz:BT.bot?o.ef&&o.ef.frz:o.fz,ls:o.ls}):`<div class="ft r wait"><div class="fn">等對手進來…</div><div class="note">把代碼 <b>${esc(BT.code)}</b> 傳給同學</div></div>`}</div>
+  <div class="arena">${btBg()}${fighter('ftMe',nick()+'（我）',st.eq.f,BT.hp,BT.mode,'l',false,heroOK(st.eq.h),{mx:hmx(myH()),frz:BT.ef.frz,ls:BT.ls,diff:rng()[1]})}<div class="vs">VS</div>${o?fighter('ftOpp',o.n,o.f,o.hp,o.mode,'r',!!BT.bot&&!o.h,o.h||'',{mx:hmx(oppH()),frz:BT.bot?o.ef&&o.ef.frz:o.fz,ls:o.ls,diff:o.diff}):`<div class="ft r wait"><div class="fn">等對手進來…</div><div class="note">把代碼 <b>${esc(BT.code)}</b> 傳給同學</div></div>`}</div>
   ${BT.over?`<div class="empty"><div class="big">${BT.over==='win'?'🏆 勝利！':'💀 戰敗'}</div><p class="note">對手：<b>${esc(BT.opp?BT.opp.n:'')}</b>${btKind()==='真人'?'（真人）':`（${btKind()}）`}</p><p>+${BT.rew} XP</p><div class="row" style="justify-content:center"><button type="button" class="pri" id="btAgain">再來一場</button><button type="button" id="btQuit">離開房間</button></div></div>`
   :`<div class="row" style="justify-content:space-between;align-items:center;margin:2px 0;flex-wrap:nowrap"><span class="note">${BT.mode==='def'?'🛡️ 血量 30 以下：受到的傷害減少 40%':'⚔️ 答對就攻擊・血量 30 以下自動減傷 40%'}</span>${btPotH()}</div>
   ${btStH()}${o&&q?`${BT.ef.cov>Date.now()?`<div class="qw cov">🌸🌸 櫻花遮住了單字（${Math.ceil((BT.ef.cov-Date.now())/1000)} 秒）🌸🌸</div>`:`<div class="qw" style="font-size:28px;font-weight:800;text-align:center;margin:4px 0">${q.hell?'<span class="hellq">🤖 地獄題</span> ':''}${esc(q.w)} <span class="note">${esc(q.pos||'')}</span></div>`}<div class="opts">${q.opts.map((t,i)=>{const el=q.elim&&q.elim.includes(i)&&BT.picked==null;return `<button type="button" class="opt${el?' elim':''}${BT.picked!=null?(i===q.ans?' right':i===BT.picked?' wrong':''):''}" data-bto="${i}"${BT.picked!=null||el?' disabled':''}>${esc(t)}</button>`}).join('')}</div>`:'<p class="note" style="text-align:center">對手進來後就會出題。</p>'}
