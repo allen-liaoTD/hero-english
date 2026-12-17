@@ -1,0 +1,1462 @@
+[
+ {
+  "id": "L01",
+  "title": "在便利商店結帳",
+  "lines": [
+   [
+    "W",
+    "Hi, can I pay for this with my phone?"
+   ],
+   [
+    "M",
+    "Sure. Just scan the code on this screen."
+   ],
+   [
+    "W",
+    "Great. Can you also heat up this rice box?"
+   ],
+   [
+    "M",
+    "No problem. It takes about one minute."
+   ],
+   [
+    "W",
+    "Thanks. I'll grab a bottle of tea while I wait."
+   ]
+  ],
+  "zh": [
+   "嗨，我可以用手機付這個嗎？",
+   "當然，掃這個螢幕上的條碼就好。",
+   "太好了。你也可以幫我微波這個便當嗎？",
+   "沒問題，大概需要一分鐘。",
+   "謝謝。我等的時候去拿一瓶茶。"
+  ],
+  "q": "Where are the speakers?",
+  "qzh": "說話的人在哪裡？",
+  "o": [
+   "At a library",
+   "At a convenience store",
+   "At a hospital",
+   "At a train station"
+  ],
+  "oz": [
+   "在圖書館",
+   "在便利商店",
+   "在醫院",
+   "在火車站"
+  ],
+  "a": 1
+ },
+ {
+  "id": "L02",
+  "title": "點珍珠奶茶",
+  "lines": [
+   [
+    "M",
+    "I'd like a large bubble milk tea, please."
+   ],
+   [
+    "W",
+    "How sweet would you like it?"
+   ],
+   [
+    "M",
+    "Half sugar, and less ice, please."
+   ],
+   [
+    "W",
+    "OK. That's sixty-five dollars."
+   ],
+   [
+    "M",
+    "Oh, I have a coupon for five dollars off."
+   ],
+   [
+    "W",
+    "Great, I'll take that off for you."
+   ]
+  ],
+  "zh": [
+   "我要一杯大杯珍珠奶茶，謝謝。",
+   "甜度要多少？",
+   "半糖，少冰，謝謝。",
+   "好的，總共六十五元。",
+   "喔，我有一張折價五元的優惠券。",
+   "好的，我幫你扣掉。"
+  ],
+  "q": "How much will the man pay?",
+  "qzh": "男子要付多少錢？",
+  "o": [
+   "Fifty-five dollars",
+   "Sixty-five dollars",
+   "Seventy dollars",
+   "Sixty dollars"
+  ],
+  "oz": [
+   "五十五元",
+   "六十五元",
+   "七十元",
+   "六十元"
+  ],
+  "a": 3
+ },
+ {
+  "id": "L03",
+  "title": "捷運迷路了",
+  "lines": [
+   [
+    "W",
+    "Excuse me, how do I get to the city zoo?"
+   ],
+   [
+    "M",
+    "Take the brown line and get off at the last stop."
+   ],
+   [
+    "W",
+    "Do I need to change trains?"
+   ],
+   [
+    "M",
+    "Yes, change to the brown line at the next station."
+   ],
+   [
+    "W",
+    "Thank you so much for your help."
+   ]
+  ],
+  "zh": [
+   "不好意思，請問去市立動物園怎麼走？",
+   "搭棕線，在最後一站下車。",
+   "我需要轉車嗎？",
+   "要，在下一站轉棕線。",
+   "非常感謝你的幫忙。"
+  ],
+  "q": "What will the woman do at the next station?",
+  "qzh": "女子在下一站會做什麼？",
+  "o": [
+   "Change trains",
+   "Buy a ticket",
+   "Leave the station",
+   "Visit the zoo"
+  ],
+  "oz": [
+   "轉車",
+   "買票",
+   "出站",
+   "參觀動物園"
+  ],
+  "a": 0
+ },
+ {
+  "id": "L04",
+  "title": "打工排班",
+  "lines": [
+   [
+    "M",
+    "Hi, Amy. Can you work this Saturday morning?"
+   ],
+   [
+    "W",
+    "Sorry, I have a math class on Saturday mornings."
+   ],
+   [
+    "M",
+    "How about Saturday afternoon, from two to six?"
+   ],
+   [
+    "W",
+    "That's fine. My class ends at noon."
+   ],
+   [
+    "M",
+    "Great. I'll put you on the schedule."
+   ]
+  ],
+  "zh": [
+   "嗨，Amy。妳這週六早上可以上班嗎？",
+   "抱歉，我週六早上有數學課。",
+   "那週六下午兩點到六點呢？",
+   "可以，我的課中午就結束了。",
+   "太好了，我會把妳排進班表。"
+  ],
+  "q": "When will the woman work on Saturday?",
+  "qzh": "女子週六什麼時候上班？",
+  "o": [
+   "In the morning",
+   "At noon",
+   "In the evening",
+   "In the afternoon"
+  ],
+  "oz": [
+   "早上",
+   "中午",
+   "晚上",
+   "下午"
+  ],
+  "a": 3
+ },
+ {
+  "id": "L05",
+  "title": "夜市買小吃",
+  "lines": [
+   [
+    "W",
+    "These sausages smell so good. How much are they?"
+   ],
+   [
+    "M",
+    "Forty dollars each, or three for one hundred."
+   ],
+   [
+    "W",
+    "I'll take three. My friends want some too."
+   ],
+   [
+    "M",
+    "Do you want them spicy or not?"
+   ],
+   [
+    "W",
+    "Not spicy, please. One of my friends can't eat spicy food."
+   ]
+  ],
+  "zh": [
+   "這些香腸好香喔，多少錢？",
+   "一根四十元，三根一百元。",
+   "我要三根，我朋友也想吃。",
+   "要辣還是不辣？",
+   "不要辣，謝謝。我有個朋友不能吃辣。"
+  ],
+  "q": "Why does the woman buy three sausages?",
+  "qzh": "女子為什麼買三根香腸？",
+  "o": [
+   "They are free today",
+   "She is very hungry",
+   "Her friends want some",
+   "The man asks her to"
+  ],
+  "oz": [
+   "今天免費",
+   "她很餓",
+   "她的朋友也想吃",
+   "男子要她買"
+  ],
+  "a": 2
+ },
+ {
+  "id": "L06",
+  "title": "公司電話留言",
+  "lines": [
+   [
+    "M",
+    "Good morning, Sunrise Trading. How can I help you?"
+   ],
+   [
+    "W",
+    "Hi, may I speak to Mr. Lin, please?"
+   ],
+   [
+    "M",
+    "Sorry, he's in a meeting until three."
+   ],
+   [
+    "W",
+    "Could you ask him to call me back?"
+   ],
+   [
+    "M",
+    "Sure. May I have your name and number?"
+   ]
+  ],
+  "zh": [
+   "早安，日昇貿易，請問有什麼需要幫忙的嗎？",
+   "嗨，請問林先生在嗎？",
+   "抱歉，他開會開到三點。",
+   "可以請他回電給我嗎？",
+   "好的，可以告訴我您的姓名和電話嗎？"
+  ],
+  "q": "What will the man probably do next?",
+  "qzh": "男子接下來可能會做什麼？",
+  "o": [
+   "Join the meeting",
+   "Write down a message",
+   "Call Mr. Lin's family",
+   "Hang up the phone"
+  ],
+  "oz": [
+   "參加會議",
+   "記下留言",
+   "打電話給林先生的家人",
+   "掛掉電話"
+  ],
+  "a": 1
+ },
+ {
+  "id": "L07",
+  "title": "網購退貨",
+  "lines": [
+   [
+    "W",
+    "I want to return this jacket I bought online."
+   ],
+   [
+    "M",
+    "Sure. What's wrong with it?"
+   ],
+   [
+    "W",
+    "It's too small. I ordered a medium, but this is small."
+   ],
+   [
+    "M",
+    "Sorry about that. Do you want a refund or a new one?"
+   ],
+   [
+    "W",
+    "I'll just take the right size, please."
+   ]
+  ],
+  "zh": [
+   "我想退這件網購的外套。",
+   "好的，有什麼問題嗎？",
+   "太小了。我訂的是M號，但這是S號。",
+   "很抱歉。您要退款還是換一件新的？",
+   "給我正確的尺寸就好，謝謝。"
+  ],
+  "q": "What does the woman want?",
+  "qzh": "女子想要什麼？",
+  "o": [
+   "Her money back",
+   "A different color",
+   "A medium-size jacket",
+   "A smaller jacket"
+  ],
+  "oz": [
+   "退款",
+   "不同的顏色",
+   "一件M號外套",
+   "一件更小的外套"
+  ],
+  "a": 2
+ },
+ {
+  "id": "L08",
+  "title": "飯店入住",
+  "lines": [
+   [
+    "M",
+    "Hello, I have a reservation under the name Chen."
+   ],
+   [
+    "W",
+    "Yes, Mr. Chen. A double room for two nights."
+   ],
+   [
+    "M",
+    "That's right. Is breakfast included?"
+   ],
+   [
+    "W",
+    "Yes, it's served from seven to ten on the second floor."
+   ],
+   [
+    "M",
+    "Great. And what time is check-out?"
+   ],
+   [
+    "W",
+    "Check-out is at eleven. Here's your key card."
+   ]
+  ],
+  "zh": [
+   "你好，我有用陳的名字訂房。",
+   "是的，陳先生。雙人房住兩晚。",
+   "沒錯。有含早餐嗎？",
+   "有，早餐七點到十點在二樓供應。",
+   "太好了。那幾點退房？",
+   "十一點退房。這是您的房卡。"
+  ],
+  "q": "Where can the man eat breakfast?",
+  "qzh": "男子可以在哪裡吃早餐？",
+  "o": [
+   "On the second floor",
+   "In his room",
+   "At a cafe outside",
+   "In the lobby"
+  ],
+  "oz": [
+   "在二樓",
+   "在他的房間",
+   "在外面的咖啡店",
+   "在大廳"
+  ],
+  "a": 0
+ },
+ {
+  "id": "L09",
+  "title": "工作面試",
+  "lines": [
+   [
+    "W",
+    "Thanks for coming. Why do you want this job?"
+   ],
+   [
+    "M",
+    "I enjoy working with people and I like sales."
+   ],
+   [
+    "W",
+    "Do you have any work experience?"
+   ],
+   [
+    "M",
+    "Yes, I worked at a clothing store for a year."
+   ],
+   [
+    "W",
+    "Good. Can you start next Monday?"
+   ],
+   [
+    "M",
+    "Yes, of course. Thank you very much!"
+   ]
+  ],
+  "zh": [
+   "謝謝你來。你為什麼想要這份工作？",
+   "我喜歡和人相處，也喜歡銷售。",
+   "你有任何工作經驗嗎？",
+   "有，我在一家服飾店工作過一年。",
+   "很好。你下週一可以開始上班嗎？",
+   "可以，當然。非常謝謝您！"
+  ],
+  "q": "What is the man doing?",
+  "qzh": "男子正在做什麼？",
+  "o": [
+   "Buying clothes",
+   "Having a job interview",
+   "Selling a car",
+   "Taking a test at school"
+  ],
+  "oz": [
+   "買衣服",
+   "參加工作面試",
+   "賣車",
+   "在學校考試"
+  ],
+  "a": 1
+ },
+ {
+  "id": "L10",
+  "title": "看醫生掛號",
+  "lines": [
+   [
+    "M",
+    "Hi, I'd like to see a doctor this afternoon."
+   ],
+   [
+    "W",
+    "Sure. What seems to be the problem?"
+   ],
+   [
+    "M",
+    "I have a bad cough and a sore throat."
+   ],
+   [
+    "W",
+    "Dr. Wu is free at four. Is that OK?"
+   ],
+   [
+    "M",
+    "Yes. Do I need to bring my health card?"
+   ],
+   [
+    "W",
+    "Yes, please. And come ten minutes early."
+   ]
+  ],
+  "zh": [
+   "嗨，我想今天下午看醫生。",
+   "好的，哪裡不舒服呢？",
+   "我咳得很厲害，喉嚨也痛。",
+   "吳醫師四點有空，可以嗎？",
+   "可以。我需要帶健保卡嗎？",
+   "要，麻煩帶來。請提早十分鐘到。"
+  ],
+  "q": "What time should the man arrive?",
+  "qzh": "男子應該幾點到？",
+  "o": [
+   "At 4:10",
+   "At 4:00",
+   "At 3:50",
+   "At 3:00"
+  ],
+  "oz": [
+   "四點十分",
+   "四點",
+   "三點五十分",
+   "三點"
+  ],
+  "a": 2
+ },
+ {
+  "id": "L11",
+  "title": "加入社團",
+  "lines": [
+   [
+    "W",
+    "Are you joining any school clubs this year?"
+   ],
+   [
+    "M",
+    "I'm thinking about the guitar club. How about you?"
+   ],
+   [
+    "W",
+    "I want to join the English drama club."
+   ],
+   [
+    "M",
+    "Cool. You're really good at acting."
+   ],
+   [
+    "W",
+    "Thanks! They meet every Wednesday after school."
+   ]
+  ],
+  "zh": [
+   "你今年有要參加學校社團嗎？",
+   "我在考慮吉他社。妳呢？",
+   "我想參加英語話劇社。",
+   "酷喔，妳演戲真的很厲害。",
+   "謝謝！他們每週三放學後集合。"
+  ],
+  "q": "Which club will the woman join?",
+  "qzh": "女子會參加哪個社團？",
+  "o": [
+   "The guitar club",
+   "The dance club",
+   "The basketball club",
+   "The English drama club"
+  ],
+  "oz": [
+   "吉他社",
+   "熱舞社",
+   "籃球社",
+   "英語話劇社"
+  ],
+  "a": 3
+ },
+ {
+  "id": "L12",
+  "title": "期中考時間",
+  "lines": [
+   [
+    "M",
+    "When is our English midterm exam?"
+   ],
+   [
+    "W",
+    "It was on Tuesday, but the teacher moved it."
+   ],
+   [
+    "M",
+    "Really? To which day?"
+   ],
+   [
+    "W",
+    "One day later, because of the school sports day."
+   ],
+   [
+    "M",
+    "Good. I'll have more time to study."
+   ]
+  ],
+  "zh": [
+   "我們的英文期中考是什麼時候？",
+   "本來在星期二，但老師改時間了。",
+   "真的嗎？改到哪一天？",
+   "延後一天，因為學校運動會。",
+   "很好，我會有更多時間讀書。"
+  ],
+  "q": "When is the English exam now?",
+  "qzh": "英文考試現在是哪一天？",
+  "o": [
+   "On Monday",
+   "On Tuesday",
+   "On Wednesday",
+   "On Thursday"
+  ],
+  "oz": [
+   "星期一",
+   "星期二",
+   "星期三",
+   "星期四"
+  ],
+  "a": 2
+ },
+ {
+  "id": "L13",
+  "title": "銀行開戶",
+  "lines": [
+   [
+    "W",
+    "Good afternoon. I'd like to open a bank account."
+   ],
+   [
+    "M",
+    "Sure. Do you have your ID card with you?"
+   ],
+   [
+    "W",
+    "Yes, here it is. I'm seventeen. Is that OK?"
+   ],
+   [
+    "M",
+    "You'll need a parent to come with you."
+   ],
+   [
+    "W",
+    "Oh, I see. I'll come back with my mom tomorrow."
+   ]
+  ],
+  "zh": [
+   "午安，我想開一個銀行帳戶。",
+   "好的。您有帶身分證嗎？",
+   "有，在這裡。我十七歲，可以嗎？",
+   "您需要一位家長陪同。",
+   "喔，我懂了。我明天會跟我媽媽再來。"
+  ],
+  "q": "Why can't the woman open an account today?",
+  "qzh": "女子為什麼今天不能開戶？",
+  "o": [
+   "She needs a parent with her",
+   "She forgot her ID card",
+   "The bank is closing",
+   "She has no money"
+  ],
+  "oz": [
+   "她需要家長陪同",
+   "她忘了帶身分證",
+   "銀行要關門了",
+   "她沒有錢"
+  ],
+  "a": 0
+ },
+ {
+  "id": "L14",
+  "title": "外送遲到",
+  "lines": [
+   [
+    "M",
+    "Hello, I ordered dinner an hour ago, but it's not here."
+   ],
+   [
+    "W",
+    "I'm sorry. Can I have your order number?"
+   ],
+   [
+    "M",
+    "Sure, it's five two eight seven."
+   ],
+   [
+    "W",
+    "The driver had a flat tire. He'll be there in ten minutes."
+   ],
+   [
+    "M",
+    "OK, I'll wait. Thanks for checking."
+   ]
+  ],
+  "zh": [
+   "喂，我一小時前訂了晚餐，但還沒送到。",
+   "很抱歉，可以給我您的訂單編號嗎？",
+   "好的，是五二八七。",
+   "外送員的輪胎爆了，他十分鐘後會到。",
+   "好，我會等。謝謝你幫我查。"
+  ],
+  "q": "Why is the food late?",
+  "qzh": "食物為什麼遲到？",
+  "o": [
+   "The restaurant was closed",
+   "The driver got lost",
+   "The driver's tire was broken",
+   "The man gave the wrong address"
+  ],
+  "oz": [
+   "餐廳沒開",
+   "外送員迷路了",
+   "外送員的輪胎壞了",
+   "男子給錯地址"
+  ],
+  "a": 2
+ },
+ {
+  "id": "L15",
+  "title": "餐廳訂位",
+  "lines": [
+   [
+    "W",
+    "Hi, I'd like to book a table for Friday night."
+   ],
+   [
+    "M",
+    "Sure. For how many people?"
+   ],
+   [
+    "W",
+    "Six people, at seven o'clock."
+   ],
+   [
+    "M",
+    "Sorry, we're full at seven. How about eight?"
+   ],
+   [
+    "W",
+    "Hmm, that's a little late, but it's fine."
+   ]
+  ],
+  "zh": [
+   "嗨，我想訂週五晚上的位子。",
+   "好的，請問幾位？",
+   "六位，七點。",
+   "抱歉，七點客滿了。八點可以嗎？",
+   "嗯，有點晚，不過沒關係。"
+  ],
+  "q": "What time will the woman's group eat dinner?",
+  "qzh": "女子一行人幾點吃晚餐？",
+  "o": [
+   "At six",
+   "At seven",
+   "At nine",
+   "At eight"
+  ],
+  "oz": [
+   "六點",
+   "七點",
+   "九點",
+   "八點"
+  ],
+  "a": 3
+ },
+ {
+  "id": "L16",
+  "title": "颱風假",
+  "lines": [
+   [
+    "M",
+    "Did you hear? There's no school tomorrow."
+   ],
+   [
+    "W",
+    "Really? Is it because of the typhoon?"
+   ],
+   [
+    "M",
+    "Yes. It will bring strong wind and heavy rain."
+   ],
+   [
+    "W",
+    "I'd better buy some food and water tonight."
+   ],
+   [
+    "M",
+    "Good idea. Stores may close tomorrow."
+   ]
+  ],
+  "zh": [
+   "你聽說了嗎？明天停課。",
+   "真的嗎？是因為颱風嗎？",
+   "對，颱風會帶來強風和豪雨。",
+   "我今晚最好去買一些食物和水。",
+   "好主意，明天商店可能會關門。"
+  ],
+  "q": "What will the woman probably do tonight?",
+  "qzh": "女子今晚可能會做什麼？",
+  "o": [
+   "Go to school",
+   "Go shopping for supplies",
+   "Go to the beach",
+   "Watch a movie"
+  ],
+  "oz": [
+   "去學校",
+   "去買生活用品",
+   "去海邊",
+   "看電影"
+  ],
+  "a": 1
+ },
+ {
+  "id": "L17",
+  "title": "挑生日禮物",
+  "lines": [
+   [
+    "W",
+    "It's Dad's birthday next week. What should we get him?"
+   ],
+   [
+    "M",
+    "How about a new tie for work?"
+   ],
+   [
+    "W",
+    "He has too many ties already."
+   ],
+   [
+    "M",
+    "Then what about running shoes? He started jogging."
+   ],
+   [
+    "W",
+    "Perfect! His old ones are really worn out."
+   ]
+  ],
+  "zh": [
+   "下週是爸爸生日，我們該送他什麼？",
+   "買一條上班用的新領帶如何？",
+   "他的領帶已經太多了。",
+   "那慢跑鞋呢？他開始慢跑了。",
+   "太好了！他的舊鞋真的很破了。"
+  ],
+  "q": "What will they buy for their father?",
+  "qzh": "他們會買什麼給爸爸？",
+  "o": [
+   "Running shoes",
+   "A tie",
+   "A watch",
+   "A birthday cake"
+  ],
+  "oz": [
+   "慢跑鞋",
+   "領帶",
+   "手錶",
+   "生日蛋糕"
+  ],
+  "a": 0
+ },
+ {
+  "id": "L18",
+  "title": "會議改時間",
+  "lines": [
+   [
+    "M",
+    "Jenny, the sales meeting is moved to Thursday."
+   ],
+   [
+    "W",
+    "Thursday morning? I'm visiting a client then."
+   ],
+   [
+    "M",
+    "No, it's at two in the afternoon."
+   ],
+   [
+    "W",
+    "That works. Which room is it in?"
+   ],
+   [
+    "M",
+    "Room 305, the same as last time."
+   ]
+  ],
+  "zh": [
+   "Jenny，業務會議改到星期四了。",
+   "星期四早上？我那時要拜訪客戶。",
+   "不是，是下午兩點。",
+   "那可以。在哪間會議室？",
+   "305室，跟上次一樣。"
+  ],
+  "q": "What does the woman mean by \"That works\"?",
+  "qzh": "女子說「That works」是什麼意思？",
+  "o": [
+   "The room is too small",
+   "She is busy all day",
+   "The machine is fixed",
+   "She can attend the meeting"
+  ],
+  "oz": [
+   "會議室太小",
+   "她整天都很忙",
+   "機器修好了",
+   "她可以參加會議"
+  ],
+  "a": 3
+ },
+ {
+  "id": "L19",
+  "title": "買火車票",
+  "lines": [
+   [
+    "W",
+    "One ticket to Tainan, please."
+   ],
+   [
+    "M",
+    "The next train leaves at 9:15. Is that OK?"
+   ],
+   [
+    "W",
+    "Is there anything earlier?"
+   ],
+   [
+    "M",
+    "There's one at 8:40, but it's standing room only."
+   ],
+   [
+    "W",
+    "I don't want to stand for three hours. I'll take the later one."
+   ]
+  ],
+  "zh": [
+   "一張到台南的票，謝謝。",
+   "下一班車九點十五分開，可以嗎？",
+   "有更早的嗎？",
+   "八點四十分有一班，但只剩站票。",
+   "我不想站三個小時，我搭晚一點那班。"
+  ],
+  "q": "Which train will the woman take?",
+  "qzh": "女子會搭哪班火車？",
+  "o": [
+   "The 8:40 train",
+   "The 9:15 train",
+   "The 9:40 train",
+   "The 3:00 train"
+  ],
+  "oz": [
+   "八點四十分的車",
+   "九點十五分的車",
+   "九點四十分的車",
+   "三點的車"
+  ],
+  "a": 1
+ },
+ {
+  "id": "L20",
+  "title": "遺失錢包",
+  "lines": [
+   [
+    "M",
+    "Excuse me, I think I left my wallet on the bus."
+   ],
+   [
+    "W",
+    "What does it look like?"
+   ],
+   [
+    "M",
+    "It's black, with my student card inside."
+   ],
+   [
+    "W",
+    "Let me check. Is this yours?"
+   ],
+   [
+    "M",
+    "Yes! Thank you so much. I was so worried."
+   ]
+  ],
+  "zh": [
+   "不好意思，我想我把錢包忘在公車上了。",
+   "它長什麼樣子？",
+   "黑色的，裡面有我的學生證。",
+   "我查一下。這是你的嗎？",
+   "是的！非常謝謝妳，我好擔心。"
+  ],
+  "q": "How does the man feel at the end?",
+  "qzh": "男子最後感覺如何？",
+  "o": [
+   "Angry",
+   "Bored",
+   "Relieved",
+   "Sleepy"
+  ],
+  "oz": [
+   "生氣",
+   "無聊",
+   "鬆了一口氣",
+   "想睡"
+  ],
+  "a": 2
+ },
+ {
+  "id": "L21",
+  "title": "圖書館借書",
+  "lines": [
+   [
+    "W",
+    "Hi, I'd like to borrow these three books."
+   ],
+   [
+    "M",
+    "Sure. You can keep them for two weeks."
+   ],
+   [
+    "W",
+    "Can I borrow this magazine too?"
+   ],
+   [
+    "M",
+    "Sorry, magazines must stay in the library."
+   ],
+   [
+    "W",
+    "OK, I'll read it here before I leave."
+   ]
+  ],
+  "zh": [
+   "嗨，我想借這三本書。",
+   "好的，妳可以借兩週。",
+   "我也可以借這本雜誌嗎？",
+   "抱歉，雜誌只能在館內看。",
+   "好，那我離開前在這裡看。"
+  ],
+  "q": "What does the man say about the magazine?",
+  "qzh": "男子對雜誌說了什麼？",
+  "o": [
+   "It is sold out",
+   "It cannot be taken home",
+   "It costs money",
+   "It is two weeks late"
+  ],
+  "oz": [
+   "賣完了",
+   "不能帶回家",
+   "要付錢",
+   "逾期兩週"
+  ],
+  "a": 1
+ },
+ {
+  "id": "L22",
+  "title": "影印機故障",
+  "lines": [
+   [
+    "M",
+    "The copy machine isn't working again."
+   ],
+   [
+    "W",
+    "Did you check the paper? It runs out a lot."
+   ],
+   [
+    "M",
+    "Yes, there's plenty of paper. The screen says error."
+   ],
+   [
+    "W",
+    "I'll call the repair company right now."
+   ],
+   [
+    "M",
+    "Thanks. I need fifty copies for the meeting."
+   ]
+  ],
+  "zh": [
+   "影印機又壞了。",
+   "你檢查紙了嗎？常常沒紙。",
+   "有，紙很多。螢幕顯示錯誤。",
+   "我現在就打給維修公司。",
+   "謝謝。我開會需要五十份影本。"
+  ],
+  "q": "What will the woman do next?",
+  "qzh": "女子接下來會做什麼？",
+  "o": [
+   "Call for repair service",
+   "Buy more paper",
+   "Make fifty copies",
+   "Cancel the meeting"
+  ],
+  "oz": [
+   "打電話請人維修",
+   "買更多紙",
+   "印五十份",
+   "取消會議"
+  ],
+  "a": 0
+ },
+ {
+  "id": "L23",
+  "title": "服飾店試穿",
+  "lines": [
+   [
+    "W",
+    "Can I try on this dress in blue?"
+   ],
+   [
+    "M",
+    "Sorry, we only have red and white in your size."
+   ],
+   [
+    "W",
+    "Hmm, I already have a red one at home."
+   ],
+   [
+    "M",
+    "The white one would look great for summer."
+   ],
+   [
+    "W",
+    "You're right. Let me try that one."
+   ]
+  ],
+  "zh": [
+   "我可以試穿這件洋裝的藍色款嗎？",
+   "抱歉，妳的尺寸只剩紅色和白色。",
+   "嗯，我家裡已經有一件紅色的了。",
+   "白色那件夏天穿會很好看。",
+   "你說得對，我試試那件。"
+  ],
+  "q": "What color dress will the woman try on?",
+  "qzh": "女子會試穿什麼顏色的洋裝？",
+  "o": [
+   "Blue",
+   "Red",
+   "Black",
+   "White"
+  ],
+  "oz": [
+   "藍色",
+   "紅色",
+   "黑色",
+   "白色"
+  ],
+  "a": 3
+ },
+ {
+  "id": "L24",
+  "title": "寄包裹",
+  "lines": [
+   [
+    "M",
+    "I want to send this box to Hualien."
+   ],
+   [
+    "W",
+    "Regular mail takes three days. Express takes one day."
+   ],
+   [
+    "M",
+    "How much is express?"
+   ],
+   [
+    "W",
+    "It's one hundred and twenty dollars."
+   ],
+   [
+    "M",
+    "OK. It's a gift for tomorrow, so I'll pay that."
+   ]
+  ],
+  "zh": [
+   "我想把這個箱子寄到花蓮。",
+   "一般郵件要三天，快遞要一天。",
+   "快遞多少錢？",
+   "一百二十元。",
+   "好，這是明天要用的禮物，所以我付這個。"
+  ],
+  "q": "Why does the man choose express?",
+  "qzh": "男子為什麼選快遞？",
+  "o": [
+   "It is cheaper",
+   "The box is heavy",
+   "The gift must arrive soon",
+   "Regular mail is closed"
+  ],
+  "oz": [
+   "比較便宜",
+   "箱子很重",
+   "禮物必須盡快送到",
+   "一般郵件停止服務"
+  ],
+  "a": 2
+ },
+ {
+  "id": "L25",
+  "title": "約看電影",
+  "lines": [
+   [
+    "W",
+    "Do you want to see a movie on Sunday?"
+   ],
+   [
+    "M",
+    "I'd love to, but I have to study for a test."
+   ],
+   [
+    "W",
+    "What about Saturday night, then?"
+   ],
+   [
+    "M",
+    "Sure, I'll finish studying by then."
+   ],
+   [
+    "W",
+    "Great. Let's meet at the theater at seven."
+   ]
+  ],
+  "zh": [
+   "你星期天想看電影嗎？",
+   "我很想，但我得準備考試。",
+   "那星期六晚上呢？",
+   "好啊，那時我就讀完了。",
+   "太好了，七點在電影院見。"
+  ],
+  "q": "When will they see a movie?",
+  "qzh": "他們什麼時候去看電影？",
+  "o": [
+   "On Sunday afternoon",
+   "On Saturday night",
+   "On Friday night",
+   "On Sunday night"
+  ],
+  "oz": [
+   "星期天下午",
+   "星期六晚上",
+   "星期五晚上",
+   "星期天晚上"
+  ],
+  "a": 1
+ },
+ {
+  "id": "L26",
+  "title": "客戶詢價",
+  "lines": [
+   [
+    "M",
+    "Hello, I'm calling about your office chairs."
+   ],
+   [
+    "W",
+    "Sure. They're two thousand dollars each."
+   ],
+   [
+    "M",
+    "We need twenty. Is there a discount?"
+   ],
+   [
+    "W",
+    "Yes, ten percent off for orders over ten chairs."
+   ],
+   [
+    "M",
+    "Great. Please send me a price list by email."
+   ]
+  ],
+  "zh": [
+   "您好，我打來詢問貴公司的辦公椅。",
+   "好的，一張兩千元。",
+   "我們需要二十張，有折扣嗎？",
+   "有，超過十張打九折。",
+   "太好了，請用電子郵件寄價目表給我。"
+  ],
+  "q": "How much is one chair with the discount?",
+  "qzh": "打折後一張椅子多少錢？",
+  "o": [
+   "1,800 dollars",
+   "2,000 dollars",
+   "1,000 dollars",
+   "200 dollars"
+  ],
+  "oz": [
+   "一千八百元",
+   "兩千元",
+   "一千元",
+   "兩百元"
+  ],
+  "a": 0
+ },
+ {
+  "id": "L27",
+  "title": "健身房會員",
+  "lines": [
+   [
+    "W",
+    "How much is a gym membership here?"
+   ],
+   [
+    "M",
+    "It's eight hundred a month, or eight thousand a year."
+   ],
+   [
+    "W",
+    "Is there a student price?"
+   ],
+   [
+    "M",
+    "Yes, students pay half. Just show your student card."
+   ],
+   [
+    "W",
+    "Great. I'll pay for one month first."
+   ]
+  ],
+  "zh": [
+   "這裡的健身房會員多少錢？",
+   "一個月八百，一年八千。",
+   "有學生價嗎？",
+   "有，學生半價，出示學生證就好。",
+   "太好了，我先付一個月。"
+  ],
+  "q": "How much will the woman pay?",
+  "qzh": "女子要付多少錢？",
+  "o": [
+   "800 dollars",
+   "8,000 dollars",
+   "4,000 dollars",
+   "400 dollars"
+  ],
+  "oz": [
+   "八百元",
+   "八千元",
+   "四千元",
+   "四百元"
+  ],
+  "a": 3
+ },
+ {
+  "id": "L28",
+  "title": "請病假",
+  "lines": [
+   [
+    "M",
+    "Hi, Ms. Huang. This is Kevin from the sales team."
+   ],
+   [
+    "W",
+    "Hi, Kevin. You don't sound very well."
+   ],
+   [
+    "M",
+    "I have a fever. Can I take today off?"
+   ],
+   [
+    "W",
+    "Of course. Get some rest and see a doctor."
+   ],
+   [
+    "M",
+    "Thanks. I'll send you the report tomorrow."
+   ]
+  ],
+  "zh": [
+   "嗨，黃小姐。我是業務部的Kevin。",
+   "嗨，Kevin。你聽起來不太好。",
+   "我發燒了。我今天可以請假嗎？",
+   "當然，好好休息，去看醫生。",
+   "謝謝，我明天把報告寄給您。"
+  ],
+  "q": "Why is the man calling?",
+  "qzh": "男子為什麼打電話？",
+  "o": [
+   "To order a report",
+   "To ask for sick leave",
+   "To make a doctor's appointment",
+   "To invite her to lunch"
+  ],
+  "oz": [
+   "訂一份報告",
+   "請病假",
+   "預約看醫生",
+   "邀她吃午餐"
+  ],
+  "a": 1
+ },
+ {
+  "id": "L29",
+  "title": "早餐店點餐",
+  "lines": [
+   [
+    "W",
+    "Good morning. What would you like?"
+   ],
+   [
+    "M",
+    "A ham and egg sandwich and a black tea, please."
+   ],
+   [
+    "W",
+    "For here or to go?"
+   ],
+   [
+    "M",
+    "To go, please. I'm late for school."
+   ],
+   [
+    "W",
+    "OK, it'll be ready in three minutes."
+   ]
+  ],
+  "zh": [
+   "早安，要吃什麼？",
+   "一份火腿蛋三明治和一杯紅茶，謝謝。",
+   "內用還是外帶？",
+   "外帶，謝謝。我上學要遲到了。",
+   "好，三分鐘就好。"
+  ],
+  "q": "Why does the man want his food to go?",
+  "qzh": "男子為什麼要外帶？",
+  "o": [
+   "The shop is full",
+   "He wants to eat at home",
+   "He is in a hurry",
+   "He doesn't like the shop"
+  ],
+  "oz": [
+   "店裡客滿",
+   "他想在家吃",
+   "他在趕時間",
+   "他不喜歡這家店"
+  ],
+  "a": 2
+ },
+ {
+  "id": "L30",
+  "title": "搬家找房子",
+  "lines": [
+   [
+    "M",
+    "I'm looking for a room near the university."
+   ],
+   [
+    "W",
+    "This one is a five-minute walk from campus."
+   ],
+   [
+    "M",
+    "Nice. How much is the rent?"
+   ],
+   [
+    "W",
+    "Six thousand a month, and water is included."
+   ],
+   [
+    "M",
+    "That's a good price. Can I see the room now?"
+   ]
+  ],
+  "zh": [
+   "我在找大學附近的房間。",
+   "這間走路到校園五分鐘。",
+   "不錯。房租多少？",
+   "一個月六千，含水費。",
+   "價格不錯。我現在可以看房間嗎？"
+  ],
+  "q": "What will the man probably do next?",
+  "qzh": "男子接下來可能會做什麼？",
+  "o": [
+   "Look at the room",
+   "Walk to the university",
+   "Pay the water bill",
+   "Look for another room"
+  ],
+  "oz": [
+   "看房間",
+   "走去大學",
+   "繳水費",
+   "找別的房間"
+  ],
+  "a": 0
+ }
+]

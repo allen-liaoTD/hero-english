@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""v2.7 煙霧測試：本機啟動靜態伺服器，用 Chromium 打開公開版與測試版，檢查主控台錯誤與關鍵資料。"""
+import subprocess, sys, time, json, threading, http.server, socketserver, functools, os
+from playwright.sync_api import sync_playwright
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PORT = 8765
+
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a): pass
+
+def serve():
+    handler = functools.partial(Quiet, directory=ROOT)
+    socketserver.TCPServer.allow_reuse_address = True
+    srv = socketserver.ThreadingTCPServer(("127.0.0.1", PORT), handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv
+
+def main():
+    srv = serve()
+    fails = []
+    with sync_playwright() as p:
+        b = p.chromium.launch(executable_path="/usr/bin/chromium", args=["--no-sandbox"])
+        def page_test(url, label, checks):
+            ctx = b.new_context(viewport={"width": 390, "height": 844}, user_agent="Mozilla/5.0 (Linux; Android 13) Chrome/120 Mobile Safari/537.36")
+            ctx.route("**/fonts.googleapis.com/**", lambda r: r.abort())
+            ctx.route("**/fonts.gstatic.com/**", lambda r: r.abort())
+            pg = ctx.new_page()
+            errs, bad = [], []
+            pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+            pg.on("pageerror", lambda e: errs.append("PAGEERROR " + str(e)))
+            pg.on("response", lambda r: bad.append(f"{r.status} {r.url}") if r.status >= 400 else None)
+            pg.goto(url, wait_until="domcontentloaded", timeout=30000)
+            pg.wait_for_timeout(2500)
+            for name, fn in checks:
+                try:
+                    r = fn(pg)
+                    print(f"  [{'OK' if r else 'FAIL'}] {label} · {name}: {r}")
+                    if not r: fails.append(f"{label}·{name}")
+                except Exception as e:
+                    print(f"  [FAIL] {label} · {name}: {e}")
+                    fails.append(f"{label}·{name}")
+            real = [e for e in errs if "favicon" not in e and "ERR_FAILED" not in e]
+            print(f"  console errors: {real[:6]}")
+            if real: fails.append(f"{label}·console")
+            badf = [x for x in bad if 'favicon' not in x]
+            print(f"  4xx/5xx: {badf[:8]}")
+            if badf: fails.append(f"{label}·404")
+            ctx.close()
+
+        H = f"http://127.0.0.1:{PORT}/index.html"
+        S = f"http://127.0.0.1:{PORT}/staging/"
+        ev = lambda js: (lambda pg: pg.evaluate("window.__HXEV(" + json.dumps(js) + ")"))
+
+        page_test(H, "公開版", [
+            ("標題", ev("document.title")),
+            ("版本 v2.7", ev("document.getElementById('buildTag').textContent==='v2.7'")),
+            ("角色 12 位（含 h10/h11）", ev("Object.keys(HEROES).length===12&&HEROES.h10[0]==='時間大師'&&HEROES.h11[0]==='火焰老爺'")),
+            ("heroes.json 載入", ev("HEROES.h0[2].includes('4 瓶')")),
+            ("單字 336", ev("WORDS_RAW.trim().split('\\n').length")),
+            ("歷屆題庫載入", ev("new Promise(r=>setTimeout(()=>r(EXD&&EXD.papers.length===13&&EXD.items.length===559),1500))")),
+            ("每日練習載入", ev("new Promise(r=>dlyLoad().then(()=>r(!!(DLY.L&&DLY.R)&&!DLY.err)).catch(e=>r(false)))")),
+            ("機器人對戰（森林弓手）可開局", ev("(()=>{btBot('easy');BT.opp.h='h2';const hp=BT.hp;potPass('h10','me');const a=BT.anc>Date.now();potPass('h11','me');return a&&BT.opp.ef.burn===3&&BT.hp===hp})()")),
+            ("蠟燒扣血/錨點保護", ev("(()=>{btBot('easy');BT.opp.h='h11';fxMe('burn','x');const b=BT.ef.burn;BT.anc=Date.now()+5000;BT.ancH=BT.hp;hurt(BT,'h0',150,'me');const p=BT.hp===1;BT.anc=0;return b===3&&p})()")),
+            ("星光封印", ev("(()=>{btBot('easy');potPass('h3','me');return BT.opp.sil>Date.now()})()")),
+            ("藍色騎士減傷/森林弓手暴擊函式", ev("typeof defend==='function'&&defend({hp:10},'h1',10)[0]===8")),
+            ("測驗複習 qzRecH", ev("typeof qzRecH==='function'")),
+            ("STAGE=false", ev("STAGE===false")),
+        ])
+        page_test(S, "測試版", [
+            ("標題含測試版", ev("document.title")),
+            ("STAGE=true", ev("STAGE===true")),
+            ("載入同一份程式（角色 12 位）", ev("Object.keys(HEROES).length===12")),
+            ("測試版資料目錄", ev("JSON.stringify(Object.keys(hxData('heroes.json')||{}).length)")),
+            ("橫幅顯示", ev("!!document.body.textContent.includes('測試版')")),
+            ("歷屆題庫載入（../exam）", ev("new Promise(r=>setTimeout(()=>r(EXD&&EXD.papers.length===13),1500))")),
+        ])
+        b.close()
+    srv.shutdown()
+    print("\nFAILS:", fails if fails else "none")
+    sys.exit(1 if fails else 0)
+
+main()

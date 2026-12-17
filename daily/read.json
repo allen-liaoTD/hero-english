@@ -1,0 +1,2462 @@
+[
+ {
+  "id": "R01",
+  "title": "打工的第一天",
+  "kind": "短文",
+  "text": "Last Saturday was Amy's first day at a small bubble tea shop near her school. She was nervous because she had never worked before. The manager, Mr. Lin, showed her how to use the cash register and how to make the drinks. At first, Amy was slow, and a customer complained about waiting too long. Amy said sorry and smiled. Later, a coworker taught her an easy way to remember the orders.\nBy the end of the day, Amy felt much better. She made more than fifty drinks and did not make any mistakes in the afternoon. Mr. Lin told her she did a good job. Amy was tired, but she was proud of herself. She is going to use the money to buy a new laptop for school.",
+  "zh": "上週六是艾咪在學校附近一間小手搖飲料店上班的第一天。她很緊張，因為她以前從來沒有工作過。店長林先生教她怎麼使用收銀機，以及怎麼做飲料。一開始艾咪動作很慢，有一位客人抱怨等太久。艾咪向他道歉並微笑。後來，一位同事教她一個記住點單的簡單方法。\n到了下班時，艾咪覺得好多了。她做了五十多杯飲料，而且下午都沒有出錯。林先生稱讚她做得很好。艾咪雖然很累，但她為自己感到驕傲。她打算用這筆錢買一台上學用的新筆電。",
+  "qs": [
+   {
+    "q": "What is the main idea of the passage?",
+    "qzh": "這篇文章的主旨是什麼？",
+    "o": [
+     "How Amy's first day at work went",
+     "Amy's school life",
+     "How to make bubble tea at home",
+     "Why customers often complain"
+    ],
+    "oz": [
+     "艾咪第一天上班的經過",
+     "艾咪的學校生活",
+     "如何在家做珍珠奶茶",
+     "為什麼客人常常抱怨"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Who helped Amy remember the orders?",
+    "qzh": "誰幫助艾咪記住點單？",
+    "o": [
+     "Mr. Lin",
+     "A coworker",
+     "A customer",
+     "Her teacher"
+    ],
+    "oz": [
+     "林先生",
+     "一位同事",
+     "一位客人",
+     "她的老師"
+    ],
+    "a": 1
+   },
+   {
+    "q": "How did Amy most likely feel at the end of the day?",
+    "qzh": "下班時艾咪最可能有什麼感受？",
+    "o": [
+     "Angry and sad",
+     "Bored and sleepy",
+     "Tired but proud",
+     "Worried about losing her job"
+    ],
+    "oz": [
+     "生氣又難過",
+     "無聊又想睡",
+     "很累但很驕傲",
+     "擔心丟掉工作"
+    ],
+    "a": 2
+   }
+  ],
+  "words": [
+   [
+    "cash register",
+    "收銀機"
+   ],
+   [
+    "customer",
+    "顧客"
+   ],
+   [
+    "complain",
+    "抱怨"
+   ],
+   [
+    "coworker",
+    "同事"
+   ],
+   [
+    "proud",
+    "驕傲的"
+   ]
+  ]
+ },
+ {
+  "id": "R02",
+  "title": "颱風停班停課",
+  "kind": "公告",
+  "text": "NOTICE: Typhoon Day\nDue to Typhoon Lulu, the city government has announced that all schools and offices will be closed tomorrow, Wednesday, August 21. Strong winds and heavy rain are expected from tonight until Thursday morning.\nPlease follow these safety tips:\n1. Stay indoors and do not go to the beach or the mountains.\n2. Prepare water, food, flashlights, and batteries.\n3. Keep your phone charged in case the power goes out.\n4. Move plants and bikes away from windows and balconies.\nStudents should check the school website on Thursday at 6 a.m. to find out whether classes will start again. The exam planned for Wednesday will be moved to next Monday. If you need help, please call the school office at 02-2345-6789.\n— Student Affairs Office",
+  "zh": "公告：颱風假\n由於露露颱風來襲，市政府宣布明天（8月21日星期三）停止上班上課。預計從今晚到星期四早上會有強風豪雨。\n請遵守以下安全守則：\n1. 待在室內，不要去海邊或山區。\n2. 準備好飲用水、食物、手電筒和電池。\n3. 保持手機電量充足，以防停電。\n4. 將盆栽和腳踏車移離窗戶和陽台。\n學生請於星期四早上6點查看學校網站，確認是否恢復上課。原訂星期三的考試將延到下星期一舉行。如需協助，請撥打學校辦公室電話02-2345-6789。\n——學務處",
+  "qs": [
+   {
+    "q": "What is the main purpose of this notice?",
+    "qzh": "這則公告的主要目的是什麼？",
+    "o": [
+     "To announce the date of a new exam",
+     "To invite students to the beach",
+     "To sell flashlights and batteries",
+     "To tell students that school is closed because of a typhoon"
+    ],
+    "oz": [
+     "宣布新考試的日期",
+     "邀請學生去海邊",
+     "販售手電筒和電池",
+     "告知學生因颱風停課"
+    ],
+    "a": 3
+   },
+   {
+    "q": "When should students check the school website?",
+    "qzh": "學生應該什麼時候查看學校網站？",
+    "o": [
+     "On Thursday at 6 a.m.",
+     "On Wednesday night",
+     "On Monday morning",
+     "Tonight"
+    ],
+    "oz": [
+     "星期四早上6點",
+     "星期三晚上",
+     "星期一早上",
+     "今天晚上"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What will happen to the exam planned for Wednesday?",
+    "qzh": "原訂星期三的考試會怎麼樣？",
+    "o": [
+     "It will be canceled.",
+     "It will be held next Monday.",
+     "It will be taken online.",
+     "It will be held on Thursday."
+    ],
+    "oz": [
+     "將被取消。",
+     "將在下星期一舉行。",
+     "將改為線上考試。",
+     "將在星期四舉行。"
+    ],
+    "a": 1
+   }
+  ],
+  "words": [
+   [
+    "announce",
+    "宣布"
+   ],
+   [
+    "indoors",
+    "在室內"
+   ],
+   [
+    "flashlight",
+    "手電筒"
+   ],
+   [
+    "in case",
+    "以防萬一"
+   ],
+   [
+    "balcony",
+    "陽台"
+   ]
+  ]
+ },
+ {
+  "id": "R03",
+  "title": "捷運乘車規定",
+  "kind": "公告",
+  "text": "MRT Rules for All Passengers\nTo keep our trains clean and safe, please follow these rules:\n- No eating, drinking, or chewing gum inside stations or on trains. You may pay a fine of NT$1,500 to NT$7,500.\n- Give priority seats to the elderly, pregnant women, people with disabilities, and passengers with small children.\n- Stand on the right side of the escalator and hold the handrail.\n- Do not rush into the train when the doors are closing.\n- Keep your voice down and use earphones when you watch videos.\nPets are allowed only if they are kept in a closed carrier. Bicycles may be taken on trains only on weekends and national holidays, and only in the first and last cars.\nThank you for helping us make your trip comfortable.",
+  "zh": "捷運乘客須知\n為了維護列車的整潔與安全，請遵守以下規定：\n- 車站內及列車上禁止飲食及嚼口香糖，違者可處新台幣1,500元至7,500元罰款。\n- 請將博愛座讓給長者、孕婦、身心障礙者及帶著幼兒的乘客。\n- 搭乘手扶梯請站在右側並緊握扶手。\n- 車門關閉時請勿衝進車廂。\n- 請降低音量，看影片時請使用耳機。\n寵物必須裝在密閉的提籠內才可進入。腳踏車只能在週末及國定假日攜帶上車，且只限第一節和最後一節車廂。\n感謝您協助讓大家的旅程更舒適。",
+  "qs": [
+   {
+    "q": "Where would you most likely see this notice?",
+    "qzh": "你最有可能在哪裡看到這則公告？",
+    "o": [
+     "In a restaurant",
+     "In a pet shop",
+     "In an MRT station",
+     "In a classroom"
+    ],
+    "oz": [
+     "餐廳裡",
+     "寵物店裡",
+     "捷運站內",
+     "教室裡"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What does \"priority seats\" mean in the passage?",
+    "qzh": "文中的 \"priority seats\" 是什麼意思？",
+    "o": [
+     "Seats that cost more money",
+     "Seats only for train drivers",
+     "Seats that are broken",
+     "Seats saved for people who need them more"
+    ],
+    "oz": [
+     "價格較貴的座位",
+     "只給列車駕駛的座位",
+     "壞掉的座位",
+     "保留給較需要的人的座位"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Which of the following is allowed on the MRT?",
+    "qzh": "下列哪一項在捷運上是被允許的？",
+    "o": [
+     "Taking a bike in the first car on a Sunday",
+     "Drinking tea on the train",
+     "Bringing a dog without a carrier",
+     "Taking a bike on a Tuesday morning"
+    ],
+    "oz": [
+     "星期日在第一節車廂帶腳踏車",
+     "在車廂內喝茶",
+     "帶沒有提籠的狗",
+     "星期二早上帶腳踏車"
+    ],
+    "a": 0
+   }
+  ],
+  "words": [
+   [
+    "passenger",
+    "乘客"
+   ],
+   [
+    "fine",
+    "罰款"
+   ],
+   [
+    "priority seat",
+    "博愛座"
+   ],
+   [
+    "escalator",
+    "手扶梯"
+   ],
+   [
+    "carrier",
+    "寵物提籠"
+   ]
+  ]
+ },
+ {
+  "id": "R04",
+  "title": "網購尺寸錯誤",
+  "kind": "電子郵件",
+  "text": "To: service@goodbuy-shop.com\nFrom: Kevin Chen\nSubject: Wrong Size – Order #58210\n\nDear Customer Service,\nI ordered a pair of black running shoes from your online store on May 3. The package arrived yesterday, but the shoes are size 9, not size 8 as I ordered. I have attached a photo of the shoes and my receipt.\nI would like to exchange them for the correct size. If size 8 is sold out, please give me a full refund. Could you also tell me how to send the shoes back? I hope I do not need to pay the shipping fee because it was not my mistake.\nThank you for your help. I look forward to hearing from you soon.\nBest regards,\nKevin Chen",
+  "zh": "收件者：service@goodbuy-shop.com\n寄件者：陳凱文\n主旨：尺寸錯誤——訂單編號58210\n\n客服人員您好：\n我在5月3日從貴網路商店訂購了一雙黑色慢跑鞋。包裹昨天送達，但鞋子是9號，而不是我訂的8號。我已附上鞋子的照片和收據。\n我想換成正確的尺寸。如果8號已經賣完，請全額退款給我。也請告訴我要如何把鞋子寄回？因為這不是我的錯，希望我不必負擔運費。\n謝謝您的協助，期待盡快收到您的回覆。\n敬祝 順心\n陳凱文",
+  "qs": [
+   {
+    "q": "Why did Kevin write this email?",
+    "qzh": "凱文為什麼寫這封電子郵件？",
+    "o": [
+     "His shoes were broken.",
+     "He received shoes in the wrong size.",
+     "His package was very late.",
+     "The shoes were the wrong color."
+    ],
+    "oz": [
+     "他的鞋子壞了。",
+     "他收到尺寸錯誤的鞋子。",
+     "他的包裹很晚才到。",
+     "鞋子的顏色不對。"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What does Kevin want first?",
+    "qzh": "凱文首先想要什麼？",
+    "o": [
+     "To get his money back only",
+     "To buy another pair of shoes",
+     "To get the same shoes in size 8",
+     "To close his online account"
+    ],
+    "oz": [
+     "只要拿回他的錢",
+     "再買另一雙鞋",
+     "換成同款8號的鞋子",
+     "關閉他的網路帳號"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What did Kevin send with the email?",
+    "qzh": "凱文在電子郵件中附上了什麼？",
+    "o": [
+     "The shoes themselves",
+     "Some money for shipping",
+     "A discount coupon",
+     "A photo of the shoes and his receipt"
+    ],
+    "oz": [
+     "鞋子本身",
+     "一些運費",
+     "一張折價券",
+     "鞋子的照片和收據"
+    ],
+    "a": 3
+   }
+  ],
+  "words": [
+   [
+    "package",
+    "包裹"
+   ],
+   [
+    "attach",
+    "附上"
+   ],
+   [
+    "exchange",
+    "更換"
+   ],
+   [
+    "refund",
+    "退款"
+   ],
+   [
+    "shipping fee",
+    "運費"
+   ]
+  ]
+ },
+ {
+  "id": "R05",
+  "title": "百貨週年慶",
+  "kind": "廣告",
+  "text": "Big Anniversary Sale!\nSunshine Department Store is turning 20 this year! To thank our customers, we are having a big sale from October 10 to October 20.\n- All clothes and shoes: 30% off\n- Kitchen items: Buy one, get one free\n- Spend NT$3,000 or more and get a NT$300 gift card\n- Members get an extra 5% off on all items\nOn the first day of the sale, the first 100 customers will each get a free shopping bag. Our food court on the 8th floor will also offer special lunch sets for only NT$99.\nOpening hours during the sale: 10 a.m. to 10 p.m. every day.\nDon't miss it! Come early for the best deals!",
+  "zh": "週年慶大特賣！\n陽光百貨今年滿20歲了！為了感謝顧客，我們將從10月10日到10月20日舉辦大特賣。\n- 所有服飾和鞋類：七折\n- 廚房用品：買一送一\n- 消費滿新台幣3,000元即送300元禮物卡\n- 會員全品項再享額外95折\n特賣第一天，前100名顧客每人可獲得一個免費購物袋。8樓美食街也將推出只要新台幣99元的特價午餐套餐。\n特賣期間營業時間：每天上午10點到晚上10點。\n千萬別錯過！早點來搶最好的優惠！",
+  "qs": [
+   {
+    "q": "Why is the store having a sale?",
+    "qzh": "這家店為什麼舉辦特賣？",
+    "o": [
+     "It is celebrating its 20th birthday.",
+     "It is going to close soon.",
+     "It is celebrating the new year.",
+     "It is moving to a new place."
+    ],
+    "oz": [
+     "它在慶祝20週年。",
+     "它即將歇業。",
+     "它在慶祝新年。",
+     "它要搬到新地點。"
+    ],
+    "a": 0
+   },
+   {
+    "q": "If a member buys a jacket during the sale, what discount can he get?",
+    "qzh": "如果一位會員在特賣期間買一件外套，他可以得到什麼折扣？",
+    "o": [
+     "Only 5% off",
+     "30% off plus an extra 5% off",
+     "Buy one, get one free",
+     "A NT$300 gift card only"
+    ],
+    "oz": [
+     "只有95折",
+     "打七折再額外95折",
+     "買一送一",
+     "只有一張300元禮物卡"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Who can get a free shopping bag?",
+    "qzh": "誰可以得到免費購物袋？",
+    "o": [
+     "Everyone who spends NT$3,000",
+     "All members of the store",
+     "The first 100 customers on October 10",
+     "People who eat at the food court"
+    ],
+    "oz": [
+     "每位消費滿3,000元的人",
+     "所有會員",
+     "10月10日的前100名顧客",
+     "在美食街用餐的人"
+    ],
+    "a": 2
+   }
+  ],
+  "words": [
+   [
+    "anniversary",
+    "週年"
+   ],
+   [
+    "gift card",
+    "禮物卡"
+   ],
+   [
+    "extra",
+    "額外的"
+   ],
+   [
+    "food court",
+    "美食街"
+   ],
+   [
+    "deal",
+    "優惠；交易"
+   ]
+  ]
+ },
+ {
+  "id": "R06",
+  "title": "攝影社招募",
+  "kind": "廣告",
+  "text": "Join the Photography Club!\nDo you love taking pictures with your phone? Do you want to learn how to take better photos? Then the Photography Club is the right place for you!\nWhat we do:\n- Learn basic camera skills from a professional photographer\n- Go on photo trips to parks, old streets, and the seaside\n- Hold a photo show at the end of the school year\nYou don't need an expensive camera. A smartphone is fine! We meet every Thursday from 4 p.m. to 5:30 p.m. in Room 302. The club fee is NT$500 for one semester, which covers the trips and the photo show.\nTo join, fill out the form at the student office before March 15. Only 25 spots are available, so sign up soon!",
+  "zh": "加入攝影社吧！\n你喜歡用手機拍照嗎？你想學會拍出更好的照片嗎？那攝影社就是你的最佳選擇！\n我們的活動：\n- 跟專業攝影師學習基本攝影技巧\n- 到公園、老街和海邊進行外拍\n- 在學年末舉辦攝影展\n你不需要昂貴的相機，用智慧型手機就可以！我們每週四下午4點到5點半在302教室聚會。社費每學期新台幣500元，包含外拍和攝影展的費用。\n想加入的同學，請在3月15日前到學生事務處填寫表格。名額只有25個，要報名請快！",
+  "qs": [
+   {
+    "q": "Who is this ad mainly for?",
+    "qzh": "這則廣告主要是給誰看的？",
+    "o": [
+     "Photographers who are looking for jobs",
+     "Parents who want to buy cameras",
+     "Teachers who sell smartphones",
+     "Students who are interested in taking photos"
+    ],
+    "oz": [
+     "正在找工作的攝影師",
+     "想買相機的家長",
+     "販賣智慧型手機的老師",
+     "對拍照有興趣的學生"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Which of the following is true about the club?",
+    "qzh": "關於這個社團，下列何者正確？",
+    "o": [
+     "Members can use their phones to take pictures.",
+     "Members must buy an expensive camera.",
+     "The club meets on weekends.",
+     "The club fee is paid every month."
+    ],
+    "oz": [
+     "社員可以用手機拍照。",
+     "社員必須買昂貴的相機。",
+     "社團在週末聚會。",
+     "社費是每個月繳交。"
+    ],
+    "a": 0
+   },
+   {
+    "q": "The word \"spots\" in the last line is closest in meaning to ______.",
+    "qzh": "最後一行的 \"spots\" 意思最接近 ______。",
+    "o": [
+     "pictures",
+     "places",
+     "stains",
+     "prices"
+    ],
+    "oz": [
+     "照片",
+     "名額；位置",
+     "污漬",
+     "價格"
+    ],
+    "a": 1
+   }
+  ],
+  "words": [
+   [
+    "professional",
+    "專業的"
+   ],
+   [
+    "semester",
+    "學期"
+   ],
+   [
+    "cover",
+    "包含（費用）"
+   ],
+   [
+    "fill out",
+    "填寫"
+   ],
+   [
+    "sign up",
+    "報名"
+   ]
+  ]
+ },
+ {
+  "id": "R07",
+  "title": "約一起讀書",
+  "kind": "簡訊對話",
+  "text": "Jenny: Hi Tom, are you free tomorrow afternoon?\nTom: I think so. What's up?\nJenny: The accounting test is on Friday, and I still don't understand the chapter on balance sheets. Can we study together?\nTom: Sure. I'm not very good at it either, but we can help each other.\nJenny: Great! How about the library at 2 p.m.?\nTom: The library is closed tomorrow afternoon for cleaning. How about the coffee shop near the MRT station?\nJenny: It might be too noisy. What about my house? My mom will make us some snacks.\nTom: Sounds perfect! I'll bring my notes and the practice questions from Ms. Wang.\nJenny: Thanks! See you at 2. My address is 15 Green Road.\nTom: OK. See you tomorrow!",
+  "zh": "珍妮：嗨，湯姆，你明天下午有空嗎？\n湯姆：應該有。怎麼了？\n珍妮：會計考試在星期五，我還是搞不懂資產負債表那一章。我們可以一起讀書嗎？\n湯姆：當然好。我也不太擅長，但我們可以互相幫忙。\n珍妮：太好了！下午2點在圖書館怎麼樣？\n湯姆：圖書館明天下午因為清潔要休館。捷運站附近那家咖啡店如何？\n珍妮：那裡可能太吵了。來我家怎麼樣？我媽媽會幫我們做點心。\n湯姆：聽起來太棒了！我會帶我的筆記和王老師給的練習題。\n珍妮：謝謝！2點見。我家地址是綠園路15號。\n湯姆：好，明天見！",
+  "qs": [
+   {
+    "q": "Why does Jenny text Tom?",
+    "qzh": "珍妮為什麼傳訊息給湯姆？",
+    "o": [
+     "To borrow some money",
+     "To invite him to a birthday party",
+     "To ask him to study for a test together",
+     "To ask him about Ms. Wang's phone number"
+    ],
+    "oz": [
+     "向他借錢",
+     "邀請他參加生日派對",
+     "請他一起準備考試",
+     "問他王老師的電話號碼"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Where will Jenny and Tom meet?",
+    "qzh": "珍妮和湯姆會在哪裡見面？",
+    "o": [
+     "At the library",
+     "At a coffee shop",
+     "At the MRT station",
+     "At Jenny's house"
+    ],
+    "oz": [
+     "在圖書館",
+     "在咖啡店",
+     "在捷運站",
+     "在珍妮家"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Why can't they study at the library?",
+    "qzh": "他們為什麼不能在圖書館讀書？",
+    "o": [
+     "It will be closed for cleaning.",
+     "It is too noisy.",
+     "It is too far away.",
+     "It does not allow snacks."
+    ],
+    "oz": [
+     "圖書館會因清潔而休館。",
+     "那裡太吵了。",
+     "那裡太遠了。",
+     "那裡不准吃點心。"
+    ],
+    "a": 0
+   }
+  ],
+  "words": [
+   [
+    "accounting",
+    "會計"
+   ],
+   [
+    "chapter",
+    "章節"
+   ],
+   [
+    "balance sheet",
+    "資產負債表"
+   ],
+   [
+    "noisy",
+    "吵鬧的"
+   ],
+   [
+    "practice question",
+    "練習題"
+   ]
+  ]
+ },
+ {
+  "id": "R08",
+  "title": "圖書館開放時間",
+  "kind": "表格說明",
+  "text": "City Library Opening Hours\nMonday: Closed\nTuesday to Friday: 8:30 a.m. – 9 p.m.\nSaturday: 9 a.m. – 5 p.m.\nSunday: 9 a.m. – 12 p.m.\nNational holidays: Closed\n\nBorrowing Rules\nBooks: up to 10 books for 21 days\nMagazines: up to 5 for 7 days\nDVDs: up to 3 for 7 days\nLate fee: NT$5 per item per day\n\nYou can renew books online once if no one else has reserved them. The study room on the 3rd floor needs to be booked one day before. Please show your library card when you borrow items or use the computers. Lost cards can be replaced for NT$50 at the front desk.",
+  "zh": "市立圖書館開放時間\n星期一：休館\n星期二至星期五：上午8:30－晚上9:00\n星期六：上午9:00－下午5:00\n星期日：上午9:00－中午12:00\n國定假日：休館\n\n借閱規則\n書籍：最多10本，借期21天\n雜誌：最多5本，借期7天\nDVD：最多3片，借期7天\n逾期費：每件每天新台幣5元\n\n若無他人預約，書籍可上網續借一次。三樓自習室需在前一天預約。借閱資料或使用電腦時請出示借書證。借書證遺失可在櫃台以新台幣50元補辦。",
+  "qs": [
+   {
+    "q": "Lisa wants to visit the library on Sunday at 2 p.m. What will happen?",
+    "qzh": "麗莎想在星期日下午2點去圖書館，會發生什麼事？",
+    "o": [
+     "She can borrow 10 DVDs.",
+     "The library will be closed.",
+     "She can only use the study room.",
+     "She has to pay NT$50 to enter."
+    ],
+    "oz": [
+     "她可以借10片DVD。",
+     "圖書館已經關門了。",
+     "她只能使用自習室。",
+     "她必須付50元才能進去。"
+    ],
+    "a": 1
+   },
+   {
+    "q": "If you return 2 DVDs 3 days late, how much is the late fee?",
+    "qzh": "如果你晚3天歸還2片DVD，逾期費是多少？",
+    "o": [
+     "NT$15",
+     "NT$10",
+     "NT$30",
+     "NT$50"
+    ],
+    "oz": [
+     "新台幣15元",
+     "新台幣10元",
+     "新台幣30元",
+     "新台幣50元"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What must you do before using the study room?",
+    "qzh": "使用自習室之前必須做什麼？",
+    "o": [
+     "Pay NT$50 at the front desk",
+     "Renew your books online",
+     "Borrow at least one magazine",
+     "Book it one day before"
+    ],
+    "oz": [
+     "在櫃台付50元",
+     "上網續借書籍",
+     "至少借一本雜誌",
+     "在前一天預約"
+    ],
+    "a": 3
+   }
+  ],
+  "words": [
+   [
+    "renew",
+    "續借"
+   ],
+   [
+    "reserve",
+    "預約"
+   ],
+   [
+    "late fee",
+    "逾期費"
+   ],
+   [
+    "replace",
+    "補發；替換"
+   ],
+   [
+    "front desk",
+    "櫃台"
+   ]
+  ]
+ },
+ {
+  "id": "R09",
+  "title": "社區回收新規定",
+  "kind": "公告",
+  "text": "Dear residents,\nStarting next month, our building will follow new recycling rules. Please read them carefully.\n1. The garbage truck comes at 7:30 p.m. on Mondays, Tuesdays, Thursdays, Fridays, and Saturdays. There is no service on Wednesdays or Sundays.\n2. Plastic bottles and cans must be empty and washed before you recycle them.\n3. Paper boxes should be folded flat and tied together.\n4. Food waste must be put in the green bins, not in plastic bags.\n5. Old batteries and light bulbs can be left in the special box next to the front door.\nPeople who do not follow the rules may be fined by the city. Let's work together to keep our home clean and protect the environment.\n— Building Management Office",
+  "zh": "各位住戶好：\n從下個月開始，本大樓將實施新的資源回收規定，請仔細閱讀。\n1. 垃圾車於每週一、二、四、五、六晚上7:30到達，週三及週日停收。\n2. 寶特瓶和鋁罐回收前必須倒空並清洗乾淨。\n3. 紙箱應壓平並綁好。\n4. 廚餘必須倒進綠色桶子，不可裝在塑膠袋裡。\n5. 廢電池和燈泡可放在大門旁的專用回收箱。\n未遵守規定者可能會被市政府罰款。讓我們一起努力，維護家園整潔並保護環境。\n——大樓管理委員會",
+  "qs": [
+   {
+    "q": "Who wrote this notice?",
+    "qzh": "這則公告是誰寫的？",
+    "o": [
+     "The building management office",
+     "The city mayor",
+     "A garbage truck driver",
+     "A student in the building"
+    ],
+    "oz": [
+     "大樓管理委員會",
+     "市長",
+     "垃圾車司機",
+     "住在大樓的一位學生"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What should people do with paper boxes?",
+    "qzh": "住戶應該怎麼處理紙箱？",
+    "o": [
+     "Wash them before recycling",
+     "Fold them flat and tie them together",
+     "Put them in the green bins",
+     "Leave them in the special box"
+    ],
+    "oz": [
+     "回收前先清洗",
+     "壓平並綁在一起",
+     "放進綠色桶子",
+     "放在專用回收箱"
+    ],
+    "a": 1
+   },
+   {
+    "q": "On which day can residents NOT throw out garbage?",
+    "qzh": "住戶在哪一天不能倒垃圾？",
+    "o": [
+     "Monday",
+     "Friday",
+     "Wednesday",
+     "Saturday"
+    ],
+    "oz": [
+     "星期一",
+     "星期五",
+     "星期三",
+     "星期六"
+    ],
+    "a": 2
+   }
+  ],
+  "words": [
+   [
+    "resident",
+    "住戶；居民"
+   ],
+   [
+    "recycle",
+    "回收"
+   ],
+   [
+    "fold",
+    "摺疊"
+   ],
+   [
+    "food waste",
+    "廚餘"
+   ],
+   [
+    "bin",
+    "桶子；垃圾桶"
+   ]
+  ]
+ },
+ {
+  "id": "R10",
+  "title": "第一個銀行帳戶",
+  "kind": "短文",
+  "text": "When David turned eighteen, he decided to open his first bank account. He got a part-time job at a bookstore, and his boss wanted to pay him through a bank transfer.\nDavid went to a bank near his home with his ID card, his health insurance card, and his personal stamp. A friendly clerk helped him fill out a form. She explained the difference between a savings account and a checking account. David chose a savings account because he only wanted to save money and receive his salary.\nThe clerk also helped him set up a debit card and online banking on his phone. She warned him never to tell anyone his password. Now David can check how much money he has at any time. He plans to save NT$2,000 every month.",
+  "zh": "大衛滿十八歲時，決定開立他的第一個銀行帳戶。他在一家書店找到打工的工作，老闆想用銀行轉帳的方式付他薪水。\n大衛帶著身分證、健保卡和印章，到家附近的一家銀行。一位親切的行員協助他填寫表格。她向他解釋儲蓄帳戶和支票帳戶的差別。大衛選擇了儲蓄帳戶，因為他只想存錢和領薪水。\n行員還幫他辦了一張金融簽帳卡，並在手機上設定網路銀行。她提醒他千萬不要把密碼告訴任何人。現在大衛隨時都能查詢自己有多少錢。他打算每個月存新台幣兩千元。",
+  "qs": [
+   {
+    "q": "What is the passage mainly about?",
+    "qzh": "這篇文章主要在講什麼？",
+    "o": [
+     "David finding a job at a bookstore",
+     "How to use a smartphone",
+     "How to buy a personal stamp",
+     "David opening his first bank account"
+    ],
+    "oz": [
+     "大衛在書店找到工作",
+     "如何使用智慧型手機",
+     "如何購買印章",
+     "大衛開立第一個銀行帳戶"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Why did David need a bank account?",
+    "qzh": "大衛為什麼需要銀行帳戶？",
+    "o": [
+     "His boss wanted to pay him by bank transfer.",
+     "He wanted to buy a new phone.",
+     "His parents told him to get one.",
+     "He needed to borrow money."
+    ],
+    "oz": [
+     "他的老闆想用轉帳付他薪水。",
+     "他想買一支新手機。",
+     "他父母叫他去開。",
+     "他需要借錢。"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What did the clerk warn David about?",
+    "qzh": "行員提醒大衛什麼事？",
+    "o": [
+     "Not to spend too much money",
+     "Never to share his password",
+     "To bring his stamp every time",
+     "To close his account next year"
+    ],
+    "oz": [
+     "不要花太多錢",
+     "絕不要把密碼告訴別人",
+     "每次都要帶印章",
+     "明年要關閉帳戶"
+    ],
+    "a": 1
+   }
+  ],
+  "words": [
+   [
+    "bank account",
+    "銀行帳戶"
+   ],
+   [
+    "transfer",
+    "轉帳"
+   ],
+   [
+    "clerk",
+    "行員；職員"
+   ],
+   [
+    "savings account",
+    "儲蓄帳戶"
+   ],
+   [
+    "salary",
+    "薪水"
+   ]
+  ]
+ },
+ {
+  "id": "R11",
+  "title": "會議時間變更",
+  "kind": "電子郵件",
+  "text": "To: All Sales Team Members\nFrom: Grace Huang, Sales Manager\nSubject: Change of Meeting Time\n\nHi everyone,\nPlease note that our weekly sales meeting has been moved from Tuesday at 10 a.m. to Wednesday at 2 p.m. this week. The meeting room on the 5th floor is being repaired, so we will meet in Room 7B instead.\nIn this meeting, we will discuss the sales results of the last three months and make plans for the summer sales event. Please bring your sales reports and any ideas you have for new promotions.\nIf you cannot attend, please let me know by Tuesday afternoon. I will send the notes after the meeting.\nThank you, and see you on Wednesday.\nGrace",
+  "zh": "收件者：業務部全體同仁\n寄件者：業務經理 黃葛瑞絲\n主旨：會議時間變更\n\n大家好：\n請注意，本週的每週業務會議從星期二上午10點改到星期三下午2點。五樓會議室正在維修，所以我們改在7B會議室開會。\n這次會議將討論過去三個月的業績，並規劃夏季促銷活動。請帶著你們的業績報告，以及任何新的促銷點子。\n如果無法出席，請在星期二下午前告訴我。會後我會寄出會議紀錄。\n謝謝大家，星期三見。\n葛瑞絲",
+  "qs": [
+   {
+    "q": "What is the main purpose of this email?",
+    "qzh": "這封電子郵件的主要目的是什麼？",
+    "o": [
+     "To introduce a new sales manager",
+     "To invite the team to a summer party",
+     "To tell the team about a new meeting time and place",
+     "To ask for vacation days"
+    ],
+    "oz": [
+     "介紹新任業務經理",
+     "邀請團隊參加夏日派對",
+     "通知團隊新的會議時間和地點",
+     "請求休假"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Why will the meeting be held in Room 7B?",
+    "qzh": "會議為什麼要在7B會議室舉行？",
+    "o": [
+     "Room 7B is bigger.",
+     "The manager is on the 7th floor.",
+     "The 5th floor is closed for a holiday.",
+     "The usual meeting room is being repaired."
+    ],
+    "oz": [
+     "7B會議室比較大。",
+     "經理在七樓。",
+     "五樓因放假而關閉。",
+     "原本的會議室正在維修。"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What should team members do if they cannot attend?",
+    "qzh": "團隊成員如果無法出席該怎麼做？",
+    "o": [
+     "Tell Grace by Tuesday afternoon",
+     "Send their reports on Thursday",
+     "Go to the 5th floor instead",
+     "Ask a coworker to take notes"
+    ],
+    "oz": [
+     "在星期二下午前告知葛瑞絲",
+     "在星期四交報告",
+     "改去五樓",
+     "請同事幫忙做筆記"
+    ],
+    "a": 0
+   }
+  ],
+  "words": [
+   [
+    "weekly",
+    "每週的"
+   ],
+   [
+    "repair",
+    "修理"
+   ],
+   [
+    "discuss",
+    "討論"
+   ],
+   [
+    "promotion",
+    "促銷"
+   ],
+   [
+    "attend",
+    "出席"
+   ]
+  ]
+ },
+ {
+  "id": "R12",
+  "title": "早餐很重要",
+  "kind": "短文",
+  "text": "Many students in Taiwan skip breakfast because they get up late or want to sleep a little longer. However, doctors say breakfast is the most important meal of the day. After a long night's sleep, our bodies need energy to start the day.\nStudents who eat breakfast usually pay more attention in class and feel less tired. On the other hand, students who skip breakfast often feel hungry before lunch and may eat too many snacks.\nA healthy breakfast does not need to be expensive. A simple meal such as eggs, whole-wheat bread, and a glass of soy milk is a good choice. Try to avoid fried food and sweet drinks in the morning. If you are really busy, a banana and some nuts are better than nothing.",
+  "zh": "台灣有許多學生因為太晚起床或想多睡一下而不吃早餐。然而，醫生說早餐是一天中最重要的一餐。經過一整夜的睡眠，我們的身體需要能量來開始新的一天。\n吃早餐的學生通常上課比較專心，也比較不容易疲倦。相反地，不吃早餐的學生常常在午餐前就餓了，而且可能會吃太多零食。\n健康的早餐不必很貴。簡單的一餐，例如蛋、全麥麵包和一杯豆漿，就是很好的選擇。早上盡量避免油炸食物和含糖飲料。如果真的很忙，一根香蕉加一些堅果也比什麼都不吃好。",
+  "qs": [
+   {
+    "q": "What is the main idea of the passage?",
+    "qzh": "這篇文章的主旨是什麼？",
+    "o": [
+     "How to cook eggs quickly",
+     "Why students should eat a healthy breakfast",
+     "Why Taiwanese students sleep late",
+     "Where to buy cheap breakfast"
+    ],
+    "oz": [
+     "如何快速煮蛋",
+     "學生為什麼應該吃健康的早餐",
+     "台灣學生為什麼晚睡",
+     "哪裡可以買到便宜的早餐"
+    ],
+    "a": 1
+   },
+   {
+    "q": "According to the passage, which is a good breakfast?",
+    "qzh": "根據本文，下列哪一個是好的早餐？",
+    "o": [
+     "Fried chicken and sweet tea",
+     "A lot of snacks before lunch",
+     "Eggs, whole-wheat bread, and soy milk",
+     "Nothing at all"
+    ],
+    "oz": [
+     "炸雞和甜茶",
+     "午餐前吃很多零食",
+     "蛋、全麥麵包和豆漿",
+     "什麼都不吃"
+    ],
+    "a": 2
+   },
+   {
+    "q": "The word \"skip\" in the first line is closest in meaning to ______.",
+    "qzh": "第一行的 \"skip\" 意思最接近 ______。",
+    "o": [
+     "cook",
+     "enjoy",
+     "buy",
+     "not have"
+    ],
+    "oz": [
+     "煮",
+     "享用",
+     "買",
+     "不吃；略過"
+    ],
+    "a": 3
+   }
+  ],
+  "words": [
+   [
+    "skip",
+    "略過；不吃"
+   ],
+   [
+    "energy",
+    "能量"
+   ],
+   [
+    "pay attention",
+    "專心；注意"
+   ],
+   [
+    "whole-wheat",
+    "全麥的"
+   ],
+   [
+    "avoid",
+    "避免"
+   ]
+  ]
+ },
+ {
+  "id": "R13",
+  "title": "校外教學通知",
+  "kind": "公告",
+  "text": "Field Trip Notice for Grade 11\nOn Friday, November 8, all Grade 11 students will visit a chocolate factory in Taichung. This trip will help you learn how a product is made, packed, and sold.\nSchedule:\n7:30 a.m. Meet at the school gate\n10:00 a.m. Factory tour and DIY chocolate class\n12:00 p.m. Lunch at the factory restaurant\n2:00 p.m. Talk by the marketing manager\n4:30 p.m. Return to school\nThe cost is NT$650, including the bus, lunch, and the DIY class. Please give the money and the signed parent permission form to your class leader by October 30. Wear your school uniform and comfortable shoes. Students who arrive late will not be able to join the trip.",
+  "zh": "二年級校外教學通知\n11月8日星期五，二年級全體學生將參觀位於台中的一家巧克力工廠。這次參訪能幫助大家了解產品如何製造、包裝和銷售。\n行程：\n上午7:30 在校門口集合\n上午10:00 參觀工廠及巧克力DIY課程\n中午12:00 在工廠餐廳用午餐\n下午2:00 行銷經理演講\n下午4:30 返回學校\n費用為新台幣650元，包含遊覽車、午餐和DIY課程。請在10月30日前將費用及家長簽名的同意書交給班長。請穿著校服及舒適的鞋子。遲到的學生將無法參加這次活動。",
+  "qs": [
+   {
+    "q": "What is the main purpose of the field trip?",
+    "qzh": "這次校外教學的主要目的是什麼？",
+    "o": [
+     "To learn how a product is made and sold",
+     "To learn how to cook dinner",
+     "To visit friends in Taichung",
+     "To buy cheap chocolate"
+    ],
+    "oz": [
+     "了解產品如何製造和銷售",
+     "學習如何煮晚餐",
+     "拜訪台中的朋友",
+     "買便宜的巧克力"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Which of the following is NOT included in the NT$650?",
+    "qzh": "下列哪一項不包含在650元的費用中？",
+    "o": [
+     "The bus",
+     "A school uniform",
+     "Lunch",
+     "The DIY class"
+    ],
+    "oz": [
+     "遊覽車",
+     "校服",
+     "午餐",
+     "DIY課程"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What will happen to students who arrive late?",
+    "qzh": "遲到的學生會怎麼樣？",
+    "o": [
+     "They must wait at the gate.",
+     "They must pay more money.",
+     "They cannot go on the trip.",
+     "They can take a taxi to the factory."
+    ],
+    "oz": [
+     "他們必須在校門口等。",
+     "他們必須多付錢。",
+     "他們不能參加這次活動。",
+     "他們可以搭計程車去工廠。"
+    ],
+    "a": 2
+   }
+  ],
+  "words": [
+   [
+    "field trip",
+    "校外教學"
+   ],
+   [
+    "factory",
+    "工廠"
+   ],
+   [
+    "marketing",
+    "行銷"
+   ],
+   [
+    "permission form",
+    "家長同意書"
+   ],
+   [
+    "uniform",
+    "制服"
+   ]
+  ]
+ },
+ {
+  "id": "R14",
+  "title": "別讓手機控制你",
+  "kind": "短文",
+  "text": "Smartphones have become a big part of our lives. We use them to chat with friends, watch videos, shop online, and even pay for things. But some teenagers spend more than six hours a day on their phones.\nUsing a phone too much can cause problems. It can hurt your eyes and make your neck sore. Some students stay up late playing games, so they feel sleepy in class the next day. Others feel worried or upset when they cannot check their messages.\nHere are some ways to use your phone wisely. First, turn off notifications that are not important. Second, do not bring your phone to bed. Third, set a time limit for games and social media apps. With a few small changes, you can control your phone instead of letting it control you.",
+  "zh": "智慧型手機已經成為我們生活中很重要的一部分。我們用它和朋友聊天、看影片、網購，甚至付款。但有些青少年一天花超過六個小時在手機上。\n手機用太多會造成問題。它會傷害眼睛，也會讓脖子痠痛。有些學生熬夜打電動，所以隔天上課很想睡。也有人在無法查看訊息時感到焦慮或不安。\n以下是聰明使用手機的幾個方法。第一，關掉不重要的通知。第二，不要把手機帶上床。第三，替遊戲和社群媒體應用程式設定使用時間限制。只要做一些小改變，你就能控制手機，而不是被手機控制。",
+  "qs": [
+   {
+    "q": "What is the passage mainly about?",
+    "qzh": "這篇文章主要在講什麼？",
+    "o": [
+     "How to win more phone games",
+     "The history of the smartphone",
+     "How to shop online safely",
+     "The problems of using phones too much and how to control it"
+    ],
+    "oz": [
+     "如何贏更多手機遊戲",
+     "智慧型手機的歷史",
+     "如何安全地網購",
+     "手機用太多的問題以及如何控制"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Why do some students feel sleepy in class?",
+    "qzh": "為什麼有些學生上課會想睡？",
+    "o": [
+     "They stay up late playing games.",
+     "They skip breakfast.",
+     "Their eyes hurt.",
+     "They have too much homework."
+    ],
+    "oz": [
+     "他們熬夜打電動。",
+     "他們沒吃早餐。",
+     "他們的眼睛痛。",
+     "他們功課太多。"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What does the writer suggest?",
+    "qzh": "作者建議什麼？",
+    "o": [
+     "Buy a newer phone.",
+     "Keep your phone away from your bed.",
+     "Turn on all notifications.",
+     "Stop chatting with friends."
+    ],
+    "oz": [
+     "買一支更新的手機。",
+     "不要把手機放在床邊。",
+     "打開所有的通知。",
+     "不要再和朋友聊天。"
+    ],
+    "a": 1
+   }
+  ],
+  "words": [
+   [
+    "teenager",
+    "青少年"
+   ],
+   [
+    "sore",
+    "痠痛的"
+   ],
+   [
+    "notification",
+    "通知"
+   ],
+   [
+    "time limit",
+    "時間限制"
+   ],
+   [
+    "social media",
+    "社群媒體"
+   ]
+  ]
+ },
+ {
+  "id": "R15",
+  "title": "二手書交換市集",
+  "kind": "廣告",
+  "text": "Used Book Market – Give Your Old Books a New Home!\nDo you have books you no longer read? Bring them to our Used Book Market and trade them for something new to you!\nDate: Saturday, April 12\nTime: 10 a.m. – 4 p.m.\nPlace: Hall B, Riverside Community Center\nHow it works:\n- Bring up to 10 books in good condition. Each book gets you one ticket.\n- Use your tickets to choose books from other people.\n- You can also buy books for NT$20 each.\nWe do not accept textbooks, magazines, or books with missing pages. All money from book sales will be given to a local children's library. There will also be a storytelling time for kids at 2 p.m. Everyone is welcome!",
+  "zh": "二手書市集——替你的舊書找個新家！\n你有不再閱讀的書嗎？把它們帶來二手書市集，換一些你沒看過的書吧！\n日期：4月12日星期六\n時間：上午10點－下午4點\n地點：河濱社區活動中心B廳\n參加方式：\n- 最多可帶10本狀況良好的書，每本書可換一張兌換券。\n- 用兌換券挑選其他人帶來的書。\n- 你也可以用每本新台幣20元的價格購買書籍。\n我們不收教科書、雜誌或缺頁的書。賣書所得將全數捐給當地的兒童圖書館。下午2點還有兒童說故事時間。歡迎大家參加！",
+  "qs": [
+   {
+    "q": "Where will the money from book sales go?",
+    "qzh": "賣書所得的錢會去哪裡？",
+    "o": [
+     "To the community center",
+     "To a bookstore",
+     "To a local children's library",
+     "To the writers of the books"
+    ],
+    "oz": [
+     "社區活動中心",
+     "一家書店",
+     "當地的兒童圖書館",
+     "書的作者"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Which book would NOT be accepted at the market?",
+    "qzh": "哪一本書不會被市集接受？",
+    "o": [
+     "A storybook in good condition",
+     "A novel in good condition",
+     "A travel guide in good condition",
+     "An old math textbook"
+    ],
+    "oz": [
+     "一本狀況良好的故事書",
+     "一本狀況良好的小說",
+     "一本狀況良好的旅遊指南",
+     "一本舊的數學課本"
+    ],
+    "a": 3
+   },
+   {
+    "q": "If Mia brings 4 good books, what can she do?",
+    "qzh": "如果米亞帶了4本狀況良好的書，她可以做什麼？",
+    "o": [
+     "Choose 4 books from other people",
+     "Get NT$80 in cash",
+     "Get 10 tickets",
+     "Join the market for free next year"
+    ],
+    "oz": [
+     "挑選其他人的4本書",
+     "拿到80元現金",
+     "拿到10張兌換券",
+     "明年免費參加市集"
+    ],
+    "a": 0
+   }
+  ],
+  "words": [
+   [
+    "used",
+    "二手的"
+   ],
+   [
+    "trade",
+    "交換"
+   ],
+   [
+    "condition",
+    "狀況"
+   ],
+   [
+    "accept",
+    "接受"
+   ],
+   [
+    "storytelling",
+    "說故事"
+   ]
+  ]
+ },
+ {
+  "id": "R16",
+  "title": "錢包不見了",
+  "kind": "簡訊對話",
+  "text": "Ben: Mom, I think I lost my wallet!\nMom: Oh no! Where did you last see it?\nBen: I used it at the convenience store after school to buy a drink. Then I took the bus home.\nMom: Did you call the store?\nBen: Yes, but they said no one found it.\nMom: Then maybe you left it on the bus. Call the bus company's lost and found. Their number is on the back of your bus card.\nBen: My bus card was in the wallet too...\nMom: OK, I'll look up the number online. What else was in it?\nBen: My student ID and about NT$400.\nMom: Don't worry. If we can't find it, we'll apply for a new student ID tomorrow.\nBen: Thanks, Mom. Wait, the bus company just texted me. Someone found it!",
+  "zh": "班：媽，我好像把錢包弄丟了！\n媽媽：糟糕！你最後一次看到它是在哪裡？\n班：放學後我在便利商店用它買飲料，然後就搭公車回家了。\n媽媽：你有打電話給那家店嗎？\n班：有，但他們說沒有人撿到。\n媽媽：那你可能把它忘在公車上了。打電話給公車公司的失物招領處，號碼在你的公車卡背面。\n班：我的公車卡也在錢包裡……\n媽媽：好，我上網查號碼。錢包裡還有什麼？\n班：我的學生證和大約四百元。\n媽媽：別擔心。如果找不到，我們明天就去申請新的學生證。\n班：謝謝媽。等等，公車公司剛傳簡訊給我，有人撿到了！",
+  "qs": [
+   {
+    "q": "What is Ben's problem?",
+    "qzh": "班遇到了什麼問題？",
+    "o": [
+     "He missed the bus.",
+     "He lost his wallet.",
+     "He had no money for a drink.",
+     "He lost his phone."
+    ],
+    "oz": [
+     "他錯過了公車。",
+     "他弄丟了錢包。",
+     "他沒錢買飲料。",
+     "他弄丟了手機。"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Why can't Ben find the lost and found number by himself?",
+    "qzh": "班為什麼無法自己找到失物招領的電話？",
+    "o": [
+     "His phone was broken.",
+     "The store was closed.",
+     "His bus card was in the wallet.",
+     "His mom had his bus card."
+    ],
+    "oz": [
+     "他的手機壞了。",
+     "商店已經關門了。",
+     "他的公車卡在錢包裡。",
+     "他媽媽拿著他的公車卡。"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What will Ben most likely do next?",
+    "qzh": "班接下來最可能做什麼？",
+    "o": [
+     "Apply for a new student ID",
+     "Call the convenience store again",
+     "Buy a new wallet",
+     "Go to get his wallet from the bus company"
+    ],
+    "oz": [
+     "申請新的學生證",
+     "再打電話給便利商店",
+     "買一個新錢包",
+     "去公車公司領回錢包"
+    ],
+    "a": 3
+   }
+  ],
+  "words": [
+   [
+    "wallet",
+    "錢包"
+   ],
+   [
+    "convenience store",
+    "便利商店"
+   ],
+   [
+    "lost and found",
+    "失物招領處"
+   ],
+   [
+    "look up",
+    "查詢"
+   ],
+   [
+    "apply for",
+    "申請"
+   ]
+  ]
+ },
+ {
+  "id": "R17",
+  "title": "健身房價目表",
+  "kind": "表格說明",
+  "text": "FitLife Gym – Price List\nOne-day pass: NT$300\nMonthly plan: NT$1,500\nThree-month plan: NT$3,900\nOne-year plan: NT$13,200\nStudent price: 20% off monthly and three-month plans (student ID needed)\n\nOpening Hours\nMonday to Friday: 6 a.m. – 11 p.m.\nSaturday and Sunday: 8 a.m. – 8 p.m.\n\nAll plans include free use of the swimming pool and lockers. Personal training classes are NT$800 per hour and are not included in any plan. New members can get one free training class in the first week. Please bring your own towel, or rent one for NT$30.",
+  "zh": "健身生活健身房——價目表\n單日票：新台幣300元\n月費方案：新台幣1,500元\n三個月方案：新台幣3,900元\n一年方案：新台幣13,200元\n學生價：月費及三個月方案打八折（需出示學生證）\n\n營業時間\n星期一至星期五：上午6點－晚上11點\n星期六及星期日：上午8點－晚上8點\n\n所有方案皆可免費使用游泳池和置物櫃。個人教練課每小時新台幣800元，不包含在任何方案中。新會員在第一週可免費上一堂教練課。請自備毛巾，或以新台幣30元租借。",
+  "qs": [
+   {
+    "q": "How much does a student pay for the monthly plan?",
+    "qzh": "學生的月費方案要付多少錢？",
+    "o": [
+     "NT$1,200",
+     "NT$1,500",
+     "NT$300",
+     "NT$3,900"
+    ],
+    "oz": [
+     "新台幣1,200元",
+     "新台幣1,500元",
+     "新台幣300元",
+     "新台幣3,900元"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What is included in all plans?",
+    "qzh": "所有方案都包含什麼？",
+    "o": [
+     "Personal training classes",
+     "The swimming pool and lockers",
+     "Free towels",
+     "Free drinks"
+    ],
+    "oz": [
+     "個人教練課",
+     "游泳池和置物櫃",
+     "免費毛巾",
+     "免費飲料"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Which of the following is true about the gym?",
+    "qzh": "關於這家健身房，下列何者正確？",
+    "o": [
+     "Personal training is always free.",
+     "Towels are free for everyone.",
+     "It closes earlier on weekends than on weekdays.",
+     "Students get 20% off the one-year plan."
+    ],
+    "oz": [
+     "個人教練課永遠免費。",
+     "毛巾對所有人免費。",
+     "週末比平日更早關門。",
+     "學生的一年方案打八折。"
+    ],
+    "a": 2
+   }
+  ],
+  "words": [
+   [
+    "pass",
+    "（入場）票"
+   ],
+   [
+    "plan",
+    "方案"
+   ],
+   [
+    "locker",
+    "置物櫃"
+   ],
+   [
+    "personal training",
+    "個人教練課"
+   ],
+   [
+    "rent",
+    "租用"
+   ]
+  ]
+ },
+ {
+  "id": "R18",
+  "title": "暑期打工求職信",
+  "kind": "電子郵件",
+  "text": "To: hr@greenleafcafe.com\nFrom: Lily Wu\nSubject: Application for Summer Part-Time Job\n\nDear Manager,\nI am writing to apply for the part-time server position at your café, which I saw on your website. I am a second-year student at a vocational high school, and I am studying business management.\nLast year, I worked at a breakfast shop for six months. I learned how to take orders, handle money, and keep the shop clean. I am friendly and hard-working, and I enjoy talking with people. I can also speak some English and Japanese, which may be useful because many tourists visit your café.\nI am available from July 1 to August 31, Monday to Saturday. I have attached my résumé. Thank you for your time, and I hope to have a chance to meet you for an interview.\nSincerely,\nLily Wu",
+  "zh": "收件者：hr@greenleafcafe.com\n寄件者：吳莉莉\n主旨：應徵暑期兼職工作\n\n經理您好：\n我寫這封信是想應徵貴咖啡店的兼職服務生職缺，我是在貴店網站上看到這個職缺的。我是高職二年級的學生，主修商業經營。\n去年我在一家早餐店工作了六個月，學會了如何點餐、處理金錢和保持店面整潔。我個性友善又勤奮，也喜歡和人交談。我還會說一些英文和日文，由於很多觀光客會到貴店，這或許會派上用場。\n我在7月1日到8月31日的星期一至星期六都可以上班。附件是我的履歷。感謝您撥冗閱讀，希望有機會與您面試。\n吳莉莉 敬上",
+  "qs": [
+   {
+    "q": "Why did Lily write this email?",
+    "qzh": "莉莉為什麼寫這封電子郵件？",
+    "o": [
+     "To complain about a coffee",
+     "To order food for a party",
+     "To ask for a refund",
+     "To apply for a summer job"
+    ],
+    "oz": [
+     "抱怨一杯咖啡",
+     "為派對訂餐",
+     "要求退款",
+     "應徵暑期工作"
+    ],
+    "a": 3
+   },
+   {
+    "q": "How did Lily learn about the job?",
+    "qzh": "莉莉是怎麼得知這份工作的？",
+    "o": [
+     "From the café's website",
+     "From a friend",
+     "From a newspaper",
+     "By walking past the café"
+    ],
+    "oz": [
+     "從咖啡店的網站",
+     "從朋友那裡",
+     "從報紙上",
+     "路過咖啡店時"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Why does Lily mention that she can speak English and Japanese?",
+    "qzh": "莉莉為什麼提到她會說英文和日文？",
+    "o": [
+     "She wants to teach languages.",
+     "Many tourists visit the café.",
+     "Her school requires it.",
+     "She plans to travel abroad in summer."
+    ],
+    "oz": [
+     "她想教語言。",
+     "很多觀光客會到這家咖啡店。",
+     "她的學校要求這麼做。",
+     "她打算暑假出國旅行。"
+    ],
+    "a": 1
+   }
+  ],
+  "words": [
+   [
+    "apply",
+    "應徵；申請"
+   ],
+   [
+    "position",
+    "職位"
+   ],
+   [
+    "handle",
+    "處理"
+   ],
+   [
+    "available",
+    "有空的"
+   ],
+   [
+    "interview",
+    "面試"
+   ]
+  ]
+ },
+ {
+  "id": "R19",
+  "title": "逛夜市",
+  "kind": "短文",
+  "text": "Night markets are one of the most popular places in Taiwan. Both local people and tourists love to visit them in the evening. Most night markets open around 5 p.m. and stay busy until midnight.\nThe best thing about night markets is the food. You can find stinky tofu, oyster omelets, grilled corn, and bubble tea. Many foods cost less than NT$100, so you can try many kinds without spending too much money. Besides food, there are also games, clothes, and cheap phone cases.\nHowever, night markets can be very crowded, especially on weekends. Watch your bags and phones carefully. Also, bring a small bag for your trash, because there are not many trash cans. If you plan to visit, go on a weekday evening to avoid the biggest crowds.",
+  "zh": "夜市是台灣最受歡迎的地方之一。本地人和觀光客都喜歡在晚上去逛。大部分夜市在傍晚5點左右開始營業，一直熱鬧到午夜。\n夜市最棒的就是美食。你可以找到臭豆腐、蚵仔煎、烤玉米和珍珠奶茶。很多食物都不到一百元，所以你可以吃很多種而不用花太多錢。除了食物之外，還有遊戲攤、衣服和便宜的手機殼。\n不過，夜市可能非常擁擠，尤其是週末。要小心看好你的包包和手機。另外，要帶一個小袋子裝垃圾，因為垃圾桶不多。如果你打算去逛，最好選平日晚上去，以避開最多的人潮。",
+  "qs": [
+   {
+    "q": "What is the passage mainly about?",
+    "qzh": "這篇文章主要在講什麼？",
+    "o": [
+     "How to cook stinky tofu",
+     "The history of bubble tea",
+     "What night markets in Taiwan are like",
+     "How to sell phone cases"
+    ],
+    "oz": [
+     "如何做臭豆腐",
+     "珍珠奶茶的歷史",
+     "台灣夜市是什麼樣子",
+     "如何賣手機殼"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Why should visitors bring a small bag?",
+    "qzh": "遊客為什麼應該帶一個小袋子？",
+    "o": [
+     "They can take food home.",
+     "They need it to buy clothes.",
+     "The market requires it.",
+     "There are not many trash cans."
+    ],
+    "oz": [
+     "可以把食物帶回家。",
+     "買衣服時需要它。",
+     "夜市規定要帶。",
+     "垃圾桶不多。"
+    ],
+    "a": 3
+   },
+   {
+    "q": "When does the writer suggest visiting a night market?",
+    "qzh": "作者建議什麼時候去逛夜市？",
+    "o": [
+     "On a weekday evening",
+     "On a Saturday night",
+     "After midnight",
+     "On a Sunday afternoon"
+    ],
+    "oz": [
+     "平日晚上",
+     "星期六晚上",
+     "午夜之後",
+     "星期日下午"
+    ],
+    "a": 0
+   }
+  ],
+  "words": [
+   [
+    "tourist",
+    "觀光客"
+   ],
+   [
+    "midnight",
+    "午夜"
+   ],
+   [
+    "grilled",
+    "烤的"
+   ],
+   [
+    "crowded",
+    "擁擠的"
+   ],
+   [
+    "trash",
+    "垃圾"
+   ]
+  ]
+ },
+ {
+  "id": "R20",
+  "title": "大樓停電通知",
+  "kind": "公告",
+  "text": "Notice: Power Outage\nTo all tenants of Sunrise Office Building,\nThe power company will check and repair the electrical system in our building this weekend. There will be no electricity from 8 a.m. to 6 p.m. on Saturday, June 14.\nDuring this time, the elevators, air conditioners, and lights will not work. The water pumps will also stop, so there may be no running water on the upper floors.\nPlease do the following before Friday evening:\n- Save your computer files and turn off all computers.\n- Unplug printers, coffee machines, and other machines.\n- Take any food out of the office refrigerators.\nThe front door will stay open, but the parking garage will be closed. We are sorry for any trouble this may cause. If you have any questions, please call the building manager at extension 101.",
+  "zh": "公告：停電通知\n日昇辦公大樓全體承租戶：\n電力公司將於本週末檢查並修理本大樓的電力系統。6月14日星期六上午8點至下午6點將會停電。\n停電期間，電梯、冷氣和電燈都無法使用。抽水馬達也會停止運轉，因此高樓層可能會沒有自來水。\n請在星期五傍晚前完成以下事項：\n- 儲存電腦檔案並關閉所有電腦。\n- 拔掉印表機、咖啡機及其他機器的插頭。\n- 將辦公室冰箱內的食物取出。\n大門將維持開放，但地下停車場會關閉。造成不便，敬請見諒。如有任何問題，請撥分機101給大樓管理員。",
+  "qs": [
+   {
+    "q": "What is the notice mainly about?",
+    "qzh": "這則公告主要是關於什麼？",
+    "o": [
+     "The company is moving to a new building.",
+     "The electricity will be turned off for repairs.",
+     "A new elevator will be installed.",
+     "The parking fee will go up."
+    ],
+    "oz": [
+     "公司要搬到新大樓。",
+     "電力將因維修而中斷。",
+     "將安裝新電梯。",
+     "停車費要漲價。"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Why may there be no water on the upper floors?",
+    "qzh": "為什麼高樓層可能沒有水？",
+    "o": [
+     "The water pipes are broken.",
+     "The water company will cut the water.",
+     "The water pumps will stop working.",
+     "The elevators will not work."
+    ],
+    "oz": [
+     "水管破了。",
+     "自來水公司會停水。",
+     "抽水馬達會停止運轉。",
+     "電梯無法使用。"
+    ],
+    "a": 2
+   },
+   {
+    "q": "Who would most likely read this notice?",
+    "qzh": "誰最有可能閱讀這則公告？",
+    "o": [
+     "Tourists visiting the city",
+     "Workers at the power company",
+     "Students at a nearby school",
+     "People who work in the building"
+    ],
+    "oz": [
+     "來城市觀光的遊客",
+     "電力公司的員工",
+     "附近學校的學生",
+     "在這棟大樓工作的人"
+    ],
+    "a": 3
+   }
+  ],
+  "words": [
+   [
+    "power outage",
+    "停電"
+   ],
+   [
+    "tenant",
+    "承租戶"
+   ],
+   [
+    "electricity",
+    "電力"
+   ],
+   [
+    "unplug",
+    "拔掉插頭"
+   ],
+   [
+    "extension",
+    "（電話）分機"
+   ]
+  ]
+ },
+ {
+  "id": "R21",
+  "title": "咖啡店集點卡",
+  "kind": "廣告",
+  "text": "Bean House Café – New Stamp Card!\nLove coffee? Now every cup brings you closer to a free drink!\nHow to use the stamp card:\n- Get one stamp for each drink you buy.\n- Collect 8 stamps and get any medium drink for free.\n- Collect 15 stamps and get a free drink and a cake.\nSpecial offers this month:\n- Double stamps every Tuesday\n- Bring your own cup and get NT$5 off\n- Students can get a free cookie with any large drink before 9 a.m.\nThe stamp card is valid for six months. Lost cards cannot be replaced, so please keep yours safe. You can also download our app to collect stamps on your phone. Visit us at 25 Park Street, open daily from 7 a.m. to 7 p.m.",
+  "zh": "豆子屋咖啡——全新集點卡！\n愛喝咖啡嗎？現在每一杯都讓你離免費飲料更近一步！\n集點卡使用方式：\n- 每買一杯飲料可得一點。\n- 集滿8點可免費兌換任一中杯飲料。\n- 集滿15點可免費兌換一杯飲料加一塊蛋糕。\n本月特別優惠：\n- 每週二點數加倍\n- 自備杯子折5元\n- 學生在上午9點前購買任一大杯飲料可獲贈免費餅乾\n集點卡有效期限為六個月。遺失恕不補發，請妥善保管。你也可以下載我們的應用程式，用手機集點。歡迎光臨公園街25號，每天上午7點到晚上7點營業。",
+  "qs": [
+   {
+    "q": "What is this ad mainly about?",
+    "qzh": "這則廣告主要在介紹什麼？",
+    "o": [
+     "A card that gives customers free drinks",
+     "A new café that is opening",
+     "A job opening at a café",
+     "A coffee-making class"
+    ],
+    "oz": [
+     "能讓顧客換免費飲料的集點卡",
+     "一家新開幕的咖啡店",
+     "咖啡店的工作職缺",
+     "咖啡製作課程"
+    ],
+    "a": 0
+   },
+   {
+    "q": "If Sam buys 4 drinks on a Tuesday, how many stamps will he get?",
+    "qzh": "如果山姆在星期二買4杯飲料，他會得到幾點？",
+    "o": [
+     "4",
+     "8",
+     "2",
+     "15"
+    ],
+    "oz": [
+     "4點",
+     "8點",
+     "2點",
+     "15點"
+    ],
+    "a": 1
+   },
+   {
+    "q": "The word \"valid\" is closest in meaning to ______.",
+    "qzh": "\"valid\" 的意思最接近 ______。",
+    "o": [
+     "lost",
+     "free",
+     "able to be used",
+     "expensive"
+    ],
+    "oz": [
+     "遺失的",
+     "免費的",
+     "可以使用的；有效的",
+     "昂貴的"
+    ],
+    "a": 2
+   }
+  ],
+  "words": [
+   [
+    "stamp card",
+    "集點卡"
+   ],
+   [
+    "collect",
+    "收集"
+   ],
+   [
+    "double",
+    "兩倍的"
+   ],
+   [
+    "valid",
+    "有效的"
+   ],
+   [
+    "download",
+    "下載"
+   ]
+  ]
+ },
+ {
+  "id": "R22",
+  "title": "訂單延遲客服",
+  "kind": "簡訊對話",
+  "text": "Customer Service: Hello, this is Sunny Home Online Shop. How can I help you?\nMrs. Lee: Hi. I ordered a desk lamp last Monday. Your website said it would arrive in three days, but I still haven't received it.\nCustomer Service: I'm sorry about that. Could you give me your order number?\nMrs. Lee: It's 20417.\nCustomer Service: Thank you. I checked, and the lamp is out of stock right now. A new shipment will arrive at our warehouse on Thursday.\nMrs. Lee: So when can I get it?\nCustomer Service: We will send it on Friday, and you should receive it by Saturday. To say sorry, we will give you a NT$100 coupon for your next order.\nMrs. Lee: OK, that's fine. Thank you.\nCustomer Service: You're welcome. Have a nice day!",
+  "zh": "客服：您好，這裡是陽光家居網路商店，請問有什麼可以為您服務的嗎？\n李太太：你好。我上週一訂了一盞檯燈。你們網站上說三天會到貨，但我到現在都還沒收到。\n客服：非常抱歉。可以請您提供訂單編號嗎？\n李太太：20417。\n客服：謝謝您。我查過了，這款檯燈目前缺貨。新的一批貨會在星期四送到我們的倉庫。\n李太太：那我什麼時候可以拿到？\n客服：我們會在星期五寄出，您應該在星期六前就會收到。為了表達歉意，我們會送您一張100元的折價券，下次購物可以使用。\n李太太：好，沒問題。謝謝。\n客服：不客氣，祝您有美好的一天！",
+  "qs": [
+   {
+    "q": "Why did Mrs. Lee contact the shop?",
+    "qzh": "李太太為什麼聯絡這家店？",
+    "o": [
+     "Her lamp was the wrong color.",
+     "She wanted to cancel her order.",
+     "She wanted to use a coupon.",
+     "Her order had not arrived."
+    ],
+    "oz": [
+     "她的檯燈顏色不對。",
+     "她想取消訂單。",
+     "她想使用折價券。",
+     "她的訂單還沒送到。"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Why is the order late?",
+    "qzh": "訂單為什麼延遲？",
+    "o": [
+     "The lamp is out of stock.",
+     "The address was wrong.",
+     "The delivery truck broke down.",
+     "There was a typhoon."
+    ],
+    "oz": [
+     "檯燈缺貨。",
+     "地址錯誤。",
+     "送貨卡車故障。",
+     "有颱風。"
+    ],
+    "a": 0
+   },
+   {
+    "q": "When should Mrs. Lee receive her lamp?",
+    "qzh": "李太太應該什麼時候收到檯燈？",
+    "o": [
+     "On Thursday",
+     "By Saturday",
+     "Next Monday",
+     "In three days"
+    ],
+    "oz": [
+     "星期四",
+     "星期六之前",
+     "下星期一",
+     "三天後"
+    ],
+    "a": 1
+   }
+  ],
+  "words": [
+   [
+    "receive",
+    "收到"
+   ],
+   [
+    "order number",
+    "訂單編號"
+   ],
+   [
+    "out of stock",
+    "缺貨"
+   ],
+   [
+    "warehouse",
+    "倉庫"
+   ],
+   [
+    "coupon",
+    "折價券"
+   ]
+  ]
+ },
+ {
+  "id": "R23",
+  "title": "週末火車時刻表",
+  "kind": "表格說明",
+  "text": "Weekend Train Schedule: Taipei to Hualien\nTrain 201: Leaves 7:00 a.m., Arrives 9:10 a.m. (Express)\nTrain 215: Leaves 9:30 a.m., Arrives 12:30 p.m. (Local)\nTrain 223: Leaves 11:00 a.m., Arrives 1:15 p.m. (Express)\nTrain 237: Leaves 2:30 p.m., Arrives 5:40 p.m. (Local)\n\nTicket Prices (one way)\nExpress: NT$440\nLocal: NT$340\nChildren under 12 and seniors over 65: half price\n\nTickets can be bought online up to 28 days before the trip. Express trains are often sold out on weekends, so book early. Local trains stop at more stations, so they take longer. Standing tickets are available only for local trains.",
+  "zh": "週末火車時刻表：台北往花蓮\n201次：上午7:00開，上午9:10到（快車）\n215次：上午9:30開，中午12:30到（普通車）\n223次：上午11:00開，下午1:15到（快車）\n237次：下午2:30開，下午5:40到（普通車）\n\n票價（單程）\n快車：新台幣440元\n普通車：新台幣340元\n12歲以下兒童及65歲以上長者：半價\n\n車票最早可於乘車前28天上網購買。週末快車常常售完，請提早訂票。普通車停靠的車站較多，所以花的時間較長。站票只限普通車。",
+  "qs": [
+   {
+    "q": "Which train takes the shortest time?",
+    "qzh": "哪一班車花的時間最短？",
+    "o": [
+     "Train 215",
+     "Train 223",
+     "Train 201",
+     "Train 237"
+    ],
+    "oz": [
+     "215次",
+     "223次",
+     "201次",
+     "237次"
+    ],
+    "a": 2
+   },
+   {
+    "q": "How much does a 70-year-old man pay for an express ticket?",
+    "qzh": "一位70歲的男士搭快車要付多少錢？",
+    "o": [
+     "NT$440",
+     "NT$340",
+     "NT$170",
+     "NT$220"
+    ],
+    "oz": [
+     "新台幣440元",
+     "新台幣340元",
+     "新台幣170元",
+     "新台幣220元"
+    ],
+    "a": 3
+   },
+   {
+    "q": "Why do local trains take longer?",
+    "qzh": "為什麼普通車花的時間較長？",
+    "o": [
+     "They stop at more stations.",
+     "They leave later.",
+     "They are older trains.",
+     "They carry more standing passengers."
+    ],
+    "oz": [
+     "它們停靠較多車站。",
+     "它們較晚出發。",
+     "它們是比較舊的火車。",
+     "它們載較多站立乘客。"
+    ],
+    "a": 0
+   }
+  ],
+  "words": [
+   [
+    "express",
+    "快車"
+   ],
+   [
+    "local train",
+    "普通車；區間車"
+   ],
+   [
+    "one way",
+    "單程"
+   ],
+   [
+    "senior",
+    "年長者"
+   ],
+   [
+    "sold out",
+    "售完"
+   ]
+  ]
+ },
+ {
+  "id": "R24",
+  "title": "感謝客戶訂購",
+  "kind": "電子郵件",
+  "text": "To: Mr. Peter Chang\nFrom: Annie Lo, Customer Service, Bright Office Supplies\nSubject: Thank You for Your Order\n\nDear Mr. Chang,\nThank you for ordering 50 boxes of printer paper and 20 boxes of pens from Bright Office Supplies. Your company has been our customer for five years, and we really value your support.\nYour order was sent this morning and will arrive at your office on Thursday. The driver will call you 30 minutes before he arrives.\nAs a special thank-you, we would like to offer you 15% off your next order if you order before the end of this month. Just enter the code THANKS15 when you order on our website.\nIf you have any questions, feel free to contact me at 02-8765-4321.\nBest wishes,\nAnnie Lo",
+  "zh": "收件者：張彼得先生\n寄件者：光明辦公用品 客服部 羅安妮\n主旨：感謝您的訂購\n\n張先生您好：\n感謝您向光明辦公用品訂購50箱影印紙和20盒原子筆。貴公司已是我們五年的老客戶，我們非常珍惜您的支持。\n您的訂單已於今天早上寄出，將在星期四送達貴辦公室。司機會在抵達前30分鐘打電話給您。\n為了特別表達謝意，若您在本月底前下單，下一筆訂單可享八五折優惠。只要在我們的網站訂購時輸入代碼THANKS15即可。\n如有任何問題，歡迎撥打02-8765-4321與我聯絡。\n祝 順心\n羅安妮",
+  "qs": [
+   {
+    "q": "What is the main purpose of this email?",
+    "qzh": "這封電子郵件的主要目的是什麼？",
+    "o": [
+     "To ask a customer to pay a bill",
+     "To thank a customer and give delivery information",
+     "To say sorry for a late order",
+     "To invite a customer to a party"
+    ],
+    "oz": [
+     "要求客戶付帳單",
+     "感謝客戶並提供送貨資訊",
+     "為延遲的訂單道歉",
+     "邀請客戶參加派對"
+    ],
+    "a": 1
+   },
+   {
+    "q": "How long has Mr. Chang's company been a customer?",
+    "qzh": "張先生的公司當客戶多久了？",
+    "o": [
+     "Fifteen years",
+     "One year",
+     "Five years",
+     "Thirty years"
+    ],
+    "oz": [
+     "十五年",
+     "一年",
+     "五年",
+     "三十年"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What should Mr. Chang do to get 15% off?",
+    "qzh": "張先生要怎麼做才能得到八五折優惠？",
+    "o": [
+     "Call the driver on Thursday",
+     "Order 50 more boxes of paper",
+     "Visit the store in person",
+     "Use a code online before the end of the month"
+    ],
+    "oz": [
+     "星期四打電話給司機",
+     "再訂50箱紙",
+     "親自到店裡",
+     "在月底前上網使用優惠代碼"
+    ],
+    "a": 3
+   }
+  ],
+  "words": [
+   [
+    "office supplies",
+    "辦公用品"
+   ],
+   [
+    "value",
+    "重視；珍惜"
+   ],
+   [
+    "support",
+    "支持"
+   ],
+   [
+    "offer",
+    "提供"
+   ],
+   [
+    "code",
+    "代碼"
+   ]
+  ]
+ },
+ {
+  "id": "R25",
+  "title": "減塑生活",
+  "kind": "短文",
+  "text": "Every year, millions of plastic bags, straws, and cups are thrown away in Taiwan. Most of them are used for only a few minutes, but they can stay in the environment for hundreds of years. Some end up in the ocean, where sea turtles and fish may eat them by mistake.\nThe good news is that it is easy to use less plastic. Carry a cloth bag when you go shopping. Bring your own bottle and cup when you buy drinks. Many shops even give a small discount to customers who bring their own cups. You can also say no to plastic straws and use metal or glass ones instead.\nThese small actions may not seem important, but if everyone does them, together we can make a big difference for our planet.",
+  "zh": "台灣每年都有數以百萬計的塑膠袋、吸管和杯子被丟棄。它們大多只被使用短短幾分鐘，卻可能在環境中存在好幾百年。有些最後流入海洋，海龜和魚類可能會誤食它們。\n好消息是，減少使用塑膠其實很容易。購物時帶一個布袋。買飲料時自備水壺和杯子。很多店家甚至會給自備杯子的顧客一點折扣。你也可以拒絕塑膠吸管，改用金屬或玻璃吸管。\n這些小行動看起來也許不重要，但如果每個人都這麼做，我們就能一起為地球帶來很大的改變。",
+  "qs": [
+   {
+    "q": "What is the main idea of the passage?",
+    "qzh": "這篇文章的主旨是什麼？",
+    "o": [
+     "We can use less plastic in easy ways.",
+     "How to make cloth bags at home",
+     "What sea turtles like to eat",
+     "Where to get shopping discounts"
+    ],
+    "oz": [
+     "我們可以用簡單的方法減少使用塑膠。",
+     "如何在家做布袋",
+     "海龜喜歡吃什麼",
+     "哪裡可以得到購物折扣"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Why is plastic dangerous for sea animals?",
+    "qzh": "塑膠為什麼對海洋動物很危險？",
+    "o": [
+     "It makes the water too hot.",
+     "They may eat it by mistake.",
+     "It blocks the sunlight.",
+     "It makes the ocean cold."
+    ],
+    "oz": [
+     "它讓海水太熱。",
+     "牠們可能會誤食。",
+     "它擋住陽光。",
+     "它讓海洋變冷。"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What does \"make a big difference\" mean in the last line?",
+    "qzh": "最後一行的 \"make a big difference\" 是什麼意思？",
+    "o": [
+     "change the color of something",
+     "spend a lot of money",
+     "have an important good effect",
+     "argue with other people"
+    ],
+    "oz": [
+     "改變某物的顏色",
+     "花很多錢",
+     "產生重要的正面影響",
+     "和別人爭吵"
+    ],
+    "a": 2
+   }
+  ],
+  "words": [
+   [
+    "throw away",
+    "丟棄"
+   ],
+   [
+    "environment",
+    "環境"
+   ],
+   [
+    "by mistake",
+    "不小心；誤"
+   ],
+   [
+    "straw",
+    "吸管"
+   ],
+   [
+    "planet",
+    "地球；行星"
+   ]
+  ]
+ },
+ {
+  "id": "R26",
+  "title": "運動會公告",
+  "kind": "公告",
+  "text": "Sports Day Announcement\nOur school's 60th Sports Day will be held on Saturday, December 7, at the school stadium. The opening ceremony will start at 8 a.m., so all students must arrive at their class area by 7:40 a.m.\nEvents include the 100-meter race, the 400-meter relay, tug of war, and a fun race for teachers and parents. Each class must send at least six students to join the relay.\nStudents should wear their sports uniforms and bring water bottles, hats, and sunscreen. Lunch boxes will be provided by the school.\nIf it rains, Sports Day will be moved to the following Saturday. Since Sports Day is on a Saturday, students will have Monday, December 9, off.\nCome and cheer for your class!",
+  "zh": "運動會公告\n本校第60屆運動會將於12月7日星期六在學校運動場舉行。開幕典禮上午8點開始，全體學生必須在上午7:40前到達班級休息區。\n比賽項目包括100公尺賽跑、400公尺接力、拔河，以及老師和家長的趣味競賽。每班至少須派六名學生參加接力賽。\n學生應穿著運動服，並攜帶水壺、帽子和防曬乳。午餐便當由學校提供。\n如遇下雨，運動會將延至下週六舉行。由於運動會在星期六舉行，12月9日星期一學生將放假一天。\n快來為你的班級加油吧！",
+  "qs": [
+   {
+    "q": "By what time must students arrive at their class area?",
+    "qzh": "學生必須在幾點前到達班級休息區？",
+    "o": [
+     "8:00 a.m.",
+     "7:00 a.m.",
+     "8:40 a.m.",
+     "7:40 a.m."
+    ],
+    "oz": [
+     "上午8:00",
+     "上午7:00",
+     "上午8:40",
+     "上午7:40"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What will happen if it rains on December 7?",
+    "qzh": "如果12月7日下雨會怎麼樣？",
+    "o": [
+     "Sports Day will be moved to the next Saturday.",
+     "Sports Day will be canceled.",
+     "Sports Day will be held indoors.",
+     "Sports Day will be held on Monday."
+    ],
+    "oz": [
+     "運動會將延到下週六。",
+     "運動會將取消。",
+     "運動會將改在室內舉行。",
+     "運動會將在星期一舉行。"
+    ],
+    "a": 0
+   },
+   {
+    "q": "Why will students have Monday, December 9, off?",
+    "qzh": "學生為什麼12月9日星期一放假？",
+    "o": [
+     "Because it is a national holiday",
+     "Because they go to school on Saturday for Sports Day",
+     "Because it will rain on Monday",
+     "Because teachers have a meeting"
+    ],
+    "oz": [
+     "因為那天是國定假日",
+     "因為他們星期六到校參加運動會",
+     "因為星期一會下雨",
+     "因為老師要開會"
+    ],
+    "a": 1
+   }
+  ],
+  "words": [
+   [
+    "stadium",
+    "運動場"
+   ],
+   [
+    "opening ceremony",
+    "開幕典禮"
+   ],
+   [
+    "relay",
+    "接力賽"
+   ],
+   [
+    "tug of war",
+    "拔河"
+   ],
+   [
+    "sunscreen",
+    "防曬乳"
+   ]
+  ]
+ },
+ {
+  "id": "R27",
+  "title": "外送平台的利弊",
+  "kind": "短文",
+  "text": "Food delivery apps have changed the way people eat in Taiwan. With just a few taps on a phone, you can order food from hundreds of restaurants and get it in about 30 minutes. This is very convenient for busy office workers and students.\nDelivery apps also help small restaurants. They can reach more customers without opening new shops. In addition, many people earn money as delivery riders in their free time.\nHowever, there are some problems. Delivery fees can make meals much more expensive. Riders sometimes ride too fast and get into accidents. Also, the many plastic boxes and bags create a lot of trash.\nDelivery apps are useful, but we should think about these problems. Maybe sometimes we can walk to the restaurant and pick up the food ourselves.",
+  "zh": "美食外送應用程式改變了台灣人吃東西的方式。只要在手機上點幾下，你就能向數百家餐廳點餐，大約30分鐘就能拿到。這對忙碌的上班族和學生來說非常方便。\n外送平台也幫助了小餐廳。它們不用開新店就能接觸到更多顧客。此外，很多人利用空閒時間當外送員賺錢。\n然而，也有一些問題。外送費會讓餐點變貴許多。外送員有時騎太快而發生意外。而且，大量的塑膠餐盒和袋子會製造很多垃圾。\n外送平台很有用，但我們應該想想這些問題。也許有時候我們可以自己走到餐廳取餐。",
+  "qs": [
+   {
+    "q": "What is the passage mainly about?",
+    "qzh": "這篇文章主要在講什麼？",
+    "o": [
+     "How to become a delivery rider",
+     "The best restaurants in Taiwan",
+     "The good and bad sides of food delivery apps",
+     "How to cook meals at home"
+    ],
+    "oz": [
+     "如何成為外送員",
+     "台灣最好的餐廳",
+     "美食外送平台的優點和缺點",
+     "如何在家煮飯"
+    ],
+    "a": 2
+   },
+   {
+    "q": "How do delivery apps help small restaurants?",
+    "qzh": "外送平台如何幫助小餐廳？",
+    "o": [
+     "They can pay lower rent.",
+     "They get free plastic boxes.",
+     "They can train their cooks.",
+     "They can reach more customers without opening new shops."
+    ],
+    "oz": [
+     "可以付較低的租金。",
+     "可以拿到免費塑膠餐盒。",
+     "可以訓練廚師。",
+     "不用開新店就能接觸更多顧客。"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What does the writer suggest at the end?",
+    "qzh": "作者在最後建議什麼？",
+    "o": [
+     "Sometimes we can pick up the food ourselves.",
+     "We should never use delivery apps.",
+     "Riders should ride faster.",
+     "We should open our own restaurants."
+    ],
+    "oz": [
+     "有時我們可以自己去取餐。",
+     "我們永遠不該使用外送平台。",
+     "外送員應該騎快一點。",
+     "我們應該自己開餐廳。"
+    ],
+    "a": 0
+   }
+  ],
+  "words": [
+   [
+    "delivery",
+    "外送"
+   ],
+   [
+    "convenient",
+    "方便的"
+   ],
+   [
+    "rider",
+    "騎士；外送員"
+   ],
+   [
+    "accident",
+    "意外"
+   ],
+   [
+    "pick up",
+    "領取"
+   ]
+  ]
+ },
+ {
+  "id": "R28",
+  "title": "班級聚餐投票",
+  "kind": "簡訊對話",
+  "text": "Amy (Class Leader): Hi everyone! Our class dinner after the final exams will be on Friday, January 17, at 6:30 p.m.\nJack: Where are we going?\nAmy: We have two choices: a hot pot restaurant or an Italian restaurant. Please vote by Wednesday.\nPeggy: Hot pot! It's winter, and it's perfect for cold weather.\nKevin: I agree. Also, the hot pot place is near the MRT station, so it's easy to get there.\nJack: But the Italian place has a student discount.\nAmy: True, but the hot pot buffet is only NT$399 per person, which is still cheaper.\nJack: OK, then hot pot is fine with me.\nAmy: Great! I'll book a table for 30 people. Please pay me NT$400 by next Monday. I'll use the extra money for drinks.\nPeggy: Can't wait!",
+  "zh": "艾咪（班長）：大家好！期末考後的班級聚餐訂在1月17日星期五晚上6:30。\n傑克：我們要去哪裡？\n艾咪：有兩個選擇：火鍋店或義大利餐廳。請在星期三前投票。\n佩琪：火鍋！現在是冬天，最適合冷天氣了。\n凱文：我同意。而且火鍋店在捷運站附近，很好到。\n傑克：可是義大利餐廳有學生折扣。\n艾咪：沒錯，但火鍋吃到飽每人只要399元，還是比較便宜。\n傑克：好吧，那我吃火鍋也可以。\n艾咪：太好了！我會訂30人的位子。請在下星期一前付我400元，多出來的錢我會拿去買飲料。\n佩琪：好期待！",
+  "qs": [
+   {
+    "q": "What are the students talking about?",
+    "qzh": "學生們在討論什麼？",
+    "o": [
+     "Their final exam schedule",
+     "Where to have their class dinner",
+     "A class trip in winter",
+     "A birthday gift for a teacher"
+    ],
+    "oz": [
+     "期末考的時間表",
+     "班級聚餐要去哪裡",
+     "冬天的班級旅行",
+     "送老師的生日禮物"
+    ],
+    "a": 1
+   },
+   {
+    "q": "Why does Kevin like the hot pot restaurant?",
+    "qzh": "凱文為什麼喜歡火鍋店？",
+    "o": [
+     "It has a student discount.",
+     "He does not like Italian food.",
+     "It is near the MRT station.",
+     "It is open all night."
+    ],
+    "oz": [
+     "它有學生折扣。",
+     "他不喜歡義大利菜。",
+     "它在捷運站附近。",
+     "它整晚營業。"
+    ],
+    "a": 2
+   },
+   {
+    "q": "What will Amy most likely do next?",
+    "qzh": "艾咪接下來最可能做什麼？",
+    "o": [
+     "Ask everyone to vote again",
+     "Call the Italian restaurant",
+     "Cancel the class dinner",
+     "Book a table at the hot pot restaurant"
+    ],
+    "oz": [
+     "請大家再投一次票",
+     "打電話給義大利餐廳",
+     "取消班級聚餐",
+     "向火鍋店訂位"
+    ],
+    "a": 3
+   }
+  ],
+  "words": [
+   [
+    "final exam",
+    "期末考"
+   ],
+   [
+    "vote",
+    "投票"
+   ],
+   [
+    "agree",
+    "同意"
+   ],
+   [
+    "buffet",
+    "吃到飽"
+   ],
+   [
+    "book",
+    "預訂"
+   ]
+  ]
+ },
+ {
+  "id": "R29",
+  "title": "英語營課表",
+  "kind": "表格說明",
+  "text": "Summer English Camp – Daily Schedule\n8:30 – 9:00: Morning warm-up games\n9:00 – 10:30: Listening and speaking class\n10:30 – 10:45: Break\n10:45 – 12:00: Reading and writing class\n12:00 – 1:30: Lunch and rest\n1:30 – 3:00: Group project (making a short English video)\n3:00 – 4:00: Fun activities (cooking, drama, or sports)\n\nThe camp runs from July 15 to July 26, Monday to Friday. Classes are taught by teachers from Canada and Taiwan. Students are divided into groups by their English level after a short test on the first day. On the last day, every group will show its video to parents. Lunch is included, but students should bring their own snacks.",
+  "zh": "暑期英語營——每日課表\n8:30－9:00：早晨暖身遊戲\n9:00－10:30：聽說課\n10:30－10:45：休息\n10:45－12:00：讀寫課\n12:00－1:30：午餐及午休\n1:30－3:00：小組專題（拍攝英文短片）\n3:00－4:00：趣味活動（烹飪、戲劇或運動）\n\n營隊期間為7月15日至7月26日，星期一至星期五上課。課程由來自加拿大和台灣的老師授課。第一天會先進行簡短測驗，再依英文程度分組。最後一天，每組都要向家長播放他們的影片。營隊包含午餐，但學生需自備點心。",
+  "qs": [
+   {
+    "q": "What do students do from 1:30 to 3:00?",
+    "qzh": "學生在1:30到3:00做什麼？",
+    "o": [
+     "Work on a group video project",
+     "Eat lunch and rest",
+     "Have a reading class",
+     "Take a short test"
+    ],
+    "oz": [
+     "進行小組影片專題",
+     "吃午餐和休息",
+     "上閱讀課",
+     "參加簡短測驗"
+    ],
+    "a": 0
+   },
+   {
+    "q": "How are students put into groups?",
+    "qzh": "學生是如何分組的？",
+    "o": [
+     "By their age",
+     "By their English level after a test",
+     "By their schools",
+     "By their own choice"
+    ],
+    "oz": [
+     "依年齡",
+     "依測驗後的英文程度",
+     "依學校",
+     "依自己的選擇"
+    ],
+    "a": 1
+   },
+   {
+    "q": "What will happen on the last day of the camp?",
+    "qzh": "營隊最後一天會發生什麼事？",
+    "o": [
+     "Students will take a level test.",
+     "Students will fly to Canada.",
+     "Each group will show its video to parents.",
+     "Students will cook dinner for teachers."
+    ],
+    "oz": [
+     "學生會參加分級測驗。",
+     "學生會飛往加拿大。",
+     "每組會向家長播放影片。",
+     "學生會為老師煮晚餐。"
+    ],
+    "a": 2
+   }
+  ],
+  "words": [
+   [
+    "warm-up",
+    "暖身"
+   ],
+   [
+    "break",
+    "休息時間"
+   ],
+   [
+    "divide",
+    "分成"
+   ],
+   [
+    "level",
+    "程度"
+   ],
+   [
+    "include",
+    "包含"
+   ]
+  ]
+ },
+ {
+  "id": "R30",
+  "title": "小心電話詐騙",
+  "kind": "公告",
+  "text": "Warning: Watch Out for Phone Scams!\nRecently, many customers of our bank have received phone calls from people who say they are bank staff. The callers say there is a problem with the customer's account and ask the customer to go to an ATM to \"fix\" it. Some callers even know the customer's name and recent online shopping orders.\nPlease remember:\n- Our staff will NEVER ask you to use an ATM to cancel payments or fix your account.\n- Never give your password or card number to anyone on the phone.\n- If a call sounds strange, hang up and call the 165 anti-fraud hotline.\nIf you are not sure whether a call is really from our bank, please call the customer service number on the back of your bank card. Stay alert and protect your money!",
+  "zh": "警告：小心電話詐騙！\n最近，本行有許多客戶接到自稱是銀行人員的電話。來電者說客戶的帳戶有問題，要求客戶到自動提款機去「處理」。有些來電者甚至知道客戶的姓名和最近的網購訂單。\n請記住：\n- 本行人員絕對不會要求您用自動提款機取消付款或處理帳戶問題。\n- 絕對不要在電話中把密碼或卡號告訴任何人。\n- 如果電話聽起來很奇怪，請掛斷並撥打165反詐騙專線。\n如果您不確定電話是否真的來自本行，請撥打您金融卡背面的客服電話。請提高警覺，保護您的財產！",
+  "qs": [
+   {
+    "q": "What is the main purpose of this notice?",
+    "qzh": "這則公告的主要目的是什麼？",
+    "o": [
+     "To introduce a new kind of ATM",
+     "To advertise online shopping",
+     "To hire new bank staff",
+     "To warn customers about phone scams"
+    ],
+    "oz": [
+     "介紹新型的自動提款機",
+     "宣傳網路購物",
+     "招募新的銀行員工",
+     "提醒客戶小心電話詐騙"
+    ],
+    "a": 3
+   },
+   {
+    "q": "What do the fake callers ask customers to do?",
+    "qzh": "假冒的來電者要求客戶做什麼？",
+    "o": [
+     "Go to an ATM to fix their account",
+     "Visit the bank in person",
+     "Buy something online",
+     "Change their names"
+    ],
+    "oz": [
+     "去自動提款機處理帳戶",
+     "親自到銀行",
+     "在網路上買東西",
+     "更改姓名"
+    ],
+    "a": 0
+   },
+   {
+    "q": "What should you do if a call sounds strange?",
+    "qzh": "如果電話聽起來很奇怪，你應該怎麼做？",
+    "o": [
+     "Give the caller your card number",
+     "Hang up and call the 165 hotline",
+     "Go to the nearest ATM",
+     "Call the caller back later"
+    ],
+    "oz": [
+     "把卡號告訴來電者",
+     "掛斷並撥打165專線",
+     "去最近的提款機",
+     "稍後回撥給來電者"
+    ],
+    "a": 1
+   }
+  ],
+  "words": [
+   [
+    "scam",
+    "詐騙"
+   ],
+   [
+    "staff",
+    "員工"
+   ],
+   [
+    "hang up",
+    "掛斷電話"
+   ],
+   [
+    "hotline",
+    "專線"
+   ],
+   [
+    "alert",
+    "警覺的"
+   ]
+  ]
+ }
+]
