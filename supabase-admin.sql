@@ -27,6 +27,7 @@ returns boolean language sql stable security definer set search_path = public, p
 as $$ select exists (select 1 from public.admins where user_id = auth.uid()) $$;
 revoke all on function public.is_admin() from public, anon;
 grant execute on function public.is_admin() to authenticated;
+grant execute on function public.is_admin() to anon;  -- 訪客讀公告／單字覆寫需要
 
 -- ---------- 1. 公告 ----------
 create table if not exists public.announcements (

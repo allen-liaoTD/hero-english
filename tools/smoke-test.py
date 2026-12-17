@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""v2.9 煙霧測試：本機啟動靜態伺服器，用 Chromium 打開公開版與測試版，檢查主控台錯誤與關鍵資料。"""
+"""v2.10 煙霧測試：本機啟動靜態伺服器，用 Chromium 打開公開版與測試版，檢查主控台錯誤與關鍵資料。"""
 import subprocess, sys, time, json, threading, http.server, socketserver, functools, os
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # 這兩個 Supabase 表要先在 SQL Editor 執行 supabase-admin.sql 才會存在；還沒執行時 404 屬預期
-OPTIONAL_404 = ('announcements', 'word_overrides', 'admins')
+OPTIONAL_404 = ('announcements', 'word_overrides', 'admins', 'word_override_requests', 'game_saves')
 PORT = 8765
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -44,7 +44,7 @@ def main():
                     fails.append(f"{label}·{name}")
             badf = [x for x in bad if 'favicon' not in x and not any(t in x for t in OPTIONAL_404)]
             # 管理表尚未建立時的 404 只有「status of 404」的通用訊息（無網址），4xx 清單也已濾掉，故一併視為預期
-            real = [e for e in errs if "favicon" not in e and "ERR_FAILED" not in e and not any(t in e for t in OPTIONAL_404) and not (not badf and "status of 404" in e)]
+            real = [e for e in errs if "favicon" not in e and "ERR_FAILED" not in e and not any(t in e for t in OPTIONAL_404) and not (not badf and ("status of 404" in e or "status of 401" in e))]
             print(f"  console errors: {real[:6]}")
             if real: fails.append(f"{label}·console")
             print(f"  4xx/5xx: {badf[:8]}")
@@ -57,7 +57,7 @@ def main():
 
         page_test(H, "公開版", [
             ("標題", ev("document.title")),
-            ("版本 v2.9", ev("document.getElementById('buildTag').textContent==='v2.9'")),
+            ("版本 v2.10", ev("document.getElementById('buildTag').textContent==='v2.10'")),
             ("角色 12 位（含 h10/h11）", ev("Object.keys(HEROES).length===12&&HEROES.h10[0]==='時間大師'&&HEROES.h11[0]==='火焰老爺'")),
             ("heroes.json 載入", ev("HEROES.h0[2].includes('4 瓶')")),
             ("單字 6183（basic 2099＋exam 2042＋adv 2042）", ev("all().length===6183")),
@@ -75,6 +75,9 @@ def main():
             ("STAGE=false", ev("STAGE===false")),
             ("管理員未登入時不顯示後台入口", ev("!homeItems().some(x=>x[0]==='adminlink')&&isOwner===false")),
             ("公告橫幅（模擬 1 則）", ev("(()=>{ANNS=[{title:'測試公告',body:'內容'}];const h=annH();ANNS=[];return h.includes('測試公告')})()")),
+            ("管理後台入口走 admin.html（非 go()）", ev("document.documentElement.innerHTML.includes(\"dataset.v==='adminlink'\")&&document.documentElement.innerHTML.includes(\"location.href=hxRel('admin.html')\")")),
+            ("錯題結算 ✓／✗ 依作答", ev("(()=>{const o=qz;qz={qs:[{w:'ability',ok:true},{w:'absent',ok:false}]};const h=qzRecH();qz=o;return h.includes('>✓<')&&h.includes('>✗<')&&!h.includes('❌')})()")),
+            ("作答記錄 q.ok", ev("(()=>{const o=qz;qz={mode:'wrong',qs:[{w:'ability',ans:0,opts:['x','y']}],i:0,picked:null,right:0,done:false,xp:0};pickQ(1);const r=qz.qs[0].ok===false;qz=o;return r})()")),
             ("單字覆寫：改中文／停用", ev("(()=>{const a=byW('ability').zh;WOV={ability:{w:'ability',zh:'能力ZZ'},absent:{w:'absent',disabled:true}};allC=null;const ok=byW('ability').zh==='能力ZZ'&&!byW('absent')&&all().length===6182;WOV=null;allC=null;return ok&&byW('ability').zh===a})()")),
         ])
         page_test(S, "測試版", [

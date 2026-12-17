@@ -335,7 +335,7 @@ body.homev .home .tip{position:absolute;left:0;right:0;bottom:0;padding:8px 12px
   </nav>
 </header>
 <main id="main"></main>
-<div class="toast" id="toast"></div><div id="pops" aria-live="polite"></div><div id="tutHole" hidden></div><div id="tut" role="dialog" aria-modal="false" aria-labelledby="tutT" hidden></div><span id="buildTag" title="頁面版本">v2.9</span>
+<div class="toast" id="toast"></div><div id="pops" aria-live="polite"></div><div id="tutHole" hidden></div><div id="tut" role="dialog" aria-modal="false" aria-labelledby="tutT" hidden></div><span id="buildTag" title="頁面版本">v2.10</span>
 <script>
 {
 
@@ -1028,7 +1028,7 @@ function heroTap(btn){const now=Date.now();heroTaps=heroTaps.filter(t=>now-t<250
   const talkMs=Math.max(1100,en.length*75);setTimeout(()=>{if(btn.isConnected)btn.classList.remove('talk')},talkMs);
   heroT=setTimeout(()=>{if(btn.isConnected)btn.className='fig herob';if(bub&&bub.isConnected)bub.hidden=true},talkMs+2200)}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#heroB');if(b)heroTap(b)});
-function go(v){if(v==='admin'&&!STAGE)v='today';view=v;window.scrollTo(0,0);render()}
+function go(v){if(v==='admin'&&!STAGE){location.href=hxRel('admin.html');return}view=v;window.scrollTo(0,0);render()}
 
 /* ---------- today ---------- */
 function rngH(){const [a,b]=rng(),n=all().filter(x=>(!st.cards[x.w]||!st.cards[x.w].b)&&inRng(x)).length,pc=i=>`calc(14px + (100% - 28px) * ${i/4})`;
@@ -1091,7 +1091,7 @@ function levelWords(){const learning=shuffle(all().filter(x=>inTarget(x)&&!st.wr
 function startQuiz(mode){if(waitCloud())return;if(mode!=='wrong'&&wFull()){toast(`錯題本滿了（${wCnt()} / ${wCap()}），先克服錯題或擴充`);qz=null;view='quiz';render();return}const pool=all().filter(inTarget);const src=mode==='wrong'?shuffle(wrongList().filter(inTarget)).slice(0,10):levelWords();
   if(!src.length){toast(mode==='wrong'?'目前沒有錯題':'沒有可以出題的生字');return}
   qz={mode,qs:src.map(x=>makeQ(x,pool)),i:0,picked:null,right:0,done:false,res:null,xp:0};view=mode==='wrong'?'wrong':'quiz';window.scrollTo(0,0);render();speak(src[0].w)}
-function pickQ(oi){if(!qz||qz.picked!=null||qz.done)return;const q=qz.qs[qz.i];qz.picked=oi;
+function pickQ(oi){if(!qz||qz.picked!=null||qz.done)return;const q=qz.qs[qz.i];qz.picked=oi;q.ok=(oi===q.ans);
   if(oi===q.ans){qz.right++;if(qz.mode==='wrong'){okUp(q.w);const fixed=markRight(q.w);qz.xp+=XP.wq;gain(XP.wq,null);if(fixed){qz.xp+=XP.wFix;gain(XP.wFix,null);toast(`克服錯題！+${XP.wq+XP.wFix} XP`)}else toast(`答對 +${XP.wq} XP，再對 1 次就克服`)}
     else{const c=card(q.w);if(!c.b){c.b=1;c.ok=0;c.due=addD(today(),1);day().new=(day().new||0)+1}okUp(q.w);qz.xp+=XP.qz;gain(XP.qz,'quiz')}}
   else{markWrong(q.w);save()}
@@ -1110,7 +1110,7 @@ function vQuizBody(){const q=qz.qs[qz.i],x=byW(q.w),p=qz.picked;if(!x){nextQ();r
   <div class="opts">${q.opts.map((o,oi)=>`<button type="button" data-qo="${oi}" class="${p!=null?(oi===q.ans?'right':oi===p?'wrong':''):''}"${p!=null?' disabled':''}><b>${oi+1}</b><span>${esc(o)}</span></button>`).join('')}</div>
   ${p!=null?`<p class="nt" style="margin-top:10px">${p===q.ans?'✓ 答對':'✗ 答錯，已記進錯題本'}・${esc(x.w)} = ${esc(x.zh)}</p><button type="button" class="pri" id="nq" style="width:100%;min-height:52px;margin-top:6px">${qz.i<qz.qs.length-1?'下一題':'看結果'}（Enter）</button>`:''}`}
 function qzRecH(){const L=qz.qs.map(q=>({q,y:byW(q.w)})).filter(o=>o.y);if(!L.length)return '';
-  return `<div class="exrec" style="margin-top:10px;text-align:left"><b>剛才答過的 ${L.length} 題</b> <span class="note">中文或難度不對，可以按「✏️ 修改」</span><div class="list">${L.map(({q,y})=>`<div class="it"><div class="row" style="justify-content:space-between;align-items:center"><span>${q.ok?'✅':'❌'} <b style="font-size:19px">${esc(y.w)}</b> <span class="note">${esc(y.pos)}</span> ${esc(y.zh)} <span class="note">${LV[lvOf(y)]}${st.wrong[y.w]?'':'・已克服'}</span></span><button type="button" data-edw="${esc(y.w)}">${editW===y.w?'取消':'✏️ 修改'}</button></div>${editW===y.w?editH(y):''}</div>`).join('')}</div></div>`}
+  return `<div class="exrec" style="margin-top:10px;text-align:left"><b>剛才答過的 ${L.length} 題</b> <span class="note">中文或難度不對，可以按「✏️ 修改」</span><div class="list">${L.map(({q,y})=>`<div class="it"><div class="row" style="justify-content:space-between;align-items:center"><span style="color:${q.ok?'#1a9b3c':'#d23'}">${q.ok?'✓':'✗'}</span> <b style="font-size:19px">${esc(y.w)}</b> <span class="note">${esc(y.pos)}</span> ${esc(y.zh)} <span class="note">${LV[lvOf(y)]}${st.wrong[y.w]?'':'・已克服'}</span></span><button type="button" data-edw="${esc(y.w)}">${editW===y.w?'取消':'✏️ 修改'}</button></div>${editW===y.w?editH(y):''}</div>`).join('')}</div></div>`}
 function vQuizEnd(){const n=qz.qs.length,r=qz.right,wn=Object.keys(st.wrong).length;
   if(qz.mode==='wrong')return `<div class="empty"><div class="big">錯題關卡完成</div><p>${r} / ${n} 題答對，+${qz.xp} XP。同一個錯題連續答對 2 次就克服，現在還有 ${wn} 個。</p><div class="row" style="justify-content:center"><button type="button" class="pri" data-start="wrong"${wn?'':' disabled'}>再打一輪</button><button type="button" id="qx">回錯題本</button></div></div>${qzRecH()}`;
   const stars=r===n?3:r>=8?2:r>=7?1:0;
@@ -1178,10 +1178,16 @@ function vList(){const q=listQ.trim().toLowerCase(),A=(listF==='daily'?all().sli
   ${A.length>listN?`<button type="button" data-lmore="1" style="width:100%;min-height:48px">顯示更多（還有 ${A.length-listN} 個）</button>`:A.length>120?'<p class="note">已顯示全部。</p>':''}`}
 /* 存修改：作者（測試版）直接改正式版；同學存在自己的進度，並排進「同學加的」等作者審核 */
 function saveEdit(w,zh,lv){const x=byW(w);if(!x)return;zh=String(zh||'').trim().slice(0,40);if(!zh){toast('中文不能空白');return}
+  if(isOwner&&cloudClient&&cloudSession&&!STAGE){ /* 作者：直接寫入 word_overrides，所有玩家重新載入即同步 */
+    const o=WOV&&WOV[w.toLowerCase()],row={...o,w,pos:(o&&o.pos)||null,zh,ex:(o&&o.ex)||null,exz:(o&&o.exz)||null,tags:(o&&o.tags)||null,disabled:!!(o&&o.disabled),updated_at:new Date().toISOString()};
+    st.lvOv={...(st.lvOv||{}),[w]:lv};save();editW='';render();toast(`已同步 ${w}（所有玩家重新載入後套用）`);
+    cloudClient.from('word_overrides').upsert(row,{onConflict:'w'}).then(({error})=>{if(error){toast('同步失敗：'+error.message);return}WOV={...(WOV||{}),[w.toLowerCase()]:row};allC=null;render()},()=>{});
+    return}
   if(STAGE&&isOwner){officialEdit(w,x.pos,zh,lv,x.ex||'',x.exz||'');editW='';render();toast(`已改好 ${w}（正式版，下一次同步後同學也會看到）`);return}
   st.zhOv={...(st.zhOv||{}),[w]:zh};st.lvOv={...(st.lvOv||{}),[w]:lv};
   const q=(st.sugQ||[]).filter(s=>s.w!==w);q.push({w,p:x.pos,z:zh,l:lv,t:today()});st.sugQ=q.slice(-60);save();
-  contribute([[w,x.pos,zh,lv,'','']],'修改');lbPush(true);editW='';render();toast(`已改好 ${w}，也送給作者審核了`)}
+  contribute([[w,x.pos,zh,lv,'','']],'修改');lbPush(true);editW='';render();
+  toast(`已送出，待作者審核（${w}）`);if(cloudClient)try{cloudClient.from('word_override_requests').insert({w,zh,lv}).then(({error})=>{if(error)toast('送審失敗：'+error.message+'（只有本機已改好）')},()=>{})}catch(e){}}
 /* 正式版修改：寫進作者自己的字（custom），全部單字合併時會蓋過原本的中文和難度，並跟著每小時的同步進公開版 */
 function officialEdit(w,pos,zh,lv,ex,exz){const C=(st.custom||[]).slice(),i=C.findIndex(c=>c[0]===w);
   if(i>=0){const c=C[i].slice();c[2]=zh;c[3]=lv;C[i]=c}else C.push([w,pos||'',zh,lv,...(ex?[ex,exz||'']:[])]);st.custom=C;
@@ -1237,6 +1243,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,#card,#wc
   if(b.hasAttribute('data-welcome-enter')){if(cloudSession&&nick()){welcomeAuthOpen=false;view='today';render()}return}
   if(b.hasAttribute('data-welcome-back')){welcomeAuthOpen=false;render();return}
   if(b.hasAttribute('data-copy-game-link')){copyGameUrl();return}
+  if(b.dataset.v==='adminlink'||b.dataset.go==='adminlink'){location.href=hxRel('admin.html');return}
   if(b.dataset.v){if(b.dataset.v!==view){sess=null;wc=null;if(qz&&(qz.done||!['quiz','wrong'].includes(b.dataset.v)))qz=null;if(exS&&(exS.done||!['exam','wrong'].includes(b.dataset.v)))exS=null}go(b.dataset.v);return}
   if(b.dataset.go==='adminlink'){location.href=hxRel('admin.html');return}
   if(b.dataset.go){go(b.dataset.go);return}
@@ -1883,7 +1890,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#logAdd,[data-lo
   else logSet(LOGP.items.filter((_,i)=>i!==+b.dataset.logd))});
 /* ---------- 公告與補償（db: ann/<id>，只有作者能寫） ---------- */
 /* 更新紀錄：每次更新都加一筆在最上面。更新進到公開版後，每個人的信箱會出現這則公告，可以簽收 💎10 */
-const CHANGELOG=[{v:'2026-12-18b',t:'12/18 管理後台',items:['🛠️ 新增輕量管理後台 admin.html（公告、回報、發鑽石、單字覆寫），權限由 Supabase 白名單判斷','📢 首頁顯示作者公告','💬 回報也會存進 Supabase 回報表']},{v:'2026-12-18',t:'12/18 更新',items:['🏠 首頁瘦身：隱藏歷屆試題、每日練習、新增單字入口','📦 單字庫支援多分類 JSON、標籤交集／聯集與 1 萬字擴充','⚡ 新增快刷模式，答對後自動進入下一題']},{v:'2026-12-17',t:'12/17 更新',items:['🦸 新角色：時間大師（時間錨點）、火焰老爺（灼燒）','⚔️ 角色平衡：橘色勇者 4 瓶藥水、藍色騎士減傷 20%、森林弓手 20% 暴擊、星光魔法師封印對手 5 秒、單字機器人自己換簡單題','✏️ 測驗結束後可以直接修改剛才答過的題目中文與難度','🔎 修正「隨機配對」有時卡在等待畫面：加入房間輪詢與狀態重送','🧪 新增測試版網址 /staging/（排行榜唯讀、房間獨立）']},{v:'2026-12-12',t:'12/12 大更新',items:['🔊 修好聽不到發音的問題：手機聲音和 瀏覽器語音會互相備援，多了「🔊 聲音檢查」','🛒 新增鑽石商店：角色 9 款、背景 8 款、頭像 14 款、外框、稱號、聲音','🙂 頭像可以買了；買角色會送那個角色的頭像','🏠 主畫面改成全螢幕背景，主角站在中間，點他會跟你說英文、做動作','📚「單字表」改名「單字本」；拍照和打字加字移到新的「➕ 新增單字」','✏️ 單字本每個字都能改中文和難度，會送給作者審核，同意後大家都看得到','📰 新增「每日練習」：每天一段英文聽力、一篇英文閱讀','➕ 字庫補到 3000 個字']}];
+const CHANGELOG=[{v:'2026-12-18c',t:'12/18 管理後台 2',items:['🔧 修復「管理後台」入口誤開「我的資料」','✏️ 作者改單字直接同步所有玩家；一般玩家修改改為送作者審核','✅ 錯題關卡結算依每題實際作答顯示 ✓／✗']},{v:'2026-12-18b',t:'12/18 管理後台',items:['🛠️ 新增輕量管理後台 admin.html（公告、回報、發鑽石、單字覆寫），權限由 Supabase 白名單判斷','📢 首頁顯示作者公告','💬 回報也會存進 Supabase 回報表']},{v:'2026-12-18',t:'12/18 更新',items:['🏠 首頁瘦身：隱藏歷屆試題、每日練習、新增單字入口','📦 單字庫支援多分類 JSON、標籤交集／聯集與 1 萬字擴充','⚡ 新增快刷模式，答對後自動進入下一題']},{v:'2026-12-17',t:'12/17 更新',items:['🦸 新角色：時間大師（時間錨點）、火焰老爺（灼燒）','⚔️ 角色平衡：橘色勇者 4 瓶藥水、藍色騎士減傷 20%、森林弓手 20% 暴擊、星光魔法師封印對手 5 秒、單字機器人自己換簡單題','✏️ 測驗結束後可以直接修改剛才答過的題目中文與難度','🔎 修正「隨機配對」有時卡在等待畫面：加入房間輪詢與狀態重送','🧪 新增測試版網址 /staging/（排行榜唯讀、房間獨立）']},{v:'2026-12-12',t:'12/12 大更新',items:['🔊 修好聽不到發音的問題：手機聲音和 瀏覽器語音會互相備援，多了「🔊 聲音檢查」','🛒 新增鑽石商店：角色 9 款、背景 8 款、頭像 14 款、外框、稱號、聲音','🙂 頭像可以買了；買角色會送那個角色的頭像','🏠 主畫面改成全螢幕背景，主角站在中間，點他會跟你說英文、做動作','📚「單字表」改名「單字本」；拍照和打字加字移到新的「➕ 新增單字」','✏️ 單字本每個字都能改中文和難度，會送給作者審核，同意後大家都看得到','📰 新增「每日練習」：每天一段英文聽力、一篇英文閱讀','➕ 字庫補到 3000 個字']}];
 const CLGIFT=10;
 const clAnn=()=>CHANGELOG.map(c=>({id:'cl-'+c.v,title:'更新紀錄：'+c.t,text:c.items.map(x=>'・'+x).join('\n')+`\n\n謝謝大家一起用單字本，送你 💎${CLGIFT}！`,at:c.v+'T00:00:00',gn:CLGIFT}));
 const annAll=()=>[...clAnn(),...ANN];

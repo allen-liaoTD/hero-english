@@ -76,15 +76,15 @@ function gateH(){
   return null;
 }
 function shellH(){
-  const t=[['ann','📢 公告管理'],['fb','💬 回報／投訴'],['dia','💎 發送鑽石'],['wo','📝 單字覆寫']];
+  const t=[['ann','📢 公告管理'],['fb','💬 回報／投訴'],['dia','💎 發送鑽石'],['wo','📝 單字覆寫'],['woq','⏳ 待審單字修改']];
   return `<div class="tabs">${t.map(([k,l])=>`<button data-tab="${k}" class="${ST.tab===k?'on':''}">${l}</button>`).join('')}</div><div id="tab">${tabH()}</div>`;
 }
-const tabH=()=>({ann:annH,fb:fbH,dia:diaH,wo:woH})[ST.tab]();
+const tabH=()=>({ann:annH,fb:fbH,dia:diaH,wo:woH,woq:woqH})[ST.tab]();
 function paint(){const g=gateH();$('app').innerHTML=g||shellH();bind()}
 function bind(){
   const on=(id,ev,fn)=>{const e=$(id);if(e)e.addEventListener(ev,fn)};
   on('send','click',sendOtp);on('again','click',sendOtp);on('verify','click',verifyOtp);on('logout','click',logout);
-  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{ST.tab=b.dataset.tab;ST.msg='';ST.woEdit=null;renderTab()});
+  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{ST.tab=b.dataset.tab;ST.msg='';ST.woEdit=null;if(ST.tab==='woq')WOQ=null;renderTab()});
   if(!ST.isAdmin||!ST.user)return;
   document.querySelectorAll('[data-ann-del]').forEach(b=>b.onclick=()=>annDel(+b.dataset.annDel));
   on('annForm','submit',e=>{e.preventDefault();annSave(+e.target.dataset.id||null)});
@@ -93,6 +93,7 @@ function bind(){
   on('annNew','click',()=>{ST.annEdit={id:null,title:'',body:'',active:true};renderTab()});
   on('annCancel','click',()=>{ST.annEdit=null;renderTab()});
   on('fbF','change',e=>{ST.fbF=e.target.value;loadFb()});
+  document.querySelectorAll('[data-woq]').forEach(b=>b.onclick=()=>woqAct(+b.dataset.woq,!!b.dataset.woqOk));
   document.querySelectorAll('[data-fb-save]').forEach(b=>b.onclick=()=>fbSave(+b.dataset.fbSave,!!b.dataset.done));
   document.querySelectorAll('[data-fb-del]').forEach(b=>b.onclick=()=>fbDel(+b.dataset.fbDel));
   on('diaForm','submit',e=>{e.preventDefault();grantDia()});
@@ -118,7 +119,7 @@ async function sendOtp(){ST.email=($('em')&&$('em').value||ST.email).trim();if(!
 async function verifyOtp(){const token=($('otp')&&$('otp').value||'').replace(/\s/g,'');if(!token){ST.msg='✗ 請輸入驗證碼';paint();return}
   ST.busy=true;paint();try{const {error}=await sb.auth.verifyOtp({email:ST.email,token,type:'email'});if(error)throw error;await refreshUser();ST.otp=false;ST.msg=ST.isAdmin?'':'沒有管理員權限'}catch(e){ST.msg='✗ '+(e.message||'登入失敗')}ST.busy=false;afterLogin()}
 async function logout(){await sb.auth.signOut();ST.user=null;ST.isAdmin=false;ST.otp=false;ST.msg='';ST.words=null;WO_CACHE={};paint()}
-function afterLogin(){paint();if(ST.isAdmin){if(ST.tab==='fb')loadFb();if(ST.tab==='wo'&&!ST.words)loadWords()}}
+function afterLogin(){paint();if(ST.isAdmin){if(ST.tab==='fb')loadFb();if(ST.tab==='wo'&&!ST.words)loadWords();if(ST.tab==='woq')WOQ=null}}
 sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_OUT'){ST.user=null;ST.isAdmin=false;paint()}});
 
 /* ---------- 公告 ---------- */
@@ -193,6 +194,21 @@ async function woSave(){const e=ST.woEdit,w=e.w;const tags=[...document.querySel
   const row={w,pos:$('wPos').value.trim()||null,zh:$('wZh').value.trim()||null,ex:$('wEx').value.trim()||null,exz:$('wExz').value.trim()||null,tags:tags.length?tags:null,disabled:$('wDis').checked,updated_at:new Date().toISOString()};
   const {error}=await sb.from('word_overrides').upsert(row,{onConflict:'w'});ST.msg=error?'✗ '+error.message:'✓ 已儲存 '+w;if(!error)ST.woEdit=null;await woLoadOv();renderTab()}
 async function woDelete(){const w=ST.woEdit.w;if(!confirm('確定刪除 '+w+' 的覆寫？'))return;const {error}=await sb.from('word_overrides').delete().eq('w',w);ST.msg=error?'✗ '+error.message:'✓ 已刪除覆寫';ST.woEdit=null;await woLoadOv();renderTab()}
+
+/* ---------- 待審單字修改（一般玩家送來的，核准才寫入正式 word_overrides） ---------- */
+let WOQ=null;
+async function woqLoad(){const {data,error}=await sb.from('word_override_requests').select('*').eq('status','pending').order('created_at',{ascending:true}).limit(200);
+  if(error){WOQ={err:error.message,rows:[]};return}WOQ={err:'',rows:data||[]};renderTab()}
+function woqH(){if(!WOQ&&!woqLoad.on){woqLoad.on=1;setTimeout(()=>{woqLoad.on=0;woqLoad()},0)}
+  if(!WOQ)return `<div class="card"><p class="note">讀取中…</p></div>`;
+  if(WOQ.err)return `<div class="card"><span class="bad">讀取失敗：${esc(WOQ.err)}</span>${/does not exist|schema cache/i.test(WOQ.err)?'<p class="note">請先在 Supabase SQL Editor 執行 supabase-admin-requests.sql</p>':''}</div>`;
+  if(!WOQ.rows.length)return `<div class="card"><h3>⏳ 待審單字修改</h3><p class="note">目前沒有待審核的修改。</p></div>`;
+  return `<div class="card"><h3>⏳ 待審單字修改（${WOQ.rows.length}）</h3><p class="note">玩家提出的修改。按「核准」會直接寫入 word_overrides，所有玩家重新載入後同步；「退回」不影響正式單字。</p>
+  ${WOQ.rows.map(r=>`<div class="item"><b>${esc(r.w)}</b> → ${esc(r.zh||'（未改）')}${r.lv!=null?` <span class="note">難度 ${['簡單','普通','困難','極難','地獄'][r.lv]||''}</span>`:''} <span class="note">${esc(String(r.created_at||'').slice(0,16).replace('T',' '))}</span>
+  <div class="row"><button class="btn pri" type="button" data-woq="${r.id}" data-woq-ok="1">核准並同步</button><button class="btn bad" type="button" data-woq="${r.id}">退回</button></div></div>`).join('')}</div>`}
+async function woqAct(id,ok){if(ok&&!confirm('核准後所有玩家都會看到這個修改，確定？'))return;if(!ok&&!confirm('確定退回這筆修改？'))return;
+  const {data,error}=await sb.rpc('admin_review_word_request',{p_id:id,p_approve:ok});
+  ST.msg=error?'✗ '+error.message:(ok?'✓ 已核准並同步':'✓ 已退回');WOQ=null;WO_CACHE={};woLoadOv().then(()=>{});renderTab()}
 
 /* ---------- 啟動 ---------- */
 (async()=>{try{await refreshUser();paint();if(ST.isAdmin&&ST.tab==='ann')annLoad()}catch(e){$('app').innerHTML=`<p class="bad" style="text-align:center">載入失敗：${esc(e.message||e)}</p>`}})();
