@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#3a2400">
+<title>管理後台｜勇士學英文</title>
+<style>
+:root{--bg:#fffaf0;--card:#fff;--ink:#2b2118;--mute:#7a6a58;--line:#e8dcc8;--pri:#e8590c;--ok:#2f855a;--bad:#c53030}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:#3a2400;color:#ffd84d;position:sticky;top:0;z-index:5}
+header b{font-size:17px}
+header small{color:#e8dcc8}
+main{max-width:760px;margin:0 auto;padding:12px 14px 40px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:4px 0 12px;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+.tabs button{flex:0 0 auto;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);font:inherit;font-size:15px;color:var(--ink)}
+.tabs button.on{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.card h3{margin:0 0 8px;font-size:17px}
+label{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}
+input,textarea,select{width:100%;min-height:44px;padding:8px 10px;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:88px;resize:vertical}
+button{font:inherit;cursor:pointer}
+.btn{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:15px}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:700}
+.btn.bad{color:var(--bad);border-color:#f3c7c7}
+.btn:disabled{opacity:.5}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.chk{display:flex;align-items:center;gap:8px;font-weight:700;margin:10px 0 0}
+.chk input{width:20px;min-height:20px;flex:0 0 auto}
+.note{color:var(--mute);font-size:13px;margin:6px 0 0}
+.it{border-top:1px solid var(--line);padding:10px 0}
+.it:first-child{border-top:0}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;background:#eee3d0;color:#5a4630}
+.pill.new{background:#ffe0c2;color:#8a3d00}.pill.replied{background:#d6f5e2;color:#1f6b45}.pill.done{background:#e2e8f0;color:#4a5568}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tags label{display:inline-flex;align-items:center;gap:4px;margin:0;padding:4px 10px;border:1px solid var(--line);border-radius:999px;font-weight:500;font-size:14px;background:#fff}
+.tags input{width:16px;min-height:16px}
+.muted{opacity:.55}
+.gate{max-width:420px;margin:12vh auto 0;text-align:center}
+.gate .card{padding:22px}
+</style>
+</head>
+<body>
+<header><b>🛠️ 管理後台</b><a href="./" style="color:#ffd84d">← 返回遊戲</a></header>
+<main id="app"><p class="note" style="text-align:center">載入中…</p></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+'use strict';
+/* 管理後台：沒有任何密碼或管理員名單寫在這裡。權限全部由 Supabase 的 RLS + public.admins 判斷。
+   本頁只讀寫 Supabase 資料表，不會回寫 GitHub 的 JSON 檔。 */
+const SUPABASE_URL='https://rhlgufsaeymadzdczmns.supabase.co';
+const SUPABASE_KEY='sb_publishable_WEitiM-WiYmw72wULbiUjA_dnVGbsXN';
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TAGS=['統測','學測','全民英檢初級','全民英檢中級','多益','雅思','托福','日常高頻','片語','文法'];
+const ST={user:null,isAdmin:false,tab:'ann',words:null,wordErr:'',otp:false,email:'',msg:'',busy:false,woQ:'',woEdit:null,fbF:'new'};
+
+/* ---------- 登入／權限閘門 ---------- */
+async function refreshUser(){
+  const {data}=await sb.auth.getSession();ST.user=data&&data.session?data.session.user:null;ST.isAdmin=false;
+  if(ST.user){const {data:r,error}=await sb.from('admins').select('user_id').eq('user_id',ST.user.id).maybeSingle();ST.isAdmin=!error&&!!r;}
+}
+function gateH(){
+  if(!ST.user)return `<div class="gate"><div class="card"><h3>管理後台</h3><p class="note">請用管理員帳號的 Email 登入（會收到 8 位數驗證碼）。</p>
+    ${ST.otp?`<label for="otp">驗證碼</label><input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="8 位數驗證碼"><div class="row"><button class="btn pri" id="verify"${ST.busy?' disabled':''}>登入</button><button class="btn" id="again">重寄</button></div>`:
+    `<label for="em">Email</label><input id="em" type="email" autocomplete="email" value="${esc(ST.email)}"><div class="row"><button class="btn pri" id="send"${ST.busy?' disabled':''}>寄送驗證碼</button></div>`}
+    ${ST.msg?`<p class="${/✗|錯誤|失敗|沒有/.test(ST.msg)?'bad':'ok'}">${esc(ST.msg)}</p>`:''}
+    <div class="row" style="justify-content:center"><a class="btn" href="./">返回首頁</a></div></div></div>`;
+  if(!ST.isAdmin)return `<div class="gate"><div class="card"><h3>沒有管理員權限</h3><p class="note">這個帳號（${esc(ST.user.email||'')}）不在管理員白名單裡。</p><p class="note">如需權限，請作者在 Supabase 的 public.admins 加入你的 user_id。</p>
+    <div class="row" style="justify-content:center"><button class="btn" id="logout">登出</button><a class="btn pri" href="./">返回首頁</a></div></div></div>`;
+  return null;
+}
+function shellH(){
+  const t=[['ann','📢 公告管理'],['fb','💬 回報／投訴'],['dia','💎 發送鑽石'],['wo','📝 單字覆寫']];
+  return `<div class="tabs">${t.map(([k,l])=>`<button data-tab="${k}" class="${ST.tab===k?'on':''}">${l}</button>`).join('')}</div><div id="tab">${tabH()}</div>`;
+}
+const tabH=()=>({ann:annH,fb:fbH,dia:diaH,wo:woH})[ST.tab]();
+function paint(){const g=gateH();$('app').innerHTML=g||shellH();bind()}
+function bind(){
+  const on=(id,ev,fn)=>{const e=$(id);if(e)e.addEventListener(ev,fn)};
+  on('send','click',sendOtp);on('again','click',sendOtp);on('verify','click',verifyOtp);on('logout','click',logout);
+  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{ST.tab=b.dataset.tab;ST.msg='';ST.woEdit=null;renderTab()});
+  if(!ST.isAdmin||!ST.user)return;
+  document.querySelectorAll('[data-ann-del]').forEach(b=>b.onclick=()=>annDel(+b.dataset.annDel));
+  on('annForm','submit',e=>{e.preventDefault();annSave(+e.target.dataset.id||null)});
+  document.querySelectorAll('[data-ann-edit]').forEach(b=>b.onclick=()=>{const a=ANN.find(x=>String(x.id)===b.dataset.annEdit);if(a){ST.annEdit={id:a.id,title:a.title,body:a.body,active:a.active};renderTab()}});
+  document.querySelectorAll('[data-ann-tg]').forEach(b=>b.onclick=()=>annToggle(+b.dataset.annTg,+b.dataset.active));
+  on('annNew','click',()=>{ST.annEdit={id:null,title:'',body:'',active:true};renderTab()});
+  on('annCancel','click',()=>{ST.annEdit=null;renderTab()});
+  on('fbF','change',e=>{ST.fbF=e.target.value;loadFb()});
+  document.querySelectorAll('[data-fb-save]').forEach(b=>b.onclick=()=>fbSave(+b.dataset.fbSave,!!b.dataset.done));
+  document.querySelectorAll('[data-fb-del]').forEach(b=>b.onclick=()=>fbDel(+b.dataset.fbDel));
+  on('diaForm','submit',e=>{e.preventDefault();grantDia()});
+  on('woQ','input',e=>{ST.woQ=e.target.value;clearTimeout(bind.t);bind.t=setTimeout(()=>{woSearch();renderTab(true)},250)});
+  on('woForm','submit',e=>{e.preventDefault();woSave()});
+  on('woCancel','click',()=>{ST.woEdit=null;renderTab()});
+  on('woDel','click',()=>woDelete());
+  document.querySelectorAll('[data-wo-pick]').forEach(b=>b.onclick=()=>{ST.woEdit={w:b.dataset.woPick};renderTab()});
+  document.querySelectorAll('[data-wo-load]').forEach(b=>b.onclick=()=>{const o=WO_CACHE[b.dataset.woLoad];if(o){ST.woEdit={...o,tags:(o.tags||[]).join('，')};renderTab()}});
+}
+function renderTab(keep){const g=gateH();if(g){$('app').innerHTML=g;bind();return}
+  document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===ST.tab));
+  const t=$('tab');if(!t){paint();return}
+  const q=$('woQ'),v=q&&ST.tab==='wo'?q.value:ST.woQ;
+  t.innerHTML=(ST.msg?`<div class="card"><span class="${/✗|錯誤|失敗/.test(ST.msg)?'bad':'ok'}">${esc(ST.msg)}</span></div>`:'')+tabH();
+  const n=$('woQ');if(n){n.value=v;if(keep)n.focus();}
+  bind();
+}
+
+/* ---------- 登入 ---------- */
+async function sendOtp(){ST.email=($('em')&&$('em').value||ST.email).trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ST.email)){ST.msg='✗ 請輸入正確的 Email';paint();return}
+  ST.busy=true;ST.msg='';paint();try{const {error}=await sb.auth.signInWithOtp({email:ST.email,options:{shouldCreateUser:false}});if(error)throw error;ST.otp=true;ST.msg='✓ 已寄出驗證碼，請看信箱（8 位數）'}catch(e){ST.msg='✗ '+(e.message||'寄送失敗')}ST.busy=false;paint()}
+async function verifyOtp(){const token=($('otp')&&$('otp').value||'').replace(/\s/g,'');if(!token){ST.msg='✗ 請輸入驗證碼';paint();return}
+  ST.busy=true;paint();try{const {error}=await sb.auth.verifyOtp({email:ST.email,token,type:'email'});if(error)throw error;await refreshUser();ST.otp=false;ST.msg=ST.isAdmin?'':'沒有管理員權限'}catch(e){ST.msg='✗ '+(e.message||'登入失敗')}ST.busy=false;afterLogin()}
+async function logout(){await sb.auth.signOut();ST.user=null;ST.isAdmin=false;ST.otp=false;ST.msg='';ST.words=null;WO_CACHE={};paint()}
+function afterLogin(){paint();if(ST.isAdmin){if(ST.tab==='fb')loadFb();if(ST.tab==='wo'&&!ST.words)loadWords()}}
+sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_OUT'){ST.user=null;ST.isAdmin=false;paint()}});
+
+/* ---------- 公告 ---------- */
+let ANN=[];ST.annEdit=null;
+async function annLoad(){const {data,error}=await sb.from('announcements').select('*').order('created_at',{ascending:false}).limit(100);if(error)return(ST.msg='✗ '+error.message,paint());ANN=data||[];renderTab()}
+function annH(){if(!ANN.length&&!ST.msg&&!ST.annEdit&&!annH.t){annH.t=1;setTimeout(()=>{annH.t=0;annLoad()},0)}
+  const e=ST.annEdit;return `<div class="card"><h3>📢 公告</h3><p class="note">停用（active=false）的公告遊戲端不會顯示。遊戲端只會讀取最新 5 則已啟用公告。</p><div class="row"><button class="btn pri" id="annNew">＋ 新增公告</button></div>
+  ${e?`<form id="annForm" data-id="${e.id||''}"><label for="aT">標題</label><input id="aT" maxlength="80" value="${esc(e.title)}"><label for="aB">內容</label><textarea id="aB" maxlength="2000">${esc(e.body)}</textarea><label class="chk"><input type="checkbox" id="aA"${e.active?' checked':''}> 啟用（遊戲端顯示）</label><div class="row"><button class="btn pri" type="submit">儲存</button><button class="btn" type="button" id="annCancel">取消</button></div></form>`:''}
+  <div style="margin-top:8px">${ANN.map(a=>`<div class="it"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:8px;margin-top:0"><span><b>${esc(a.title)}</b> ${a.active?'<span class="pill replied">啟用</span>':'<span class="pill">停用</span>'}</span><span class="note" style="margin:0">${esc(String(a.created_at).slice(0,10))}</span></div><p class="note" style="white-space:pre-wrap">${esc(a.body)}</p><div class="row"><button class="btn" data-ann-tg="${a.id}" data-active="${a.active?1:0}">${a.active?'停用':'啟用'}</button><button class="btn" data-ann-edit="${a.id}">編輯</button><button class="btn bad" data-ann-del="${a.id}">刪除</button></div></div>`).join('')||'<p class="note">目前沒有公告。</p>'}</div></div>`}
+async function annSave(id){const t=($('aT').value||'').trim();if(!t){ST.msg='✗ 標題不能空白';renderTab();return}
+  const row={title:t,body:($('aB').value||'').trim(),active:$('aA').checked};const {error}=id?await sb.from('announcements').update(row).eq('id',id):await sb.from('announcements').insert(row);
+  ST.msg=error?'✗ '+error.message:'✓ 已儲存公告';if(!error)ST.annEdit=null;await annLoad()}
+async function annToggle(id,active){const {error}=await sb.from('announcements').update({active:!active}).eq('id',id);ST.msg=error?'✗ '+error.message:(active?'✓ 已停用':'✓ 已啟用');await annLoad()}
+async function annDel(id){if(!confirm('確定刪除這則公告？'))return;const {error}=await sb.from('announcements').delete().eq('id',id);ST.msg=error?'✗ '+error.message:'✓ 已刪除';await annLoad()}
+
+/* ---------- 回報／投訴 ---------- */
+let FB=[];ST.fbF='new';
+async function loadFb(){const q=sb.from('feedback').select('*').order('created_at',{ascending:false}).limit(100);if(ST.fbF!=='all')q.eq('status',ST.fbF);const {data,error}=await q;if(error){ST.msg='✗ '+error.message;renderTab();return}FB=data||[];renderTab()}
+function fbH(){if(!FB.length&&!ST.msg&&!loadFb.on){loadFb.on=1;setTimeout(()=>{loadFb.on=0;loadFb()},0)}
+  return `<div class="card"><h3>💬 回報／投訴</h3><div class="row" style="margin-top:0"><select id="fbF" style="max-width:220px"><option value="new"${ST.fbF==='new'?' selected':''}>未處理</option><option value="replied"${ST.fbF==='replied'?' selected':''}>已回覆</option><option value="done"${ST.fbF==='done'?' selected':''}>已結案</option><option value="all"${ST.fbF==='all'?' selected':''}>全部</option></select><button class="btn" id="fbReload" onclick="loadFb()">重新整理</button></div>
+  ${FB.map(f=>`<div class="it"><div class="row" style="justify-content:space-between;margin-top:0"><span><span class="pill ${f.status}">${{new:'未處理',replied:'已回覆',done:'已結案'}[f.status]}</span> <b>${esc(f.type||'')}</b>${f.word?` <span class="note">單字：${esc(f.word)}</span>`:''}</span><span class="note" style="margin:0">${esc(String(f.created_at).slice(0,16).replace('T',' '))}</span></div>
+    <p class="note" style="margin:4px 0 0">${esc(f.nickname||'（未填暱稱）')}${f.email?`・${esc(f.email)}`:''}${f.player_uid?`・ID ${esc(f.player_uid)}`:''}</p>
+    <p style="white-space:pre-wrap;margin:6px 0">${esc(f.body)}</p>${f.stats?`<details><summary class="note">學習紀錄</summary><p class="note" style="white-space:pre-wrap">${esc(f.stats)}</p></details>`:''}
+    <label for="fr${f.id}">回覆（選填）</label><textarea id="fr${f.id}" maxlength="2000">${esc(f.reply||'')}</textarea>
+    <div class="row"><button class="btn pri" data-fb-save="${f.id}">儲存回覆</button>${f.status!=='done'?`<button class="btn" data-fb-save="${f.id}" data-done="1">標記結案</button>`:''}<button class="btn bad" data-fb-del="${f.id}">刪除</button></div></div>`).join('')||'<p class="note">目前沒有回報。</p>'}</div>`}
+async function fbSave(id,done){const reply=($('fr'+id).value||'').trim();const patch={reply:reply||null,status:done?'done':(reply?'replied':'new')};if(reply)patch.replied_at=new Date().toISOString();
+  const {error}=await sb.from('feedback').update(patch).eq('id',id);ST.msg=error?'✗ '+error.message:'✓ 已儲存';loadFb()}
+async function fbDel(id){if(!confirm('確定刪除這則回報？'))return;const {error}=await sb.from('feedback').delete().eq('id',id);ST.msg=error?'✗ '+error.message:'✓ 已刪除';loadFb()}
+
+/* ---------- 發送鑽石 ---------- */
+function diaH(){return `<div class="card"><h3>💎 發送鑽石</h3><p class="note">用「玩家 user_id」或「遊戲暱稱」指定一位玩家，直接加到雲端存檔的鑽石數，並寫入操作紀錄。玩家下次登入或同步時看到新的鑽石。暱稱重複時請改用 user_id。</p>
+  <form id="diaForm"><label for="dBy">用什麼找玩家</label><select id="dBy"><option value="nick">暱稱（單字本顯示的名字）</option><option value="uid">user_id（UUID）</option></select>
+  <label for="dTo">玩家</label><input id="dTo" autocomplete="off" placeholder="暱稱或 user_id">
+  <label for="dAmt">鑽石數量（1～100000；負數＝扣除）</label><input id="dAmt" type="number" inputmode="numeric" min="-100000" max="100000" value="100">
+  <div class="row"><button class="btn pri" type="submit">發送</button></div></form>
+  <div id="dRes">${ST.msg?`<p class="${/✗|錯誤|失敗/.test(ST.msg)?'bad':'ok'}">${esc(ST.msg)}</p>`:''}</div></div>`}
+async function grantDia(){const by=$('dBy').value,to=($('dTo').value||'').trim(),amt=parseInt($('dAmt').value,10);
+  if(!to){ST.msg='✗ 請輸入玩家';renderTab();return}
+  if(!Number.isInteger(amt)||amt===0||Math.abs(amt)>100000){ST.msg='✗ 數量不正確';renderTab();return}
+  if(by==='uid'&&!/^[0-9a-fA-F-]{36}$/.test(to)){ST.msg='✗ user_id 格式不正確（UUID）';renderTab();return}
+  if(!confirm(`確定${amt>0?'發送':'扣除'} ${Math.abs(amt)} 顆鑽石給「${to}」？`))return;
+  ST.busy=true;ST.msg='';renderTab();const args=by==='uid'?{p_amount:amt,p_user_id:to,p_nickname:null}:{p_amount:amt,p_user_id:null,p_nickname:to};
+  const {data,error}=await sb.rpc('admin_grant_diamonds',args);ST.busy=false;
+  ST.msg=error?'✗ '+error.message:`✓ 已${amt>0?'發送':'扣除'}給 ${data.nickname||to}（${String(data.user_id).slice(0,8)}…）：${data.old_dia} → ${data.new_dia} 顆`;renderTab()}
+
+/* ---------- 單字屬性覆寫 ---------- */
+const FILES=['words_basic.json','words_exam.json','words_adv.json','idioms.json','grammar.json'];let WO_CACHE={},WO_DIS={},WIDX=[];
+async function loadWords(){if(ST.words){woSearch();renderTab();return}ST.wordErr='';const out=[],seen=new Set();
+  for(const f of FILES){try{const r=await fetch('data/'+f,{cache:'no-cache'});if(!r.ok)continue;const j=await r.json();for(const w of j.words||[]){const k=String(w.w).toLowerCase();if(!k||seen.has(k))continue;seen.add(k);out.push(w)}}catch(e){}}
+  ST.words=out;if(!out.length)ST.wordErr='讀不到 data/*.json 字庫';await woLoadOv();woSearch();renderTab()}
+async function woLoadOv(){const {data,error}=await sb.from('word_overrides').select('*').limit(5000);if(error){ST.wordErr='讀取覆寫失敗：'+error.message;return}WO_CACHE={};WO_DIS={};for(const o of data||[]){WO_CACHE[o.w]=o;WO_DIS[o.w.toLowerCase()]=o.disabled}}
+function woSearch(){const q=ST.woQ.trim().toLowerCase();if(!q){WIDX=[];return}
+  const a=[];for(const w of ST.words){if(a.length>=30)break;if(String(w.w).toLowerCase().includes(q)||String(w.zh||'').includes(ST.woQ.trim()))a.push(w)}WIDX=a}
+function woH(){if(!ST.words&&!ST.wordErr&&!loadWords.on){loadWords.on=1;setTimeout(()=>{loadWords.on=0;loadWords()},0)}
+  const e=ST.woEdit,o=e&&WO_CACHE[e.w];
+  const has=(t,arr)=>arr.includes(t);
+  return `<div class="card"><h3>📝 單字屬性覆寫</h3><p class="note">這裡改的是 Supabase 的 word_overrides 表，不會改 GitHub 的 JSON 檔。有覆寫的字：非空欄位會蓋過原字庫、tags 會取代原標籤、勾「停用」就不會出現在出題與單字本。遊戲下次載入就會套用。</p>
+  <label for="woQ">搜尋單字（英文或中文）</label><input id="woQ" autocomplete="off" placeholder="例如：refund">
+  ${ST.wordErr?`<p class="note">${esc(ST.wordErr)}</p>`:''}
+  ${WIDX.map(w=>{const ov=WO_CACHE[w.w],dis=WO_DIS[w.w.toLowerCase()];return `<div class="it"><div class="row" style="justify-content:space-between;margin-top:0"><span><b>${esc(w.w)}</b> <span class="note">${esc(w.pos||'')} ${esc(w.zh||'')}</span>${ov?' <span class="pill replied">已覆寫</span>':''}${dis?' <span class="pill new">已停用</span>':''}</span><button class="btn" data-wo-load="${esc(w.w)}">編輯</button></div></div>`}).join('')}
+  ${ST.woQ&&!WIDX.length&&ST.words?'<p class="note">找不到符合的字。</p>':''}
+  ${e?`<form id="woForm"><h3 style="margin-top:14px">${esc(e.w)}</h3><p class="note">空白的欄位＝沿用原字庫。${o?'':''}</p>
+    <label for="wPos">詞性 pos</label><input id="wPos" maxlength="20" value="${esc(e.pos??o?.pos??'')}" placeholder="例如 n. / v.">
+    <label for="wZh">中文 zh</label><input id="wZh" maxlength="60" value="${esc(e.zh??o?.zh??'')}" placeholder="用「；」隔開多個意思">
+    <label for="wEx">例句 ex</label><textarea id="wEx" maxlength="300">${esc(e.ex??o?.ex??'')}</textarea>
+    <label for="wExz">例句翻譯 exz</label><textarea id="wExz" maxlength="200">${esc(e.exz??o?.exz??'')}</textarea>
+    <label>標籤 tags（不勾＝沿用原標籤）</label><div class="tags">${TAGS.map(t=>`<label><input type="checkbox" data-tag="${esc(t)}"${has(t,String(e.tags??(o?.tags||[]).join('，')).split(/[，,、;；\s]+/).filter(Boolean))?' checked':''}>${esc(t)}</label>`).join('')}</div>
+    <label class="chk"><input type="checkbox" id="wDis"${(e.disabled??o?.disabled)?' checked':''}> 停用這個字（不出題、不顯示）</label>
+    <div class="row"><button class="btn pri" type="submit">儲存覆寫</button><button class="btn" type="button" id="woCancel">取消</button>${o?'<button class="btn bad" type="button" id="woDel">刪除覆寫（恢復原字庫）</button>':''}</div></form>`:''}
+  </div>`}
+async function woSave(){const e=ST.woEdit,w=e.w;const tags=[...document.querySelectorAll('[data-tag]')].filter(x=>x.checked).map(x=>x.dataset.tag);
+  const row={w,pos:$('wPos').value.trim()||null,zh:$('wZh').value.trim()||null,ex:$('wEx').value.trim()||null,exz:$('wExz').value.trim()||null,tags:tags.length?tags:null,disabled:$('wDis').checked,updated_at:new Date().toISOString()};
+  const {error}=await sb.from('word_overrides').upsert(row,{onConflict:'w'});ST.msg=error?'✗ '+error.message:'✓ 已儲存 '+w;if(!error)ST.woEdit=null;await woLoadOv();renderTab()}
+async function woDelete(){const w=ST.woEdit.w;if(!confirm('確定刪除 '+w+' 的覆寫？'))return;const {error}=await sb.from('word_overrides').delete().eq('w',w);ST.msg=error?'✗ '+error.message:'✓ 已刪除覆寫';ST.woEdit=null;await woLoadOv();renderTab()}
+
+/* ---------- 啟動 ---------- */
+(async()=>{try{await refreshUser();paint();if(ST.isAdmin&&ST.tab==='ann')annLoad()}catch(e){$('app').innerHTML=`<p class="bad" style="text-align:center">載入失敗：${esc(e.message||e)}</p>`}})();
+</script>
+</body>
+</html>

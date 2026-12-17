@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""v2.8 煙霧測試：本機啟動靜態伺服器，用 Chromium 打開公開版與測試版，檢查主控台錯誤與關鍵資料。"""
+"""v2.9 煙霧測試：本機啟動靜態伺服器，用 Chromium 打開公開版與測試版，檢查主控台錯誤與關鍵資料。"""
 import subprocess, sys, time, json, threading, http.server, socketserver, functools, os
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# 這兩個 Supabase 表要先在 SQL Editor 執行 supabase-admin.sql 才會存在；還沒執行時 404 屬預期
+OPTIONAL_404 = ('announcements', 'word_overrides', 'admins')
 PORT = 8765
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -40,10 +42,11 @@ def main():
                 except Exception as e:
                     print(f"  [FAIL] {label} · {name}: {e}")
                     fails.append(f"{label}·{name}")
-            real = [e for e in errs if "favicon" not in e and "ERR_FAILED" not in e]
+            badf = [x for x in bad if 'favicon' not in x and not any(t in x for t in OPTIONAL_404)]
+            # 管理表尚未建立時的 404 只有「status of 404」的通用訊息（無網址），4xx 清單也已濾掉，故一併視為預期
+            real = [e for e in errs if "favicon" not in e and "ERR_FAILED" not in e and not any(t in e for t in OPTIONAL_404) and not (not badf and "status of 404" in e)]
             print(f"  console errors: {real[:6]}")
             if real: fails.append(f"{label}·console")
-            badf = [x for x in bad if 'favicon' not in x]
             print(f"  4xx/5xx: {badf[:8]}")
             if badf: fails.append(f"{label}·404")
             ctx.close()
@@ -54,7 +57,7 @@ def main():
 
         page_test(H, "公開版", [
             ("標題", ev("document.title")),
-            ("版本 v2.8", ev("document.getElementById('buildTag').textContent==='v2.8'")),
+            ("版本 v2.9", ev("document.getElementById('buildTag').textContent==='v2.9'")),
             ("角色 12 位（含 h10/h11）", ev("Object.keys(HEROES).length===12&&HEROES.h10[0]==='時間大師'&&HEROES.h11[0]==='火焰老爺'")),
             ("heroes.json 載入", ev("HEROES.h0[2].includes('4 瓶')")),
             ("單字 6183（basic 2099＋exam 2042＋adv 2042）", ev("all().length===6183")),
@@ -70,6 +73,9 @@ def main():
             ("藍色騎士減傷/森林弓手暴擊函式", ev("typeof defend==='function'&&defend({hp:10},'h1',10)[0]===8")),
             ("測驗複習 qzRecH", ev("typeof qzRecH==='function'")),
             ("STAGE=false", ev("STAGE===false")),
+            ("管理員未登入時不顯示後台入口", ev("!homeItems().some(x=>x[0]==='adminlink')&&isOwner===false")),
+            ("公告橫幅（模擬 1 則）", ev("(()=>{ANNS=[{title:'測試公告',body:'內容'}];const h=annH();ANNS=[];return h.includes('測試公告')})()")),
+            ("單字覆寫：改中文／停用", ev("(()=>{const a=byW('ability').zh;WOV={ability:{w:'ability',zh:'能力ZZ'},absent:{w:'absent',disabled:true}};allC=null;const ok=byW('ability').zh==='能力ZZ'&&!byW('absent')&&all().length===6182;WOV=null;allC=null;return ok&&byW('ability').zh===a})()")),
         ])
         page_test(S, "測試版", [
             ("標題含測試版", ev("document.title")),
@@ -78,6 +84,11 @@ def main():
             ("測試版資料目錄", ev("JSON.stringify(Object.keys(hxData('heroes.json')||{}).length)")),
             ("橫幅顯示", ev("!!document.body.textContent.includes('測試版')")),
             ("歷屆題庫載入（../exam）", ev("new Promise(r=>setTimeout(()=>r(EXD&&EXD.papers.length===13),1500))")),
+        ])
+        page_test(f"http://127.0.0.1:{PORT}/admin.html", "管理後台", [
+            ("標題", lambda pg: pg.evaluate("document.title")),
+            ("未登入顯示登入閘門", lambda pg: pg.evaluate("!!document.getElementById('em')&&document.body.textContent.includes('管理後台')")),
+            ("沒有寫死密碼／管理員名單", lambda pg: pg.evaluate("!/password|pwd|adminPass/i.test(document.documentElement.innerHTML)")),
         ])
         b.close()
     srv.shutdown()

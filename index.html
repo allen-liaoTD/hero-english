@@ -335,7 +335,7 @@ body.homev .home .tip{position:absolute;left:0;right:0;bottom:0;padding:8px 12px
   </nav>
 </header>
 <main id="main"></main>
-<div class="toast" id="toast"></div><div id="pops" aria-live="polite"></div><div id="tutHole" hidden></div><div id="tut" role="dialog" aria-modal="false" aria-labelledby="tutT" hidden></div><span id="buildTag" title="頁面版本">v2.8</span>
+<div class="toast" id="toast"></div><div id="pops" aria-live="polite"></div><div id="tutHole" hidden></div><div id="tut" role="dialog" aria-modal="false" aria-labelledby="tutT" hidden></div><span id="buildTag" title="頁面版本">v2.9</span>
 <script>
 {
 
@@ -715,6 +715,8 @@ const all=()=>{const lv=(st.lvOv?JSON.stringify(st.lvOv):'')+(st.zhOv?JSON.strin
     /* 同一個字出現第二次（作者的正式修改）：蓋過中文、難度，位置不變 */
     if(seen.has(k)){const i=seen.get(k),o=out[i];out[i]={...o,zh:x0.zh||o.zh,lv:x0.lv!=null?x0.lv:o.lv,pos:x0.pos||o.pos,ex:o.ex||x0.ex,exz:o.exz||x0.exz};continue}seen.set(k,out.length);out.push(x0)}
   for(let i=0;i<out.length;i++){const x=out[i],w=x.w;if(Z[w]!=null||Lo[w]!=null||SQ.has(w)){out[i]={...x,zh:Z[w]!=null?Z[w]:x.zh,lv:Lo[w]!=null?Lo[w]:x.lv,ed:SQ.has(w)?(Z[w]==null&&Lo[w]==null?2:1):0}}}
+  if(WOV){for(let i=out.length-1;i>=0;i--){const o=WOV[String(out[i].w).toLowerCase()];if(!o)continue;if(o.disabled){out.splice(i,1);continue}const y=out[i];out[i]={...y,pos:o.pos||y.pos,zh:o.zh||y.zh,ex:o.ex||y.ex,exz:o.exz||y.exz,tags:Array.isArray(o.tags)&&o.tags.length?o.tags:y.tags}}
+  }
   allC=out;allK=[POOL,POOL.length,cu,cu.length,lv,st];return out.slice()};
 const byW=w=>all().find(x=>x.w===w);
 const today=()=>ymd(),day=()=>st.days[today()]||(st.days[today()]={xp:0,new:0,rev:0,quiz:0});
@@ -991,14 +993,15 @@ const heroOK=k=>HEROES[k]?k:'h0';
 function homeItems(){const n=id=>{const e=$(id);return e&&!e.hidden?e.textContent:''},q=quests(),qd=q.filter(x=>!x.done).length;
   const L=[['today','📋','今日任務',qd?String(qd):'',!qd],['battle','⚔️','對戰'],['learn','🃏','背單字',n('dueN')],['quiz','🎯','測驗關卡'],['wrong','📕','錯題本',n('wN')],['list','📚','單字本'],
     ['shop','🛒','商店'],['friends','🤝','好友'],['me','👤','我的資料'],['report','💬','回報建議',n('mN')]];if(STAGE)L.push(['jpsync','🔄','日語同步']);
-  if(isOwner&&STAGE)L.push(['admin','🛠️','作者後台',n('aN')]);return L}
+  if(isOwner&&STAGE)L.push(['admin','🛠️','作者後台',n('aN')]);
+  if(isOwner&&!STAGE)L.push(['adminlink','🛠️','管理後台',n('aN')]);return L}
 function vHome(){const L=homeItems(),N=L.length,q=quests(),left=q.filter(x=>!x.done),hk=heroOK(st.eq.h);
   const icw=N>13?Math.max(10.5,13-(N-13)*1.1):13;
   /* 圖標邊框跟頭像外框同色：直接讀頭像外框的顏色 */
   let frb='linear-gradient(#fff,#fff)',frs='0 0 0 transparent';try{const fs=getComputedStyle($('ava'));if(fs.backgroundImage&&fs.backgroundImage!=='none')frb=fs.backgroundImage;if(fs.boxShadow&&fs.boxShadow!=='none')frs=fs.boxShadow}catch(e){}
   const ic=L.map(([v,e,t,b,done],i)=>{const a=-Math.PI/2+i*2*Math.PI/N,x=50+43*Math.cos(a),y=50+43*Math.sin(a);
     return `<button type="button" class="ic${done?' done':''}" data-v="${v}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%" aria-label="${t}${b?`（${b}）`:''}"><span class="o">${e}${b?`<span class="b">${esc(b)}</span>`:''}</span><span class="t">${t}</span></button>`}).join('');
-  return `${browserEscapeH()}<div class="home" style="--icw:${icw}cqw;--frb:${esc(frb)};--frs:${esc(frs)}">${bgSvg(st.eq.b).replace('<svg class="bg"','<svg class="bg" id="homeBg"')}<div class="ring"><div class="hero"><div class="bub" id="heroBub" hidden></div><button type="button" class="fig herob" id="heroB" aria-label="點主角，跟你說話">${ART('l','atk',HEROES[hk][3].bot,hk)}</button><span class="hn">${esc(nick())}</span><span class="hl">Lv${level(st.xp)}・${esc(myTitle())}</span></div>${ic}</div>
+  return `${browserEscapeH()}<div class="home" style="--icw:${icw}cqw;--frb:${esc(frb)};--frs:${esc(frs)}">${bgSvg(st.eq.b).replace('<svg class="bg"','<svg class="bg" id="homeBg"')}${annH()}<div class="ring"><div class="hero"><div class="bub" id="heroBub" hidden></div><button type="button" class="fig herob" id="heroB" aria-label="點主角，跟你說話">${ART('l','atk',HEROES[hk][3].bot,hk)}</button><span class="hn">${esc(nick())}</span><span class="hl">Lv${level(st.xp)}・${esc(myTitle())}</span></div>${ic}</div>
    <p class="tip">${left.length?`今天還有 ${left.length} 項任務：${esc(left[0].t)}${left.length>1?' 等':''}・點「今日任務」看全部`:'今天的任務全部完成了！🎉 想多練就點「背單字」、「測驗關卡」或「對戰」'}</p></div>`}
 /* ---------- 點主角：張嘴說一句日常英文（有中文），換表情、做動作，會依你的進度說不同的話 ---------- */
 let heroLast=-1,heroTaps=[],heroT=0;
@@ -1235,6 +1238,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,#card,#wc
   if(b.hasAttribute('data-welcome-back')){welcomeAuthOpen=false;render();return}
   if(b.hasAttribute('data-copy-game-link')){copyGameUrl();return}
   if(b.dataset.v){if(b.dataset.v!==view){sess=null;wc=null;if(qz&&(qz.done||!['quiz','wrong'].includes(b.dataset.v)))qz=null;if(exS&&(exS.done||!['exam','wrong'].includes(b.dataset.v)))exS=null}go(b.dataset.v);return}
+  if(b.dataset.go==='adminlink'){location.href=hxRel('admin.html');return}
   if(b.dataset.go){go(b.dataset.go);return}
   if(b.dataset.say){if(sayW===sayKey(b)&&saySt)stopSay();else speak(b.dataset.say,b.dataset.voice,!!b.dataset.slow);return}
   if(b.dataset.vbuy){buyV(b.dataset.vbuy);return}
@@ -1618,7 +1622,7 @@ function vShop(){const T=shopTab==='v'?null:SHOPK[shopTab][1](),keys=T?Object.ke
   ${shopTab==='v'?voiceH(false):`<div class="goods">${keys.map(k=>goodH(shopTab,k,false)).join('')}</div>`}
   ${shopTab==='a'?'<p class="note">角色頭像不用買：買了角色就會自動送你那個角色的頭像。</p>':shopTab==='h'?'<p class="note">角色會站在主畫面中間，對戰時也會用這個角色。買角色會送那個角色的頭像。</p>':shopTab==='b'?'<p class="note">背景會鋪滿整個主畫面。</p>':''}
   <p class="note">鑽石怎麼拿：每日登入 +${DIA.login}（連續第 3、6 天 +${DIA.d3}、第 7 天 +${DIA.d7}）・完成每日任務每項 +${DIA.quest}・回報問題一天一次 +${DIA.rep}・每升一級 +${DIA.lv}・每熟練 1 個字 +${DIA.mast}。</p>`}
-document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-go]');if(!a)return;e.preventDefault();sess=null;wc=null;go(a.dataset.go)});
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#repSend'))sendFeedback();const a=e.target.closest&&e.target.closest('a[data-go]');if(!a)return;e.preventDefault();sess=null;wc=null;go(a.dataset.go)});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-stab]');if(!b)return;shopTab=b.dataset.stab;arm='';render()});
 function vProfile(){const l=level(st.xp),mineV=voiceList().filter(x=>x.free||(st.ownV||[]).includes(x.id));
   const sec=(kind,title)=>`<h3>${title} <span class="note">已擁有 ${ownK(kind).filter(k=>SHOPK[kind][1]()[k]).length} / ${Object.keys(SHOPK[kind][1]()).length}</span></h3><div class="goods">${ownK(kind).filter(k=>SHOPK[kind][1]()[k]).map(k=>goodH(kind,k,true)).join('')}</div>`;
@@ -1879,7 +1883,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#logAdd,[data-lo
   else logSet(LOGP.items.filter((_,i)=>i!==+b.dataset.logd))});
 /* ---------- 公告與補償（db: ann/<id>，只有作者能寫） ---------- */
 /* 更新紀錄：每次更新都加一筆在最上面。更新進到公開版後，每個人的信箱會出現這則公告，可以簽收 💎10 */
-const CHANGELOG=[{v:'2026-12-18',t:'12/18 更新',items:['🏠 首頁瘦身：隱藏歷屆試題、每日練習、新增單字入口','📦 單字庫支援多分類 JSON、標籤交集／聯集與 1 萬字擴充','⚡ 新增快刷模式，答對後自動進入下一題']},{v:'2026-12-17',t:'12/17 更新',items:['🦸 新角色：時間大師（時間錨點）、火焰老爺（灼燒）','⚔️ 角色平衡：橘色勇者 4 瓶藥水、藍色騎士減傷 20%、森林弓手 20% 暴擊、星光魔法師封印對手 5 秒、單字機器人自己換簡單題','✏️ 測驗結束後可以直接修改剛才答過的題目中文與難度','🔎 修正「隨機配對」有時卡在等待畫面：加入房間輪詢與狀態重送','🧪 新增測試版網址 /staging/（排行榜唯讀、房間獨立）']},{v:'2026-12-12',t:'12/12 大更新',items:['🔊 修好聽不到發音的問題：手機聲音和 瀏覽器語音會互相備援，多了「🔊 聲音檢查」','🛒 新增鑽石商店：角色 9 款、背景 8 款、頭像 14 款、外框、稱號、聲音','🙂 頭像可以買了；買角色會送那個角色的頭像','🏠 主畫面改成全螢幕背景，主角站在中間，點他會跟你說英文、做動作','📚「單字表」改名「單字本」；拍照和打字加字移到新的「➕ 新增單字」','✏️ 單字本每個字都能改中文和難度，會送給作者審核，同意後大家都看得到','📰 新增「每日練習」：每天一段英文聽力、一篇英文閱讀','➕ 字庫補到 3000 個字']}];
+const CHANGELOG=[{v:'2026-12-18b',t:'12/18 管理後台',items:['🛠️ 新增輕量管理後台 admin.html（公告、回報、發鑽石、單字覆寫），權限由 Supabase 白名單判斷','📢 首頁顯示作者公告','💬 回報也會存進 Supabase 回報表']},{v:'2026-12-18',t:'12/18 更新',items:['🏠 首頁瘦身：隱藏歷屆試題、每日練習、新增單字入口','📦 單字庫支援多分類 JSON、標籤交集／聯集與 1 萬字擴充','⚡ 新增快刷模式，答對後自動進入下一題']},{v:'2026-12-17',t:'12/17 更新',items:['🦸 新角色：時間大師（時間錨點）、火焰老爺（灼燒）','⚔️ 角色平衡：橘色勇者 4 瓶藥水、藍色騎士減傷 20%、森林弓手 20% 暴擊、星光魔法師封印對手 5 秒、單字機器人自己換簡單題','✏️ 測驗結束後可以直接修改剛才答過的題目中文與難度','🔎 修正「隨機配對」有時卡在等待畫面：加入房間輪詢與狀態重送','🧪 新增測試版網址 /staging/（排行榜唯讀、房間獨立）']},{v:'2026-12-12',t:'12/12 大更新',items:['🔊 修好聽不到發音的問題：手機聲音和 瀏覽器語音會互相備援，多了「🔊 聲音檢查」','🛒 新增鑽石商店：角色 9 款、背景 8 款、頭像 14 款、外框、稱號、聲音','🙂 頭像可以買了；買角色會送那個角色的頭像','🏠 主畫面改成全螢幕背景，主角站在中間，點他會跟你說英文、做動作','📚「單字表」改名「單字本」；拍照和打字加字移到新的「➕ 新增單字」','✏️ 單字本每個字都能改中文和難度，會送給作者審核，同意後大家都看得到','📰 新增「每日練習」：每天一段英文聽力、一篇英文閱讀','➕ 字庫補到 3000 個字']}];
 const CLGIFT=10;
 const clAnn=()=>CHANGELOG.map(c=>({id:'cl-'+c.v,title:'更新紀錄：'+c.t,text:c.items.map(x=>'・'+x).join('\n')+`\n\n謝謝大家一起用單字本，送你 💎${CLGIFT}！`,at:c.v+'T00:00:00',gn:CLGIFT}));
 const annAll=()=>[...clAnn(),...ANN];
@@ -1991,12 +1995,13 @@ async function cloudBootstrap(session){const uid=session&&session.user&&session.
     if(row){const remote=norm(row.state),local=norm(st),merged=cloudMergeState(remote,local,{preferRemoteProfile:true}),changed=!cloudSame(cloudData(remote),cloudData(merged));st=merged;saveLocal();cloudRevision=Number(row.revision||1);cloudSavedAt=row.updated_at||'';cloudMessage=changed?'已合併這台裝置與帳號中的進度。':'已讀取雲端進度。';cloudReady=true;cloudLoading=false;if(view==='home'&&welcomeAuthOpen&&nick()){welcomeAuthOpen=false;view='today';cloudMessage='登入成功，已載入你的進度。';render()}cloudWatch(uid);cloudRender();lbPush();if(changed)await cloudSaveNow()}
     else{cloudMessage='尚無雲端存檔，正在備份這台裝置的訪客進度。';cloudReady=true;cloudLoading=false;if(view==='home'&&welcomeAuthOpen&&nick()){welcomeAuthOpen=false;view='today';render()}cloudWatch(uid);cloudRender();lbPush();await cloudSaveNow()}
   }catch(e){cloudLoading=false;cloudReady=false;cloudError=e.message||'讀取雲端存檔失敗；本機進度沒有變更。';cloudRender()}}
-function cloudSetSession(session){cloudSession=session||null;if(!cloudSession){clearTimeout(cloudTimer);lbUid='';if(cloudChannel){cloudClient&&cloudClient.removeChannel(cloudChannel);cloudChannel=null}cloudChannelUser='';cloudLoadedUser='';cloudReady=false;cloudLoading=false;cloudBusy=false;cloudRevision=0;cloudSavedAt='';if(view==='me'||(view==='home'&&welcomeAuthOpen))cloudRender();return}
+function cloudSetSession(session){cloudSession=session||null;if(cloudSession&&cloudSession.user)adminCheck(cloudSession.user.id);else if(!cloudSession){clearTimeout(cloudTimer);lbUid='';if(cloudChannel){cloudClient&&cloudClient.removeChannel(cloudChannel);cloudChannel=null}cloudChannelUser='';cloudLoadedUser='';cloudReady=false;cloudLoading=false;cloudBusy=false;cloudRevision=0;cloudSavedAt='';if(view==='me'||(view==='home'&&welcomeAuthOpen))cloudRender();return}
   cloudEmail=cloudSession.user&&cloudSession.user.email||cloudEmail;const uid=cloudSession.user&&cloudSession.user.id;lbUid=uid||'';if(uid&&uid!==cloudLoadedUser)setTimeout(()=>cloudBootstrap(cloudSession),0);else if(view==='me')cloudRender();if(cloudReady)lbPush()}
 async function cloudInit(){if(cloudStarted)return;cloudStarted=true;cloudLoading=true;cloudRender();try{
     if(!window.supabase||!window.supabase.createClient){const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.crossOrigin='anonymous';await new Promise((resolve,reject)=>{s.onload=resolve;s.onerror=()=>reject(new Error('登入程式載入失敗，請檢查網路後重試。'));document.head.appendChild(s)})}
     if(!window.supabase||!window.supabase.createClient)throw new Error('登入程式無法啟動。');
     cloudClient=window.supabase.createClient(CLOUD_URL,CLOUD_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    socialLoad();
     cloudClient.auth.onAuthStateChange((_event,session)=>cloudSetSession(session));const {data,error}=await cloudClient.auth.getSession();if(error)throw error;cloudLoading=false;cloudSetSession(data.session);if(!data.session)cloudRender();if(view==='friends'&&lbMode==='world'){lbWatch();render()}
   }catch(e){cloudLoading=false;cloudError=e.message||'雲端登入初始化失敗。';cloudRender()}}
 document.addEventListener('submit',e=>{if(e.target&&e.target.id==='cloudSendForm'){e.preventDefault();cloudSendCode()}else if(e.target&&e.target.id==='cloudVerifyForm'){e.preventDefault();cloudVerifyCode()}});
@@ -2499,6 +2504,15 @@ document.addEventListener('keydown',e=>{if(view!=='exam'&&!(view==='wrong'&&wron
   for(const [k,v] of Object.entries(s.titles||{}))if(TT[k]){if(v.name)TT[k][0]=String(v.name);if(v.price!=null)TT[k][1]=Math.max(0,Number(v.price)||0)}
   for(const [k,v] of Object.entries(s.avatars||{}))if(AVBUY[k]){if(v.name)AVBUY[k][0]=String(v.name);if(v.price!=null)AVBUY[k][1]=Math.max(0,Number(v.price)||0);if(v.desc!=null)AVBUY[k][2]=String(v.desc)}
   if(s.heroPrice!=null)VPRICE=Math.max(0,Number(s.heroPrice)||0)}catch(e){}})();
+/* ---------- v2.9 管理員掛接：白名單(admins)／公告／單字覆寫／回報表。全部靜默失敗，不影響單字與對戰 ---------- */
+let ANNS=[],WOV=null,annT=0;
+function adminCheck(uid){if(!cloudClient||!uid||adminCheck.on===uid)return;adminCheck.on=uid;
+  cloudClient.from('admins').select('user_id').eq('user_id',uid).maybeSingle().then(({data,error})=>{const v=!error&&!!data;if(v!==isOwner){isOwner=v;header();if(view==='home')render()}},(()=>{}))}
+async function socialLoad(){if(!cloudClient)return;
+  try{const {data,error}=await cloudClient.from('announcements').select('id,title,body,created_at').eq('active',true).order('created_at',{ascending:false}).limit(5);if(!error&&Array.isArray(data)){ANNS=data;if(view==='home'||view==='today')render()}}catch(e){}
+  try{const {data,error}=await cloudClient.from('word_overrides').select('w,pos,zh,ex,exz,tags,disabled');if(!error&&Array.isArray(data)){const m={};for(const o of data)if(o&&o.w)m[String(o.w).toLowerCase()]=o;WOV=m;allC=null;render()}}catch(e){}}
+function annH(){if(!ANNS.length)return '';return `<div class="annb" role="status">${ANNS.map((a,i)=>i===0?`<div class="annTop" style="font-size:14px;line-height:1.45;white-space:pre-wrap"><b>📢 ${esc(a.title)}</b>${a.body?`\n${esc(a.body)}`:''}</div>`:`<details class="annMore"><summary>還有 ${ANNS.length-1} 則公告</summary><div style="white-space:pre-wrap"><b>${esc(a.title)}</b>${a.body?`\n${esc(a.body)}`:''}</div></details>`).join('')}</div>`}
+async function sendFeedback(){if(!cloudClient||!rep.text.trim())return;try{await cloudClient.from('feedback').insert({user_id:cloudSession&&cloudSession.user?cloudSession.user.id:null,player_uid:String(st.uid||''),nickname:String(nick()||''),type:rep.type,word:rep.word||null,body:rep.text.slice(0,4000),email:st.email||null,stats:rep.stats?String(statsLine()||'').slice(0,4000):null})}catch(e){}}
 /* ---------- boot ---------- */
 if(STAGE){const a=document.createElement('a');a.className='n1seal';a.id='swap';a.href=N1_URL;a.title='點兩下切換到N1日文單字本';a.setAttribute('aria-label','切換到N1日文單字本（點兩下）');a.innerHTML='<span>⇄ 日</span><small>N1</small>';$('ava').after(a);
   let last=0;a.addEventListener('click',e=>{const now=Date.now();if(now-last<500){last=0;return}last=now;e.preventDefault();toast('再點一下，切換到N1日文單字本')})}
