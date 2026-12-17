@@ -1,0 +1,3366 @@
+{
+  "v": 2,
+  "count": 336,
+  "words": [
+    {
+      "w": "ability",
+      "pos": "n.",
+      "zh": "能力",
+      "ex": "She has the ability to speak three languages.",
+      "exz": "她有能力說三種語言。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "absent",
+      "pos": "adj.",
+      "zh": "缺席的",
+      "ex": "Tom was absent from class because he was sick.",
+      "exz": "湯姆因為生病沒來上課。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "accept",
+      "pos": "v.",
+      "zh": "接受",
+      "ex": "Do you accept credit cards here?",
+      "exz": "你們這裡收信用卡嗎？",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "accident",
+      "pos": "n.",
+      "zh": "意外；事故",
+      "ex": "He hurt his leg in a car accident last year.",
+      "exz": "他去年在車禍中傷了腿。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "achieve",
+      "pos": "v.",
+      "zh": "達成",
+      "ex": "If you study every day, you can achieve your goal.",
+      "exz": "如果你每天讀書，就能達成目標。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "active",
+      "pos": "adj.",
+      "zh": "積極的；活躍的",
+      "ex": "My grandma stays active by walking every morning.",
+      "exz": "我奶奶每天早上散步，保持活躍。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "activity",
+      "pos": "n.",
+      "zh": "活動",
+      "ex": "Our school has many fun activities after class.",
+      "exz": "我們學校放學後有很多有趣的活動。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "actually",
+      "pos": "adv.",
+      "zh": "實際上",
+      "ex": "I thought it was hard, but it was actually easy.",
+      "exz": "我以為很難，但其實很簡單。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "add",
+      "pos": "v.",
+      "zh": "增加",
+      "ex": "Please add some sugar to my coffee.",
+      "exz": "請在我的咖啡裡加點糖。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "address",
+      "pos": "n.",
+      "zh": "地址；演說",
+      "ex": "Can you write your home address on this form?",
+      "exz": "你可以在這張表格寫上你家地址嗎？",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "admire",
+      "pos": "v.",
+      "zh": "欽佩",
+      "ex": "I really admire my mom for working so hard.",
+      "exz": "我真的很佩服我媽媽這麼努力工作。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "adult",
+      "pos": "n.",
+      "zh": "成人",
+      "ex": "Tickets are 300 dollars for adults and 150 for kids.",
+      "exz": "成人票三百元，兒童票一百五十元。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "advantage",
+      "pos": "n.",
+      "zh": "優點；好處",
+      "ex": "One advantage of living here is the cheap rent.",
+      "exz": "住這裡的一個好處是房租便宜。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "adventure",
+      "pos": "n.",
+      "zh": "冒險",
+      "ex": "Our trip to the mountains was a real adventure.",
+      "exz": "我們的登山之旅真是一場冒險。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "advertisement",
+      "pos": "n.",
+      "zh": "廣告",
+      "ex": "I saw an advertisement for a new phone on the bus.",
+      "exz": "我在公車上看到一支新手機的廣告。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "advice",
+      "pos": "n.",
+      "zh": "建議",
+      "ex": "My teacher gave me some good advice about my future.",
+      "exz": "老師給了我一些關於未來的好建議。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "afford",
+      "pos": "v.",
+      "zh": "負擔得起",
+      "ex": "I can't afford a new laptop right now.",
+      "exz": "我現在買不起新的筆電。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "afraid",
+      "pos": "adj.",
+      "zh": "害怕的",
+      "ex": "My little brother is afraid of the dark.",
+      "exz": "我弟弟怕黑。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "agree",
+      "pos": "v.",
+      "zh": "同意",
+      "ex": "I agree with you; this restaurant is the best.",
+      "exz": "我同意你，這家餐廳最好吃。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "aim",
+      "pos": "n.",
+      "zh": "目標",
+      "ex": "Our aim is to finish the project by Friday.",
+      "exz": "我們的目標是星期五前完成這個專題。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "allow",
+      "pos": "v.",
+      "zh": "允許",
+      "ex": "My parents don't allow me to play games after ten.",
+      "exz": "我爸媽不准我十點後玩遊戲。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "amazing",
+      "pos": "adj.",
+      "zh": "令人驚奇的",
+      "ex": "The view from the top of the mountain was amazing.",
+      "exz": "山頂的風景太棒了。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "amount",
+      "pos": "n.",
+      "zh": "數量；金額",
+      "ex": "You need to pay the full amount before Friday.",
+      "exz": "你必須在星期五前付清全部金額。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "ancient",
+      "pos": "adj.",
+      "zh": "古代的",
+      "ex": "We saw many ancient things in the museum.",
+      "exz": "我們在博物館看到很多古代的東西。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "anniversary",
+      "pos": "n.",
+      "zh": "週年紀念",
+      "ex": "My parents went out to dinner for their anniversary.",
+      "exz": "我爸媽為了結婚週年出去吃晚餐。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "announce",
+      "pos": "v.",
+      "zh": "宣布",
+      "ex": "The teacher will announce the test results tomorrow.",
+      "exz": "老師明天會宣布考試結果。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "annual",
+      "pos": "adj.",
+      "zh": "每年的",
+      "ex": "Our school's annual sports day is in November.",
+      "exz": "我們學校每年的運動會在十一月。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "anxious",
+      "pos": "adj.",
+      "zh": "焦慮的",
+      "ex": "I always feel anxious before a big exam.",
+      "exz": "大考前我總是很焦慮。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "apologize",
+      "pos": "v.",
+      "zh": "道歉",
+      "ex": "You should apologize to your sister for being rude.",
+      "exz": "你對妹妹沒禮貌，應該向她道歉。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "appear",
+      "pos": "v.",
+      "zh": "出現；似乎",
+      "ex": "A cat suddenly appeared in front of my bike.",
+      "exz": "一隻貓突然出現在我的腳踏車前面。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "appointment",
+      "pos": "n.",
+      "zh": "約會；預約",
+      "ex": "I have a dentist appointment at three o'clock.",
+      "exz": "我三點有預約看牙醫。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "appreciate",
+      "pos": "v.",
+      "zh": "感激；欣賞",
+      "ex": "I really appreciate your help with my homework.",
+      "exz": "真的很感謝你幫我寫作業。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "apply",
+      "pos": "v.",
+      "zh": "申請；應用",
+      "ex": "She wants to apply for a part-time job at the café.",
+      "exz": "她想應徵咖啡店的打工。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "approach",
+      "pos": "v.",
+      "zh": "接近",
+      "ex": "A stranger approached me and asked for directions.",
+      "exz": "一個陌生人走過來向我問路。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "argue",
+      "pos": "v.",
+      "zh": "爭論",
+      "ex": "My brother and I often argue about the TV remote.",
+      "exz": "我和哥哥常為了電視遙控器吵架。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "arrange",
+      "pos": "v.",
+      "zh": "安排",
+      "ex": "Can you help me arrange the chairs for the meeting?",
+      "exz": "你可以幫我排好開會用的椅子嗎？",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "arrive",
+      "pos": "v.",
+      "zh": "抵達",
+      "ex": "The train will arrive at Taipei Station at 9:30.",
+      "exz": "火車九點半會抵達台北車站。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "article",
+      "pos": "n.",
+      "zh": "文章",
+      "ex": "I read an interesting article about sleep online.",
+      "exz": "我在網路上讀到一篇關於睡眠的有趣文章。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "attend",
+      "pos": "v.",
+      "zh": "參加；出席",
+      "ex": "All students must attend the meeting this afternoon.",
+      "exz": "所有學生都必須參加今天下午的集會。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "attention",
+      "pos": "n.",
+      "zh": "注意",
+      "ex": "Please pay attention to the teacher.",
+      "exz": "請專心聽老師說話。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "attitude",
+      "pos": "n.",
+      "zh": "態度",
+      "ex": "Your attitude is more important than your grades.",
+      "exz": "你的態度比成績更重要。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "attract",
+      "pos": "v.",
+      "zh": "吸引",
+      "ex": "The cute bakery attracts many young customers.",
+      "exz": "那家可愛的麵包店吸引很多年輕客人。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "audience",
+      "pos": "n.",
+      "zh": "觀眾",
+      "ex": "The audience clapped loudly after the show.",
+      "exz": "表演結束後觀眾大聲鼓掌。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "available",
+      "pos": "adj.",
+      "zh": "可用的；有空的",
+      "ex": "Is this seat available, or is someone sitting here?",
+      "exz": "這個位子有人坐嗎？",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "average",
+      "pos": "adj.",
+      "zh": "平均的",
+      "ex": "The average price of a lunch box is about 90 dollars.",
+      "exz": "便當的平均價格大約九十元。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "avoid",
+      "pos": "v.",
+      "zh": "避免",
+      "ex": "I take the MRT to avoid traffic jams.",
+      "exz": "我搭捷運來避開塞車。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "award",
+      "pos": "n.",
+      "zh": "獎",
+      "ex": "She won an award for her science project.",
+      "exz": "她的科展作品得了獎。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "aware",
+      "pos": "adj.",
+      "zh": "察覺的",
+      "ex": "Are you aware that the store closes early today?",
+      "exz": "你知道那家店今天提早關門嗎？",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "balance",
+      "pos": "n.",
+      "zh": "平衡；餘額",
+      "ex": "Please check your account balance at the ATM.",
+      "exz": "請到提款機查一下帳戶餘額。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "bargain",
+      "pos": "n.",
+      "zh": "便宜貨；討價還價",
+      "ex": "This jacket was only 299 dollars. What a bargain!",
+      "exz": "這件外套只要兩百九十九元，真划算！",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "basic",
+      "pos": "adj.",
+      "zh": "基本的",
+      "ex": "You only need basic math to do this job.",
+      "exz": "做這份工作只需要基本的數學。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "behavior",
+      "pos": "n.",
+      "zh": "行為",
+      "ex": "The teacher praised his good behavior in class.",
+      "exz": "老師稱讚他上課表現很好。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "benefit",
+      "pos": "n.",
+      "zh": "好處；利益",
+      "ex": "Exercise has many benefits for your health.",
+      "exz": "運動對健康有很多好處。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "bill",
+      "pos": "n.",
+      "zh": "帳單",
+      "ex": "Can we have the bill, please?",
+      "exz": "請給我們帳單好嗎？",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "borrow",
+      "pos": "v.",
+      "zh": "借入",
+      "ex": "Can I borrow your pen for a minute?",
+      "exz": "我可以借一下你的筆嗎？",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "brand",
+      "pos": "n.",
+      "zh": "品牌",
+      "ex": "Which brand of phone do you use?",
+      "exz": "你用哪個牌子的手機？",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "budget",
+      "pos": "n.",
+      "zh": "預算",
+      "ex": "I have a budget of 500 dollars for this week.",
+      "exz": "我這週的預算是五百元。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "burn",
+      "pos": "v.",
+      "zh": "燃燒",
+      "ex": "Be careful not to burn your hand on the pot.",
+      "exz": "小心別被鍋子燙到手。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "business",
+      "pos": "n.",
+      "zh": "生意；商業",
+      "ex": "My uncle runs a small business selling tea.",
+      "exz": "我叔叔經營一家賣茶的小生意。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "busy",
+      "pos": "adj.",
+      "zh": "忙碌的",
+      "ex": "I'm busy with homework tonight, so I can't go out.",
+      "exz": "我今晚忙著寫作業，不能出去。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "calm",
+      "pos": "adj.",
+      "zh": "冷靜的",
+      "ex": "Stay calm and read the question again.",
+      "exz": "保持冷靜，再讀一次題目。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "cancel",
+      "pos": "v.",
+      "zh": "取消",
+      "ex": "The game was canceled because of the heavy rain.",
+      "exz": "比賽因為大雨取消了。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "career",
+      "pos": "n.",
+      "zh": "職業生涯",
+      "ex": "She wants a career in nursing after graduation.",
+      "exz": "她畢業後想從事護理工作。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "careful",
+      "pos": "adj.",
+      "zh": "小心的",
+      "ex": "Be careful when you cross the street.",
+      "exz": "過馬路的時候要小心。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "cash",
+      "pos": "n.",
+      "zh": "現金",
+      "ex": "Sorry, this night market stand only takes cash.",
+      "exz": "抱歉，這個夜市攤位只收現金。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "celebrate",
+      "pos": "v.",
+      "zh": "慶祝",
+      "ex": "We celebrated my birthday with a big cake.",
+      "exz": "我們用一個大蛋糕慶祝我的生日。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "challenge",
+      "pos": "n.",
+      "zh": "挑戰",
+      "ex": "Learning English is a challenge, but I won't give up.",
+      "exz": "學英文是個挑戰，但我不會放棄。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "chance",
+      "pos": "n.",
+      "zh": "機會",
+      "ex": "This is your last chance to join the team.",
+      "exz": "這是你加入球隊的最後機會。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "change",
+      "pos": "n.",
+      "zh": "改變；零錢",
+      "ex": "Here is your change: 50 dollars.",
+      "exz": "這是找你的零錢，五十元。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "character",
+      "pos": "n.",
+      "zh": "性格；角色",
+      "ex": "Which character do you like most in this anime?",
+      "exz": "這部動畫裡你最喜歡哪個角色？",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "charge",
+      "pos": "v.",
+      "zh": "收費；充電",
+      "ex": "I need to charge my phone; the battery is almost dead.",
+      "exz": "我要幫手機充電，快沒電了。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "cheap",
+      "pos": "adj.",
+      "zh": "便宜的",
+      "ex": "The food at the school cafeteria is cheap and good.",
+      "exz": "學校餐廳的食物便宜又好吃。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "check",
+      "pos": "v.",
+      "zh": "檢查",
+      "ex": "Please check your answers before you hand in the test.",
+      "exz": "交卷前請檢查你的答案。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "choice",
+      "pos": "n.",
+      "zh": "選擇",
+      "ex": "You have two choices: chicken or fish.",
+      "exz": "你有兩個選擇：雞肉或魚。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "citizen",
+      "pos": "n.",
+      "zh": "市民",
+      "ex": "Every citizen should follow the traffic rules.",
+      "exz": "每個市民都應該遵守交通規則。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "climate",
+      "pos": "n.",
+      "zh": "氣候",
+      "ex": "Taiwan has a warm and wet climate.",
+      "exz": "台灣的氣候溫暖潮濕。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "comfortable",
+      "pos": "adj.",
+      "zh": "舒適的",
+      "ex": "These shoes are very comfortable to walk in.",
+      "exz": "這雙鞋走起路來很舒服。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "common",
+      "pos": "adj.",
+      "zh": "常見的；共同的",
+      "ex": "It's common for students to have part-time jobs.",
+      "exz": "學生打工是很常見的事。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "communicate",
+      "pos": "v.",
+      "zh": "溝通",
+      "ex": "We communicate with each other on LINE every day.",
+      "exz": "我們每天用 LINE 互相聯絡。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "company",
+      "pos": "n.",
+      "zh": "公司",
+      "ex": "My sister works for a computer company.",
+      "exz": "我姊姊在一家電腦公司上班。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "compare",
+      "pos": "v.",
+      "zh": "比較",
+      "ex": "I always compare prices before I buy something online.",
+      "exz": "我網購前一定會比價。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "competition",
+      "pos": "n.",
+      "zh": "競爭；比賽",
+      "ex": "Our class won first place in the singing competition.",
+      "exz": "我們班在歌唱比賽得了第一名。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "complain",
+      "pos": "v.",
+      "zh": "抱怨",
+      "ex": "The customer complained that the soup was cold.",
+      "exz": "那位客人抱怨湯是冷的。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "complete",
+      "pos": "v.",
+      "zh": "完成",
+      "ex": "Please complete the form and give it to the nurse.",
+      "exz": "請填完表格交給護理師。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "concern",
+      "pos": "n.",
+      "zh": "擔心；關心",
+      "ex": "My main concern is passing the math test.",
+      "exz": "我最擔心的是數學考試能不能過。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "condition",
+      "pos": "n.",
+      "zh": "狀況；條件",
+      "ex": "The used bike is in good condition.",
+      "exz": "這台二手腳踏車的狀況很好。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "confident",
+      "pos": "adj.",
+      "zh": "有自信的",
+      "ex": "After practicing a lot, I feel confident about my speech.",
+      "exz": "練習很多次之後，我對演講很有信心。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "confirm",
+      "pos": "v.",
+      "zh": "確認",
+      "ex": "Please call to confirm your hotel booking.",
+      "exz": "請打電話確認你的飯店訂房。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "connect",
+      "pos": "v.",
+      "zh": "連接",
+      "ex": "I can't connect my phone to the Wi-Fi.",
+      "exz": "我的手機連不上 Wi-Fi。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "consider",
+      "pos": "v.",
+      "zh": "考慮",
+      "ex": "Have you considered studying abroad?",
+      "exz": "你考慮過出國讀書嗎？",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "contact",
+      "pos": "v.",
+      "zh": "聯絡",
+      "ex": "If you have questions, contact me by email.",
+      "exz": "有問題的話，用電子郵件聯絡我。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "contain",
+      "pos": "v.",
+      "zh": "包含",
+      "ex": "This drink contains a lot of sugar.",
+      "exz": "這杯飲料含有很多糖。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "continue",
+      "pos": "v.",
+      "zh": "繼續",
+      "ex": "Let's continue our discussion after lunch.",
+      "exz": "我們午餐後再繼續討論。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "control",
+      "pos": "v.",
+      "zh": "控制",
+      "ex": "He couldn't control his anger and started shouting.",
+      "exz": "他控制不住脾氣，開始大吼。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "convenient",
+      "pos": "adj.",
+      "zh": "方便的",
+      "ex": "Living near the MRT station is very convenient.",
+      "exz": "住在捷運站附近很方便。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "conversation",
+      "pos": "n.",
+      "zh": "對話",
+      "ex": "I had a long conversation with my grandpa last night.",
+      "exz": "我昨晚和爺爺聊了很久。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "cost",
+      "pos": "v.",
+      "zh": "花費",
+      "ex": "How much does this T-shirt cost?",
+      "exz": "這件 T 恤多少錢？",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "count",
+      "pos": "v.",
+      "zh": "計算",
+      "ex": "The little boy can count from one to one hundred.",
+      "exz": "那個小男孩會從一數到一百。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "courage",
+      "pos": "n.",
+      "zh": "勇氣",
+      "ex": "It takes courage to say sorry first.",
+      "exz": "先道歉需要勇氣。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "create",
+      "pos": "v.",
+      "zh": "創造",
+      "ex": "The students created a short video for the contest.",
+      "exz": "學生們為比賽製作了一支短片。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "credit card",
+      "pos": "n.",
+      "zh": "信用卡",
+      "ex": "My dad paid for the hotel with his credit card.",
+      "exz": "我爸用信用卡付了飯店的錢。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "crowded",
+      "pos": "adj.",
+      "zh": "擁擠的",
+      "ex": "The night market is always crowded on weekends.",
+      "exz": "夜市週末總是很擁擠。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "culture",
+      "pos": "n.",
+      "zh": "文化",
+      "ex": "Learning a language helps you understand its culture.",
+      "exz": "學一種語言能幫你了解它的文化。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "customer",
+      "pos": "n.",
+      "zh": "顧客",
+      "ex": "The clerk was very polite to every customer.",
+      "exz": "那位店員對每位客人都很有禮貌。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "damage",
+      "pos": "v.",
+      "zh": "損壞",
+      "ex": "The typhoon damaged many trees in the park.",
+      "exz": "颱風吹壞了公園裡很多樹。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "deal",
+      "pos": "n.",
+      "zh": "交易",
+      "ex": "I'll give you a good deal: two for 100 dollars.",
+      "exz": "算你便宜：兩個一百元。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "decide",
+      "pos": "v.",
+      "zh": "決定",
+      "ex": "I can't decide which drink to order.",
+      "exz": "我決定不了要點哪杯飲料。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "decrease",
+      "pos": "v.",
+      "zh": "減少",
+      "ex": "The number of students in our school has decreased.",
+      "exz": "我們學校的學生人數減少了。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "degree",
+      "pos": "n.",
+      "zh": "程度；學位；度",
+      "ex": "It's 35 degrees outside, so drink more water.",
+      "exz": "外面三十五度，要多喝水。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "delay",
+      "pos": "v.",
+      "zh": "延誤",
+      "ex": "Our flight was delayed for two hours.",
+      "exz": "我們的班機延誤了兩小時。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "deliver",
+      "pos": "v.",
+      "zh": "遞送",
+      "ex": "The store will deliver the sofa on Saturday.",
+      "exz": "商店星期六會把沙發送來。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "demand",
+      "pos": "n.",
+      "zh": "需求",
+      "ex": "There is a high demand for bubble tea in summer.",
+      "exz": "夏天珍奶的需求量很大。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "depend",
+      "pos": "v.",
+      "zh": "依靠；取決於",
+      "ex": "Whether we go hiking depends on the weather.",
+      "exz": "我們去不去爬山要看天氣。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "deposit",
+      "pos": "n.",
+      "zh": "存款；押金",
+      "ex": "You need to pay a deposit to rent this room.",
+      "exz": "租這個房間要先付押金。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "describe",
+      "pos": "v.",
+      "zh": "描述",
+      "ex": "Can you describe the man you saw?",
+      "exz": "你可以描述一下你看到的那個男人嗎？",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "design",
+      "pos": "v.",
+      "zh": "設計",
+      "ex": "She designed the T-shirts for our class.",
+      "exz": "她幫我們班設計了班服。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "destroy",
+      "pos": "v.",
+      "zh": "破壞",
+      "ex": "The fire destroyed the old house.",
+      "exz": "大火燒毀了那棟老房子。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "develop",
+      "pos": "v.",
+      "zh": "發展",
+      "ex": "Reading every day can help you develop good habits.",
+      "exz": "每天閱讀可以幫你養成好習慣。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "difference",
+      "pos": "n.",
+      "zh": "差異",
+      "ex": "Can you tell the difference between these two pictures?",
+      "exz": "你看得出這兩張圖的差別嗎？",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "difficult",
+      "pos": "adj.",
+      "zh": "困難的",
+      "ex": "The last question on the test was really difficult.",
+      "exz": "考卷最後一題真的很難。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "direction",
+      "pos": "n.",
+      "zh": "方向",
+      "ex": "Excuse me, which direction is the train station?",
+      "exz": "不好意思，火車站往哪個方向？",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "discount",
+      "pos": "n.",
+      "zh": "折扣",
+      "ex": "Students can get a 10% discount with their ID card.",
+      "exz": "學生出示學生證可以打九折。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "discover",
+      "pos": "v.",
+      "zh": "發現",
+      "ex": "I discovered a nice little café near my school.",
+      "exz": "我在學校附近發現一家不錯的小咖啡店。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "discuss",
+      "pos": "v.",
+      "zh": "討論",
+      "ex": "Let's discuss the plan during lunch.",
+      "exz": "我們午餐時討論一下這個計畫吧。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "disease",
+      "pos": "n.",
+      "zh": "疾病",
+      "ex": "Washing your hands can help prevent disease.",
+      "exz": "洗手可以幫助預防疾病。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "distance",
+      "pos": "n.",
+      "zh": "距離",
+      "ex": "The distance from my home to school is about 3 kilometers.",
+      "exz": "我家到學校的距離大約三公里。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "download",
+      "pos": "v.",
+      "zh": "下載",
+      "ex": "You can download the app for free.",
+      "exz": "你可以免費下載這個 App。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "earn",
+      "pos": "v.",
+      "zh": "賺",
+      "ex": "I earn 190 dollars an hour at my part-time job.",
+      "exz": "我打工一小時賺一百九十元。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "economy",
+      "pos": "n.",
+      "zh": "經濟",
+      "ex": "Tourism is important to Taiwan's economy.",
+      "exz": "觀光對台灣的經濟很重要。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "education",
+      "pos": "n.",
+      "zh": "教育",
+      "ex": "My parents think education is very important.",
+      "exz": "我爸媽認為教育非常重要。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "effect",
+      "pos": "n.",
+      "zh": "效果；影響",
+      "ex": "Too much screen time has a bad effect on your eyes.",
+      "exz": "看太久螢幕對眼睛有不好的影響。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "effort",
+      "pos": "n.",
+      "zh": "努力",
+      "ex": "He made a lot of effort and finally passed the test.",
+      "exz": "他非常努力，終於通過考試。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "electricity",
+      "pos": "n.",
+      "zh": "電",
+      "ex": "Turn off the lights to save electricity.",
+      "exz": "關燈來節省電。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "employ",
+      "pos": "v.",
+      "zh": "雇用",
+      "ex": "The new shop will employ ten workers.",
+      "exz": "那家新店會雇用十名員工。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "encourage",
+      "pos": "v.",
+      "zh": "鼓勵",
+      "ex": "My coach always encourages me to keep trying.",
+      "exz": "教練總是鼓勵我繼續努力。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "energy",
+      "pos": "n.",
+      "zh": "能量",
+      "ex": "I don't have enough energy to go jogging today.",
+      "exz": "我今天沒力氣去慢跑。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "enjoy",
+      "pos": "v.",
+      "zh": "享受",
+      "ex": "Did you enjoy the movie last night?",
+      "exz": "你喜歡昨晚那部電影嗎？",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "enough",
+      "pos": "adj.",
+      "zh": "足夠的",
+      "ex": "Do we have enough time to eat before class?",
+      "exz": "我們上課前有足夠的時間吃東西嗎？",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "environment",
+      "pos": "n.",
+      "zh": "環境",
+      "ex": "We should protect the environment by using less plastic.",
+      "exz": "我們應該少用塑膠來保護環境。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "equal",
+      "pos": "adj.",
+      "zh": "相等的",
+      "ex": "Boys and girls should get equal chances.",
+      "exz": "男生和女生應該得到同等的機會。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "especially",
+      "pos": "adv.",
+      "zh": "特別地",
+      "ex": "I love fruit, especially mangoes.",
+      "exz": "我很愛水果，尤其是芒果。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "event",
+      "pos": "n.",
+      "zh": "事件；活動",
+      "ex": "The school is holding a big event this Saturday.",
+      "exz": "學校這星期六要舉辦一個大活動。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "exactly",
+      "pos": "adv.",
+      "zh": "確切地",
+      "ex": "The bus came at exactly 7:15.",
+      "exz": "公車剛好在七點十五分來。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "examine",
+      "pos": "v.",
+      "zh": "檢查；審查",
+      "ex": "The doctor examined my throat.",
+      "exz": "醫生檢查了我的喉嚨。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "example",
+      "pos": "n.",
+      "zh": "例子",
+      "ex": "Can you give me an example of this word?",
+      "exz": "你可以給我這個字的例子嗎？",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "excellent",
+      "pos": "adj.",
+      "zh": "優秀的",
+      "ex": "Your English speech was excellent!",
+      "exz": "你的英文演講太棒了！",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "exchange",
+      "pos": "v.",
+      "zh": "交換",
+      "ex": "Can I exchange this shirt for a bigger size?",
+      "exz": "這件襯衫可以換大一號嗎？",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "excuse",
+      "pos": "n.",
+      "zh": "藉口",
+      "ex": "Don't make excuses; just say sorry.",
+      "exz": "不要找藉口，道歉就好。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "exercise",
+      "pos": "n.",
+      "zh": "運動；練習",
+      "ex": "I do some exercise every morning before school.",
+      "exz": "我每天早上上學前做一些運動。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "expect",
+      "pos": "v.",
+      "zh": "期待；預期",
+      "ex": "I didn't expect the test to be so easy.",
+      "exz": "我沒想到考試這麼簡單。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "expensive",
+      "pos": "adj.",
+      "zh": "昂貴的",
+      "ex": "The concert tickets are too expensive for me.",
+      "exz": "演唱會門票對我來說太貴了。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "experience",
+      "pos": "n.",
+      "zh": "經驗",
+      "ex": "Working at the store gave me good experience.",
+      "exz": "在那家店打工給了我很好的經驗。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "explain",
+      "pos": "v.",
+      "zh": "解釋",
+      "ex": "Can you explain this math problem to me?",
+      "exz": "你可以跟我解釋這題數學嗎？",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "express",
+      "pos": "v.",
+      "zh": "表達",
+      "ex": "It's hard for me to express my feelings in English.",
+      "exz": "用英文表達我的感受對我來說很難。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "fail",
+      "pos": "v.",
+      "zh": "失敗",
+      "ex": "He failed the driving test the first time.",
+      "exz": "他第一次考駕照沒過。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "familiar",
+      "pos": "adj.",
+      "zh": "熟悉的",
+      "ex": "This song sounds familiar. Have I heard it before?",
+      "exz": "這首歌聽起來好熟，我以前聽過嗎？",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "famous",
+      "pos": "adj.",
+      "zh": "有名的",
+      "ex": "Taiwan is famous for its night markets.",
+      "exz": "台灣以夜市聞名。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "fee",
+      "pos": "n.",
+      "zh": "費用",
+      "ex": "There is a small fee for using the parking lot.",
+      "exz": "使用停車場要付一點費用。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "fill",
+      "pos": "v.",
+      "zh": "填滿",
+      "ex": "Please fill the bottle with water.",
+      "exz": "請把瓶子裝滿水。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "final",
+      "pos": "adj.",
+      "zh": "最後的",
+      "ex": "The final exam is next Tuesday.",
+      "exz": "期末考在下星期二。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "finance",
+      "pos": "n.",
+      "zh": "財務；金融",
+      "ex": "My sister studies finance at college.",
+      "exz": "我姊姊在大學念財務金融。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "flight",
+      "pos": "n.",
+      "zh": "班機",
+      "ex": "Our flight to Tokyo leaves at 8 a.m.",
+      "exz": "我們飛東京的班機早上八點起飛。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "focus",
+      "pos": "v.",
+      "zh": "專注",
+      "ex": "Put your phone away and focus on your homework.",
+      "exz": "把手機收起來，專心寫作業。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "follow",
+      "pos": "v.",
+      "zh": "跟隨；遵守",
+      "ex": "Please follow the rules when you use the library.",
+      "exz": "使用圖書館時請遵守規定。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "force",
+      "pos": "v.",
+      "zh": "強迫",
+      "ex": "Nobody forced me; I wanted to join the club.",
+      "exz": "沒人逼我，是我自己想加入社團。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "foreign",
+      "pos": "adj.",
+      "zh": "外國的",
+      "ex": "I want to make friends with foreign students.",
+      "exz": "我想和外國學生交朋友。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "forgive",
+      "pos": "v.",
+      "zh": "原諒",
+      "ex": "Please forgive me for being late.",
+      "exz": "請原諒我遲到。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "form",
+      "pos": "n.",
+      "zh": "表格；形式",
+      "ex": "Please fill out this form with your name and phone number.",
+      "exz": "請在這張表格填上你的名字和電話。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "free",
+      "pos": "adj.",
+      "zh": "免費的；自由的",
+      "ex": "The drinks are free if you buy a meal.",
+      "exz": "點套餐的話飲料免費。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "frequent",
+      "pos": "adj.",
+      "zh": "頻繁的",
+      "ex": "He is a frequent customer at this coffee shop.",
+      "exz": "他是這家咖啡店的常客。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "gain",
+      "pos": "v.",
+      "zh": "獲得",
+      "ex": "I gained three kilos during the winter break.",
+      "exz": "我寒假胖了三公斤。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "general",
+      "pos": "adj.",
+      "zh": "一般的",
+      "ex": "In general, people in Taiwan are friendly.",
+      "exz": "一般來說，台灣人很友善。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "goal",
+      "pos": "n.",
+      "zh": "目標",
+      "ex": "My goal is to get 60 points in English.",
+      "exz": "我的目標是英文考六十分。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "government",
+      "pos": "n.",
+      "zh": "政府",
+      "ex": "The government is building a new MRT line.",
+      "exz": "政府正在蓋一條新的捷運線。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "graduate",
+      "pos": "v.",
+      "zh": "畢業",
+      "ex": "My brother will graduate from high school this June.",
+      "exz": "我哥哥今年六月高中畢業。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "guess",
+      "pos": "v.",
+      "zh": "猜",
+      "ex": "Guess what? I got a new phone!",
+      "exz": "你猜怎樣？我買了新手機！",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "habit",
+      "pos": "n.",
+      "zh": "習慣",
+      "ex": "Drinking water every morning is a good habit.",
+      "exz": "每天早上喝水是個好習慣。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "handle",
+      "pos": "v.",
+      "zh": "處理",
+      "ex": "Don't worry. I can handle this problem myself.",
+      "exz": "別擔心，我可以自己處理這個問題。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "healthy",
+      "pos": "adj.",
+      "zh": "健康的",
+      "ex": "Eating vegetables helps you stay healthy.",
+      "exz": "吃蔬菜幫助你保持健康。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "helpful",
+      "pos": "adj.",
+      "zh": "有幫助的",
+      "ex": "Thank you; your notes were very helpful.",
+      "exz": "謝謝你，你的筆記很有幫助。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "hire",
+      "pos": "v.",
+      "zh": "雇用",
+      "ex": "The restaurant wants to hire two part-time workers.",
+      "exz": "那家餐廳想雇用兩個工讀生。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "holiday",
+      "pos": "n.",
+      "zh": "假日",
+      "ex": "We are going to visit my grandparents during the holiday.",
+      "exz": "假期我們要去看爺爺奶奶。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "honest",
+      "pos": "adj.",
+      "zh": "誠實的",
+      "ex": "To be honest, I didn't do my homework.",
+      "exz": "老實說，我沒寫作業。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "huge",
+      "pos": "adj.",
+      "zh": "巨大的",
+      "ex": "There was a huge line outside the new restaurant.",
+      "exz": "那家新餐廳外面排了超長的隊。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "ignore",
+      "pos": "v.",
+      "zh": "忽視",
+      "ex": "He ignored my message and didn't reply.",
+      "exz": "他忽略我的訊息，沒有回覆。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "image",
+      "pos": "n.",
+      "zh": "形象；影像",
+      "ex": "The company wants to improve its image.",
+      "exz": "那家公司想改善它的形象。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "imagine",
+      "pos": "v.",
+      "zh": "想像",
+      "ex": "Can you imagine life without a smartphone?",
+      "exz": "你能想像沒有智慧型手機的生活嗎？",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "immediately",
+      "pos": "adv.",
+      "zh": "立刻",
+      "ex": "Call me immediately if you need help.",
+      "exz": "需要幫忙的話立刻打給我。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "improve",
+      "pos": "v.",
+      "zh": "改善",
+      "ex": "I listen to English songs to improve my listening.",
+      "exz": "我聽英文歌來加強聽力。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "include",
+      "pos": "v.",
+      "zh": "包括",
+      "ex": "The price includes breakfast.",
+      "exz": "這個價錢包含早餐。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "income",
+      "pos": "n.",
+      "zh": "收入",
+      "ex": "Part of my income goes to my savings.",
+      "exz": "我收入的一部分會存起來。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "increase",
+      "pos": "v.",
+      "zh": "增加",
+      "ex": "The price of eggs has increased a lot this year.",
+      "exz": "今年雞蛋的價格漲了很多。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "independent",
+      "pos": "adj.",
+      "zh": "獨立的",
+      "ex": "Living alone helped me become more independent.",
+      "exz": "自己住讓我變得更獨立。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "influence",
+      "pos": "n.",
+      "zh": "影響",
+      "ex": "My older sister has a big influence on me.",
+      "exz": "我姊姊對我影響很大。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "information",
+      "pos": "n.",
+      "zh": "資訊",
+      "ex": "You can find more information on our website.",
+      "exz": "你可以在我們的網站找到更多資訊。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "injure",
+      "pos": "v.",
+      "zh": "使受傷",
+      "ex": "He was injured while playing basketball.",
+      "exz": "他打籃球時受傷了。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "instead",
+      "pos": "adv.",
+      "zh": "取而代之",
+      "ex": "Let's walk instead of taking a taxi.",
+      "exz": "我們用走的，不要搭計程車。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "interest",
+      "pos": "n.",
+      "zh": "興趣；利息",
+      "ex": "I have a strong interest in drawing.",
+      "exz": "我對畫畫很有興趣。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "interview",
+      "pos": "n.",
+      "zh": "面試；訪問",
+      "ex": "I have a job interview tomorrow morning.",
+      "exz": "我明天早上有個工作面試。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "introduce",
+      "pos": "v.",
+      "zh": "介紹",
+      "ex": "Let me introduce my friend Amy to you.",
+      "exz": "我來跟你介紹我的朋友艾咪。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "invest",
+      "pos": "v.",
+      "zh": "投資",
+      "ex": "My dad invests some money in stocks every month.",
+      "exz": "我爸每個月拿一些錢投資股票。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "invite",
+      "pos": "v.",
+      "zh": "邀請",
+      "ex": "She invited me to her birthday party.",
+      "exz": "她邀請我去她的生日派對。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "item",
+      "pos": "n.",
+      "zh": "項目；物品",
+      "ex": "You can only bring five items into the fitting room.",
+      "exz": "你只能帶五件衣服進試衣間。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "journey",
+      "pos": "n.",
+      "zh": "旅程",
+      "ex": "The train journey from Taipei to Kaohsiung takes two hours.",
+      "exz": "從台北到高雄的火車旅程要兩小時。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "judge",
+      "pos": "v.",
+      "zh": "判斷",
+      "ex": "Don't judge people by how they look.",
+      "exz": "不要以貌取人。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "knowledge",
+      "pos": "n.",
+      "zh": "知識",
+      "ex": "Reading news can increase your knowledge.",
+      "exz": "看新聞可以增加你的知識。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "lack",
+      "pos": "n.",
+      "zh": "缺乏",
+      "ex": "Many students are tired because of a lack of sleep.",
+      "exz": "很多學生因為睡眠不足而很累。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "language",
+      "pos": "n.",
+      "zh": "語言",
+      "ex": "English is the most common second language in the world.",
+      "exz": "英文是世界上最常見的第二語言。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "lead",
+      "pos": "v.",
+      "zh": "帶領；導致",
+      "ex": "This road leads to the beach.",
+      "exz": "這條路通往海邊。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "lend",
+      "pos": "v.",
+      "zh": "借出",
+      "ex": "Could you lend me 100 dollars until tomorrow?",
+      "exz": "你可以借我一百元嗎？明天還你。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "limit",
+      "pos": "n.",
+      "zh": "限制",
+      "ex": "There's a time limit of 50 minutes for this test.",
+      "exz": "這次考試限時五十分鐘。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "local",
+      "pos": "adj.",
+      "zh": "當地的",
+      "ex": "We tried some local snacks in Tainan.",
+      "exz": "我們在台南吃了一些當地小吃。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "loan",
+      "pos": "n.",
+      "zh": "貸款",
+      "ex": "He got a loan from the bank to buy a car.",
+      "exz": "他向銀行貸款買車。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "lose",
+      "pos": "v.",
+      "zh": "失去；輸",
+      "ex": "I lost my wallet on the bus.",
+      "exz": "我把錢包掉在公車上了。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "manage",
+      "pos": "v.",
+      "zh": "管理；設法做到",
+      "ex": "She managed to finish her homework before dinner.",
+      "exz": "她設法在晚餐前寫完作業。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "market",
+      "pos": "n.",
+      "zh": "市場",
+      "ex": "My mom buys fresh vegetables at the market.",
+      "exz": "我媽在市場買新鮮蔬菜。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "material",
+      "pos": "n.",
+      "zh": "材料",
+      "ex": "This bag is made of strong material.",
+      "exz": "這個包包是用很堅固的材料做的。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "measure",
+      "pos": "v.",
+      "zh": "測量",
+      "ex": "The nurse measured my height and weight.",
+      "exz": "護理師幫我量身高和體重。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "medicine",
+      "pos": "n.",
+      "zh": "藥",
+      "ex": "Take this medicine three times a day after meals.",
+      "exz": "這個藥一天三次，飯後吃。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "meeting",
+      "pos": "n.",
+      "zh": "會議",
+      "ex": "The class meeting will start at 1 p.m.",
+      "exz": "班會下午一點開始。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "member",
+      "pos": "n.",
+      "zh": "成員",
+      "ex": "He is a member of the school basketball team.",
+      "exz": "他是學校籃球隊的隊員。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "memory",
+      "pos": "n.",
+      "zh": "記憶",
+      "ex": "I have a good memory of our trip to Kenting.",
+      "exz": "我對我們的墾丁之旅有很美好的回憶。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "mention",
+      "pos": "v.",
+      "zh": "提到",
+      "ex": "Did the teacher mention the test date?",
+      "exz": "老師有提到考試日期嗎？",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "message",
+      "pos": "n.",
+      "zh": "訊息",
+      "ex": "I'll send you a message when I get home.",
+      "exz": "我到家會傳訊息給你。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "method",
+      "pos": "n.",
+      "zh": "方法",
+      "ex": "What's the best method to remember new words?",
+      "exz": "記新單字最好的方法是什麼？",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "mistake",
+      "pos": "n.",
+      "zh": "錯誤",
+      "ex": "Everyone makes mistakes; just learn from them.",
+      "exz": "每個人都會犯錯，從中學習就好。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "modern",
+      "pos": "adj.",
+      "zh": "現代的",
+      "ex": "The new library has a modern design.",
+      "exz": "新圖書館的設計很現代。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "moment",
+      "pos": "n.",
+      "zh": "片刻",
+      "ex": "Please wait a moment; I'll be right back.",
+      "exz": "請稍等一下，我馬上回來。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "nervous",
+      "pos": "adj.",
+      "zh": "緊張的",
+      "ex": "I was so nervous before my first job interview.",
+      "exz": "第一次工作面試前我超緊張。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "notice",
+      "pos": "v.",
+      "zh": "注意到",
+      "ex": "Did you notice that Amy got a new haircut?",
+      "exz": "你有注意到艾咪換了新髮型嗎？",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "offer",
+      "pos": "v.",
+      "zh": "提供",
+      "ex": "The shop offers free delivery for orders over 500 dollars.",
+      "exz": "這家店訂單滿五百元免運費。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "opinion",
+      "pos": "n.",
+      "zh": "意見",
+      "ex": "In my opinion, this movie is too long.",
+      "exz": "我認為這部電影太長了。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "opportunity",
+      "pos": "n.",
+      "zh": "機會",
+      "ex": "This summer job is a great opportunity to learn.",
+      "exz": "這份暑期工作是學習的好機會。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "order",
+      "pos": "v.",
+      "zh": "點餐；命令；訂購",
+      "ex": "Are you ready to order, or do you need more time?",
+      "exz": "您準備好點餐了嗎，還是需要再看一下？",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "organize",
+      "pos": "v.",
+      "zh": "組織；整理",
+      "ex": "Let's organize a party for our teacher.",
+      "exz": "我們來幫老師辦個派對吧。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "own",
+      "pos": "v.",
+      "zh": "擁有",
+      "ex": "My uncle owns a small restaurant.",
+      "exz": "我叔叔擁有一家小餐廳。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "pack",
+      "pos": "v.",
+      "zh": "打包",
+      "ex": "Don't forget to pack your toothbrush for the trip.",
+      "exz": "別忘了把牙刷放進旅行的行李裡。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "patient",
+      "pos": "adj.",
+      "zh": "有耐心的",
+      "ex": "Thank you for being so patient with me.",
+      "exz": "謝謝你對我這麼有耐心。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "pay",
+      "pos": "v.",
+      "zh": "付錢",
+      "ex": "I'll pay for the drinks this time.",
+      "exz": "這次的飲料我請。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "perform",
+      "pos": "v.",
+      "zh": "表演；執行",
+      "ex": "Our band will perform at the school festival.",
+      "exz": "我們樂團會在校慶表演。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "period",
+      "pos": "n.",
+      "zh": "期間",
+      "ex": "The store is closed for a short period during lunch.",
+      "exz": "這家店午餐時間會短暫休息。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "permit",
+      "pos": "v.",
+      "zh": "允許",
+      "ex": "Smoking is not permitted in the building.",
+      "exz": "大樓內禁止吸菸。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "personal",
+      "pos": "adj.",
+      "zh": "個人的",
+      "ex": "Don't share your personal information online.",
+      "exz": "不要在網路上分享你的個人資料。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "plan",
+      "pos": "n.",
+      "zh": "計畫",
+      "ex": "What's your plan for the weekend?",
+      "exz": "你週末有什麼計畫？",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "pollution",
+      "pos": "n.",
+      "zh": "汙染",
+      "ex": "Air pollution is a big problem in many cities.",
+      "exz": "空氣汙染是很多城市的大問題。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "popular",
+      "pos": "adj.",
+      "zh": "受歡迎的",
+      "ex": "This bubble tea shop is very popular with students.",
+      "exz": "這家珍奶店很受學生歡迎。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "population",
+      "pos": "n.",
+      "zh": "人口",
+      "ex": "Taipei has a population of about 2.5 million.",
+      "exz": "台北人口大約兩百五十萬。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "positive",
+      "pos": "adj.",
+      "zh": "正面的",
+      "ex": "Try to stay positive even when things are hard.",
+      "exz": "即使事情很難，也要試著保持正面。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "possible",
+      "pos": "adj.",
+      "zh": "可能的",
+      "ex": "Is it possible to change my seat?",
+      "exz": "我可以換座位嗎？",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "practice",
+      "pos": "v.",
+      "zh": "練習",
+      "ex": "I practice speaking English with my friend every day.",
+      "exz": "我每天和朋友練習說英文。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "prefer",
+      "pos": "v.",
+      "zh": "比較喜歡",
+      "ex": "I prefer tea to coffee.",
+      "exz": "比起咖啡我比較喜歡茶。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "prepare",
+      "pos": "v.",
+      "zh": "準備",
+      "ex": "My mom is preparing dinner in the kitchen.",
+      "exz": "我媽正在廚房準備晚餐。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "present",
+      "pos": "n.",
+      "zh": "禮物；現在",
+      "ex": "I bought a present for my best friend's birthday.",
+      "exz": "我買了一份禮物送最好的朋友當生日禮物。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "prevent",
+      "pos": "v.",
+      "zh": "預防",
+      "ex": "Wearing a helmet can prevent serious injuries.",
+      "exz": "戴安全帽可以預防重傷。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "price",
+      "pos": "n.",
+      "zh": "價格",
+      "ex": "The price of this phone is too high for me.",
+      "exz": "這支手機的價格對我來說太高了。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "private",
+      "pos": "adj.",
+      "zh": "私人的",
+      "ex": "This is a private room; please don't come in.",
+      "exz": "這是私人房間，請勿進入。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "produce",
+      "pos": "v.",
+      "zh": "生產",
+      "ex": "This factory produces bicycles.",
+      "exz": "這間工廠生產腳踏車。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "product",
+      "pos": "n.",
+      "zh": "產品",
+      "ex": "This store sells beauty products.",
+      "exz": "這家店賣美妝產品。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "profit",
+      "pos": "n.",
+      "zh": "利潤",
+      "ex": "The shop made a big profit during the holidays.",
+      "exz": "那家店在連假期間賺了很多。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "progress",
+      "pos": "n.",
+      "zh": "進步",
+      "ex": "Your English has made great progress this year.",
+      "exz": "你今年英文進步很多。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "promise",
+      "pos": "v.",
+      "zh": "承諾",
+      "ex": "I promise I won't be late again.",
+      "exz": "我保證不會再遲到了。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "protect",
+      "pos": "v.",
+      "zh": "保護",
+      "ex": "Sunglasses protect your eyes from the sun.",
+      "exz": "太陽眼鏡保護你的眼睛不被太陽傷害。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "provide",
+      "pos": "v.",
+      "zh": "提供",
+      "ex": "The hotel provides free Wi-Fi.",
+      "exz": "這家飯店提供免費 Wi-Fi。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "public",
+      "pos": "adj.",
+      "zh": "公共的",
+      "ex": "Please don't talk loudly in public places.",
+      "exz": "請不要在公共場所大聲講話。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "purpose",
+      "pos": "n.",
+      "zh": "目的",
+      "ex": "What is the purpose of your visit?",
+      "exz": "你這次來訪的目的是什麼？",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "quality",
+      "pos": "n.",
+      "zh": "品質",
+      "ex": "This store's clothes are cheap but good quality.",
+      "exz": "這家店的衣服便宜但品質好。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "quantity",
+      "pos": "n.",
+      "zh": "數量",
+      "ex": "We need a large quantity of paper for the event.",
+      "exz": "這場活動需要大量的紙。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "raise",
+      "pos": "v.",
+      "zh": "舉起；提高；募集",
+      "ex": "Raise your hand if you have a question.",
+      "exz": "有問題的話請舉手。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "reach",
+      "pos": "v.",
+      "zh": "抵達；達到",
+      "ex": "I can't reach the top shelf. Can you help me?",
+      "exz": "我搆不到最上層的架子，你可以幫我嗎？",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "realize",
+      "pos": "v.",
+      "zh": "了解；實現",
+      "ex": "I didn't realize it was already midnight.",
+      "exz": "我沒發現已經半夜了。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "reason",
+      "pos": "n.",
+      "zh": "理由",
+      "ex": "What's the reason you were late today?",
+      "exz": "你今天遲到的理由是什麼？",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "receipt",
+      "pos": "n.",
+      "zh": "收據",
+      "ex": "Please keep your receipt in case you want to return it.",
+      "exz": "請保留收據，以防你想退貨。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "receive",
+      "pos": "v.",
+      "zh": "收到",
+      "ex": "Did you receive my email yesterday?",
+      "exz": "你昨天有收到我的電子郵件嗎？",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "recently",
+      "pos": "adv.",
+      "zh": "最近",
+      "ex": "I have been very busy recently.",
+      "exz": "我最近很忙。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "recommend",
+      "pos": "v.",
+      "zh": "推薦",
+      "ex": "Can you recommend a good restaurant near here?",
+      "exz": "你可以推薦附近一家好餐廳嗎？",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "reduce",
+      "pos": "v.",
+      "zh": "減少",
+      "ex": "We should reduce the amount of trash we make.",
+      "exz": "我們應該減少製造的垃圾量。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "refund",
+      "pos": "n.",
+      "zh": "退款",
+      "ex": "The shirt was broken, so I asked for a refund.",
+      "exz": "襯衫是壞的，所以我要求退款。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "refuse",
+      "pos": "v.",
+      "zh": "拒絕",
+      "ex": "He refused to lend me his notes.",
+      "exz": "他拒絕借我他的筆記。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "relax",
+      "pos": "v.",
+      "zh": "放鬆",
+      "ex": "I listen to music to relax after school.",
+      "exz": "我放學後聽音樂放鬆。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "remind",
+      "pos": "v.",
+      "zh": "提醒",
+      "ex": "Please remind me to bring my umbrella.",
+      "exz": "請提醒我帶雨傘。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "rent",
+      "pos": "v.",
+      "zh": "租",
+      "ex": "We rented bikes and rode along the river.",
+      "exz": "我們租了腳踏車沿著河邊騎。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "repair",
+      "pos": "v.",
+      "zh": "修理",
+      "ex": "How much will it cost to repair my phone screen?",
+      "exz": "修我的手機螢幕要多少錢？",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "reply",
+      "pos": "v.",
+      "zh": "回覆",
+      "ex": "Sorry I didn't reply; my phone was dead.",
+      "exz": "抱歉沒回你，我手機沒電了。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "report",
+      "pos": "n.",
+      "zh": "報告",
+      "ex": "I have to write a report about air pollution.",
+      "exz": "我必須寫一份關於空氣汙染的報告。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "request",
+      "pos": "n.",
+      "zh": "請求",
+      "ex": "The hotel agreed to our request for a quiet room.",
+      "exz": "飯店答應了我們要安靜房間的請求。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "require",
+      "pos": "v.",
+      "zh": "需要；要求",
+      "ex": "This job requires good English skills.",
+      "exz": "這份工作需要很好的英文能力。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "reserve",
+      "pos": "v.",
+      "zh": "預訂",
+      "ex": "I'd like to reserve a table for four at 7 p.m.",
+      "exz": "我想預訂晚上七點四個人的位子。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "respect",
+      "pos": "v.",
+      "zh": "尊重",
+      "ex": "We should respect older people.",
+      "exz": "我們應該尊敬長輩。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "responsible",
+      "pos": "adj.",
+      "zh": "負責的",
+      "ex": "Who is responsible for cleaning the classroom today?",
+      "exz": "今天誰負責打掃教室？",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "result",
+      "pos": "n.",
+      "zh": "結果",
+      "ex": "The results of the test will come out next week.",
+      "exz": "考試結果下週會出來。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "return",
+      "pos": "v.",
+      "zh": "歸還；返回",
+      "ex": "Please return the book to the library by Friday.",
+      "exz": "請在星期五前把書還給圖書館。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "review",
+      "pos": "v.",
+      "zh": "複習；評論",
+      "ex": "I review my notes every night before bed.",
+      "exz": "我每天睡前複習筆記。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "risk",
+      "pos": "n.",
+      "zh": "風險",
+      "ex": "Riding a scooter without a helmet is a big risk.",
+      "exz": "騎機車不戴安全帽風險很大。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "salary",
+      "pos": "n.",
+      "zh": "薪水",
+      "ex": "Her monthly salary is about 35,000 dollars.",
+      "exz": "她的月薪大約三萬五千元。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "sale",
+      "pos": "n.",
+      "zh": "銷售；特價",
+      "ex": "Everything in the store is on sale this weekend.",
+      "exz": "這週末店裡全部商品都在特價。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "satisfy",
+      "pos": "v.",
+      "zh": "使滿意",
+      "ex": "The cheap food didn't satisfy my hunger.",
+      "exz": "那份便宜的食物沒讓我吃飽。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "save",
+      "pos": "v.",
+      "zh": "節省；拯救；存",
+      "ex": "I'm saving money to buy a new bike.",
+      "exz": "我在存錢買新腳踏車。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "schedule",
+      "pos": "n.",
+      "zh": "行程表",
+      "ex": "My schedule is full this week.",
+      "exz": "我這星期的行程都排滿了。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "serious",
+      "pos": "adj.",
+      "zh": "嚴重的；認真的",
+      "ex": "Don't worry; it's not a serious problem.",
+      "exz": "別擔心，這不是嚴重的問題。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "service",
+      "pos": "n.",
+      "zh": "服務",
+      "ex": "The service at this restaurant is very fast.",
+      "exz": "這家餐廳的服務很快。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "share",
+      "pos": "v.",
+      "zh": "分享",
+      "ex": "Can I share this table with you?",
+      "exz": "我可以和你併桌嗎？",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "shipping",
+      "pos": "n.",
+      "zh": "運送",
+      "ex": "Shipping is free for orders over 1,000 dollars.",
+      "exz": "訂單滿一千元免運費。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "skill",
+      "pos": "n.",
+      "zh": "技能",
+      "ex": "Cooking is a useful life skill.",
+      "exz": "煮飯是很實用的生活技能。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "solve",
+      "pos": "v.",
+      "zh": "解決",
+      "ex": "Can you help me solve this math problem?",
+      "exz": "你可以幫我解這題數學嗎？",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "spend",
+      "pos": "v.",
+      "zh": "花費",
+      "ex": "I spend too much time on my phone.",
+      "exz": "我花太多時間在手機上了。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "staff",
+      "pos": "n.",
+      "zh": "員工",
+      "ex": "The hotel staff were very friendly.",
+      "exz": "飯店的員工都很友善。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "stock",
+      "pos": "n.",
+      "zh": "股票；存貨",
+      "ex": "Sorry, this size is out of stock.",
+      "exz": "抱歉，這個尺寸沒貨了。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "store",
+      "pos": "n.",
+      "zh": "商店",
+      "ex": "The convenience store is open 24 hours a day.",
+      "exz": "便利商店二十四小時營業。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "succeed",
+      "pos": "v.",
+      "zh": "成功",
+      "ex": "If you keep trying, you will succeed.",
+      "exz": "只要你繼續努力，就會成功。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "suggest",
+      "pos": "v.",
+      "zh": "建議",
+      "ex": "I suggest that you go to bed early tonight.",
+      "exz": "我建議你今晚早點睡。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "supply",
+      "pos": "n.",
+      "zh": "供應",
+      "ex": "The school gave us a supply of masks.",
+      "exz": "學校發給我們一批口罩。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "support",
+      "pos": "v.",
+      "zh": "支持",
+      "ex": "My family always supports my dreams.",
+      "exz": "我的家人總是支持我的夢想。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "suppose",
+      "pos": "v.",
+      "zh": "假定；認為",
+      "ex": "I suppose he is still sleeping.",
+      "exz": "我想他應該還在睡。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "surprise",
+      "pos": "n.",
+      "zh": "驚喜",
+      "ex": "We planned a surprise party for Mom.",
+      "exz": "我們幫媽媽辦了一場驚喜派對。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "survey",
+      "pos": "n.",
+      "zh": "調查",
+      "ex": "Please take a few minutes to fill out this survey.",
+      "exz": "請花幾分鐘填這份問卷。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "tax",
+      "pos": "n.",
+      "zh": "稅",
+      "ex": "The price already includes tax.",
+      "exz": "這個價格已經含稅了。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "technology",
+      "pos": "n.",
+      "zh": "科技",
+      "ex": "Technology makes our lives more convenient.",
+      "exz": "科技讓我們的生活更方便。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "temperature",
+      "pos": "n.",
+      "zh": "溫度",
+      "ex": "The temperature will drop to 12 degrees tonight.",
+      "exz": "今晚氣溫會降到十二度。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "total",
+      "pos": "n.",
+      "zh": "總數",
+      "ex": "The total is 450 dollars.",
+      "exz": "總共是四百五十元。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "tourist",
+      "pos": "n.",
+      "zh": "觀光客",
+      "ex": "Many tourists visit Jiufen every weekend.",
+      "exz": "每個週末都有很多觀光客去九份。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "trade",
+      "pos": "n.",
+      "zh": "貿易",
+      "ex": "Taiwan does a lot of trade with Japan.",
+      "exz": "台灣和日本有很多貿易往來。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "traffic",
+      "pos": "n.",
+      "zh": "交通",
+      "ex": "There was heavy traffic on the way to school.",
+      "exz": "上學途中塞車很嚴重。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "transfer",
+      "pos": "v.",
+      "zh": "轉帳；轉移",
+      "ex": "I will transfer the money to your bank account.",
+      "exz": "我會把錢轉到你的銀行帳戶。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "trouble",
+      "pos": "n.",
+      "zh": "麻煩",
+      "ex": "I had trouble finding the restaurant.",
+      "exz": "我找那家餐廳找得很辛苦。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "upset",
+      "pos": "adj.",
+      "zh": "難過的；不高興的",
+      "ex": "She was upset because she lost her phone.",
+      "exz": "她因為手機掉了很難過。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "useful",
+      "pos": "adj.",
+      "zh": "有用的",
+      "ex": "This app is very useful for learning words.",
+      "exz": "這個 App 對學單字很有用。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "valuable",
+      "pos": "adj.",
+      "zh": "有價值的",
+      "ex": "Don't leave valuable things in your car.",
+      "exz": "不要把貴重物品留在車上。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "value",
+      "pos": "n.",
+      "zh": "價值",
+      "ex": "The value of the old coin is very high now.",
+      "exz": "這枚舊硬幣現在價值很高。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "various",
+      "pos": "adj.",
+      "zh": "各種的",
+      "ex": "The shop sells various kinds of drinks.",
+      "exz": "這家店賣各種飲料。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "volunteer",
+      "pos": "n.",
+      "zh": "志工",
+      "ex": "She works as a volunteer at the animal shelter.",
+      "exz": "她在動物收容所當志工。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "wallet",
+      "pos": "n.",
+      "zh": "錢包",
+      "ex": "I left my wallet at home, so I can't pay.",
+      "exz": "我把錢包忘在家，所以沒辦法付錢。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "warn",
+      "pos": "v.",
+      "zh": "警告",
+      "ex": "The teacher warned us not to be late again.",
+      "exz": "老師警告我們不要再遲到。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "waste",
+      "pos": "v.",
+      "zh": "浪費",
+      "ex": "Don't waste food; finish your lunch.",
+      "exz": "不要浪費食物，把午餐吃完。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "wealth",
+      "pos": "n.",
+      "zh": "財富",
+      "ex": "Health is more important than wealth.",
+      "exz": "健康比財富更重要。",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "weigh",
+      "pos": "v.",
+      "zh": "秤重",
+      "ex": "How much does your suitcase weigh?",
+      "exz": "你的行李箱有多重？",
+      "tags": [
+        "日常高頻"
+      ]
+    },
+    {
+      "w": "worth",
+      "pos": "adj.",
+      "zh": "值得的",
+      "ex": "This museum is worth visiting.",
+      "exz": "這間博物館很值得去。",
+      "tags": [
+        "日常高頻"
+      ]
+    }
+  ]
+}

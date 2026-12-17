@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""v2.7 煙霧測試：本機啟動靜態伺服器，用 Chromium 打開公開版與測試版，檢查主控台錯誤與關鍵資料。"""
+"""v2.8 煙霧測試：本機啟動靜態伺服器，用 Chromium 打開公開版與測試版，檢查主控台錯誤與關鍵資料。"""
 import subprocess, sys, time, json, threading, http.server, socketserver, functools, os
 from playwright.sync_api import sync_playwright
 
@@ -54,7 +54,7 @@ def main():
 
         page_test(H, "公開版", [
             ("標題", ev("document.title")),
-            ("版本 v2.7", ev("document.getElementById('buildTag').textContent==='v2.7'")),
+            ("版本 v2.8", ev("document.getElementById('buildTag').textContent==='v2.8'")),
             ("角色 12 位（含 h10/h11）", ev("Object.keys(HEROES).length===12&&HEROES.h10[0]==='時間大師'&&HEROES.h11[0]==='火焰老爺'")),
             ("heroes.json 載入", ev("HEROES.h0[2].includes('4 瓶')")),
             ("單字 336", ev("WORDS_RAW.trim().split('\\n').length")),

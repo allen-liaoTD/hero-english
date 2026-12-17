@@ -335,18 +335,20 @@ body.homev .home .tip{position:absolute;left:0;right:0;bottom:0;padding:8px 12px
   </nav>
 </header>
 <main id="main"></main>
-<div class="toast" id="toast"></div><div id="pops" aria-live="polite"></div><div id="tutHole" hidden></div><div id="tut" role="dialog" aria-modal="false" aria-labelledby="tutT" hidden></div><span id="buildTag" title="頁面版本">v2.7</span>
+<div class="toast" id="toast"></div><div id="pops" aria-live="polite"></div><div id="tutHole" hidden></div><div id="tut" role="dialog" aria-modal="false" aria-labelledby="tutT" hidden></div><span id="buildTag" title="頁面版本">v2.8</span>
 <script>
 {
 
 
-/* ---------- v2.7 資料檔載入：data/*.json 為準，index.html 內建的只是備援（沒有 JSON 時使用） ---------- */
+/* ---------- v2.8 資料檔載入：data/*.json 為準，index.html 內建的只是備援（沒有 JSON 時使用） ---------- */
 const STAGE=/測試版/.test(document.title),__DATAREL=(STAGE?'../':'');
 function hxJson(p){try{const x=new XMLHttpRequest();x.open('GET',p,false);x.send(null);if(x.status!==200)return null;return JSON.parse(x.responseText)}catch(e){return null}}
 function hxData(f){return hxJson(__DATAREL+(STAGE?'data/staging/':'data/')+f)||(STAGE?hxJson(__DATAREL+'data/'+f):null)}
 const hxRel=p=>__DATAREL+p;
-const WORDS_RAW=(()=>{const x=hxData('words.json');
-  if(x&&Array.isArray(x.words)&&x.words.length)return x.words.map(r=>[r.w,r.pos||'',r.zh||'',r.ex||'',r.exz||''].join('|')).join('\n');
+const WORDS_FILES=['words_basic.json','words_exam.json','words_adv.json','idioms.json','grammar.json'];
+const WORDS_DATA=(()=>{const out=[],seen=new Set();for(const f of WORDS_FILES){const x=hxData(f);if(!x||!Array.isArray(x.words))continue;for(const r of x.words){const w=String(r.w||'').trim();if(!w||seen.has(w.toLowerCase()))continue;seen.add(w.toLowerCase());out.push({...r,w,tags:Array.isArray(r.tags)&&r.tags.length?r.tags:['日常高頻']})}}if(!out.length){const x=hxData('words.json');if(x&&Array.isArray(x.words))return x.words.map(r=>({...r,tags:Array.isArray(r.tags)&&r.tags.length?r.tags:['日常高頻']}))}return out})();
+const WORDS_RAW=(()=>{
+  if(WORDS_DATA.length)return WORDS_DATA.map(r=>[r.w,r.pos||'',r.zh||'',r.ex||'',r.exz||'',(r.tags||['日常高頻']).join(',')].join('|')).join('\n');
   return `ability|n.|能力|She has the ability to speak three languages.|她有能力說三種語言。
 absent|adj.|缺席的|Tom was absent from class because he was sick.|湯姆因為生病沒來上課。
 accept|v.|接受|Do you accept credit cards here?|你們這裡收信用卡嗎？
@@ -685,7 +687,7 @@ weigh|v.|秤重|How much does your suitcase weigh?|你的行李箱有多重？
 worth|adj.|值得的|This museum is worth visiting.|這間博物館很值得去。`})();
 const DIFF_BASE={"absent":0,"accept":0,"active":0,"add":0,"address":0,"adult":0,"advice":0,"afraid":0,"agree":0,"allow":0,"arrive":0,"basic":0,"bill":0,"borrow":0,"burn":0,"business":0,"busy":0,"calm":0,"cash":0,"chance":0,"change":0,"cheap":0,"check":0,"choice":0,"common":0,"company":0,"compare":0,"continue":0,"cost":0,"count":0,"decide":0,"difference":0,"difficult":0,"direction":0,"discuss":0,"download":0,"enjoy":0,"enough":0,"example":0,"exercise":0,"expect":0,"expensive":0,"explain":0,"fail":0,"famous":0,"fill":0,"final":0,"follow":0,"foreign":0,"form":0,"free":0,"goal":0,"guess":0,"healthy":0,"helpful":0,"holiday":0,"honest":0,"huge":0,"imagine":0,"interest":0,"invite":0,"item":0,"language":0,"lend":0,"lose":0,"market":0,"meeting":0,"member":0,"message":0,"mistake":0,"modern":0,"moment":0,"notice":0,"offer":0,"order":0,"own":0,"pack":0,"pay":0,"plan":0,"popular":0,"possible":0,"practice":0,"prepare":0,"present":0,"price":0,"promise":0,"protect":0,"public":0,"reach":0,"reason":0,"receive":0,"relax":0,"repair":0,"reply":0,"report":0,"return":0,"save":0,"serious":0,"service":0,"share":0,"spend":0,"store":0,"surprise":0,"total":0,"tourist":0,"traffic":0,"trouble":0,"useful":0,"waste":0,"achieve":2,"admire":2,"advertisement":2,"ancient":2,"announce":2,"anxious":2,"apologize":2,"appointment":2,"appreciate":2,"apply":2,"approach":2,"argue":2,"arrange":2,"attend":2,"attitude":2,"attract":2,"audience":2,"available":2,"average":2,"aware":2,"balance":2,"benefit":2,"brand":2,"budget":2,"cancel":2,"career":2,"challenge":2,"citizen":2,"comfortable":2,"communicate":2,"competition":2,"complain":2,"concern":2,"confident":2,"confirm":2,"connect":2,"consider":2,"contact":2,"contain":2,"convenient":2,"conversation":2,"courage":2,"crowded":2,"customer":2,"damage":2,"decrease":2,"degree":2,"delay":2,"demand":2,"depend":2,"economy":2,"effort":2,"electricity":2,"employ":2,"encourage":2,"environment":2,"equal":2,"especially":2,"examine":2,"exchange":2,"familiar":2,"finance":2,"flight":2,"focus":2,"frequent":2,"gain":2,"graduate":2,"handle":2,"ignore":2,"immediately":2,"improve":2,"income":2,"independent":2,"influence":2,"injure":2,"instead":2,"interview":2,"invest":2,"knowledge":2,"limit":2,"loan":2,"local":2,"manage":2,"measure":2,"method":2,"opportunity":2,"organize":2,"patient":2,"permit":2,"pollution":2,"positive":2,"prevent":2,"private":2,"profit":2,"provide":2,"purpose":2,"quantity":2,"realize":2,"recently":2,"recommend":2,"reduce":2,"remind":2,"rent":2,"request":2,"require":2,"reserve":2,"responsible":2,"review":2,"risk":2,"sale":2,"satisfy":2,"schedule":2,"staff":2,"stock":2,"suggest":2,"supply":2,"survey":2,"tax":2,"technology":2,"temperature":2,"transfer":2,"upset":2,"valuable":2,"warn":2,"wealth":2,"credit card":2,"anniversary":3,"annual":3,"bargain":3,"deposit":3,"receipt":3,"refund":3,"shipping":3};
 const LV=['簡單','普通','困難','極難','地獄'],lvOf=x=>{const l=x.lv!=null?x.lv:1,n=String(x.w||'').replace(/[^A-Za-z]/g,'').length;return l<=1&&n<=6?0:l>=3&&n>=10?4:l},dlH=(x,btn)=>btn?`<button type="button" class="dl dl${lvOf(x)}" data-dl="${esc(x.w)}" title="點一下換難度" style="min-height:30px;padding:2px 10px">${LV[lvOf(x)]}</button>`:`<span class="dl dl${lvOf(x)}">${LV[lvOf(x)]}</span>`;
-const BASE=WORDS_RAW.split('\n').map(l=>l.split('|')).filter(x=>x[0]).map(x=>({w:x[0].trim(),pos:(x[1]||'').trim(),zh:(x[2]||'').trim(),lv:DIFF_BASE[x[0].trim()]??1,ex:(x[3]||'').trim(),exz:(x[4]||'').trim()}));
+const BASE=WORDS_RAW.split('\n').map(l=>l.split('|')).filter(x=>x[0]).map(x=>({w:x[0].trim(),pos:(x[1]||'').trim(),zh:(x[2]||'').trim(),lv:DIFF_BASE[x[0].trim()]??1,ex:(x[3]||'').trim(),exz:(x[4]||'').trim(),tags:(x[5]||'日常高頻').split(',').map(t=>t.trim()).filter(Boolean)}));
 const EXAM='2027-04-24',LSKEY=STAGE?'eng1':'engpub1',GROW_SHEET='1hvRjlR2GXkIcMwxI1jZetG-opW9Py-GuIsxLVNoqTz4',GROW_URL='https://claude.ai/artifact/K6gDYeQSXszNb1NRXUDgWb',N1_URL='https://claude.ai/artifact/9krU8My2DX48fB2Dz2NRB5',GSRV='Google Sheets';
 /* Google 表單：作者建好表單後填入（預先填入連結裡的 entry 編號）。沒填時，回報改成「複製內容」。 */
 const FORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSdelQdDoq9dmEPFIZ00tLlyuVZZuQ1D3brE4MShl3qhYevceA/viewform',e:{type:'251491387',name:'1066204754',word:'292710296',text:'1207957951',stats:'96878133',email:'978560427'}};
@@ -699,7 +701,7 @@ const ymd=d=>{d=d||new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'
 const addD=(s,k)=>{const [y,m,d]=s.split('-').map(Number);return ymd(new Date(y,m-1,d+k))};
 const clone=o=>JSON.parse(JSON.stringify(o));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const DEF_ST=()=>({xp:0,days:{},cards:{},custom:[],wrong:{},quiz:{lv:1,clears:0,perfect:0},wfixed:0,rng:[0,4],nick:'',uid:'',dia:0,diaLog:{},repSeen:[],friends:{},av:'',own:{f:['fr0'],t:['auto'],h:['h0'],b:['b0']},eq:{f:'fr0',t:'auto',h:'h0',b:'b0'},email:'',mailSeen:0,login:{},lvPaid:0,voice:'auto',ownV:[],giftGot:[],tutDone:0,lbOff:0,exA:{},exW:{},exBest:{},exPri:[],exOwn:{},exMark:1,exFixed:0});
+const DEF_ST=()=>({xp:0,days:{},cards:{},custom:[],wrong:{},quiz:{lv:1,clears:0,perfect:0},wfixed:0,rng:[0,4],nick:'',uid:'',dia:0,diaLog:{},repSeen:[],friends:{},av:'',own:{f:['fr0'],t:['auto'],h:['h0'],b:['b0']},eq:{f:'fr0',t:'auto',h:'h0',b:'b0'},email:'',mailSeen:0,login:{},lvPaid:0,voice:'auto',ownV:[],giftGot:[],targetTags:[],targetMode:'any',fast:1,tutDone:0,lbOff:0,exA:{},exW:{},exBest:{},exPri:[],exOwn:{},exMark:1,exFixed:0});
 const norm=v=>{const d=DEF_ST();return {...d,...v,quiz:{...d.quiz,...((v&&v.quiz)||{})},wrong:(v&&v.wrong)||{},cards:(v&&v.cards)||{},custom:(v&&v.custom)||[],days:(v&&v.days)||{},diaLog:(v&&v.diaLog)||{},repSeen:(v&&v.repSeen)||[],friends:(v&&v.friends)||{},own:{f:['fr0'],t:['auto'],h:['h0'],b:['b0'],...((v&&v.own)||{})},eq:{f:'fr0',t:'auto',h:'h0',b:'b0',...((v&&v.eq)||{})}}};
 let listD='all',ai=null,aiBusy=false,aiMsg='',addV={w:'',p:'',z:'',l:null};
 let st=DEF_ST(),view='home',sess=null,qz=null,wc=null,listQ='',listF='all',arm='',db=null,mcp=null,tts=null,cloudOK=false,syncMsg='',synT=null,sheetN={x:0,c:0};
@@ -727,7 +729,12 @@ const dueList=()=>all().filter(x=>{const c=st.cards[x.w];return c&&c.b>=1&&c.due
 const RG=['國小～國中','國中','高中','高中進階','大學'];
 const rng=()=>{const r=Array.isArray(st.rng)?st.rng.map(Number):[0,4];let [a,b]=r;a=Number.isInteger(a)&&a>=0&&a<=4?a:0;b=Number.isInteger(b)&&b>=0&&b<=4?b:4;return a<=b?[a,b]:[b,a]};
 const inRng=x=>{if(x.own)return true;const l=lvOf(x),[a,b]=rng();return l>=a&&l<=b};
-const newList=()=>{const P=st.exPri||[],N=all().filter(x=>(!st.cards[x.w]||!st.cards[x.w].b)&&(inRng(x)||P.includes(x.w)));return [...N.filter(x=>P.includes(x.w)),...shuffle(N.filter(x=>x.own&&!P.includes(x.w))),...shuffle(N.filter(x=>!x.own&&!P.includes(x.w)))]};
+const TAGS=['統測','學測','全民英檢初級','全民英檢中級','多益','雅思','托福','日常高頻','片語','文法'];
+const targetTags=()=>Array.isArray(st.targetTags)?st.targetTags:[];
+const inTarget=x=>{const ts=targetTags();if(!ts.length)return true;const have=Array.isArray(x.tags)?x.tags:[];return st.targetMode==='all'?ts.every(t=>have.includes(t)):ts.some(t=>have.includes(t))};
+function targetH(){const ts=targetTags();return `<div class="tagbox"><div class="row" style="justify-content:space-between;align-items:baseline"><b>目標標籤</b><span class="note">${ts.length?(st.targetMode==='all'?'同時符合全部':'符合任一個'):'未選＝全部'}</span></div><div class="chips">${TAGS.map(t=>`<button type="button" data-tg="${esc(t)}" class="${ts.includes(t)?'on':''}" aria-pressed="${ts.includes(t)}">${t}</button>`).join('')}</div><div class="row" style="margin-top:6px"><button type="button" data-tgm="any" class="${st.targetMode!=='all'?'on':''}">聯集：符合任一標籤</button><button type="button" data-tgm="all" class="${st.targetMode==='all'?'on':''}">交集：同時符合</button></div></div>`}
+
+const newList=()=>{const P=st.exPri||[],N=all().filter(x=>inTarget(x)&&(!st.cards[x.w]||!st.cards[x.w].b)&&(inRng(x)||P.includes(x.w)));return [...N.filter(x=>P.includes(x.w)),...shuffle(N.filter(x=>x.own&&!P.includes(x.w))),...shuffle(N.filter(x=>!x.own&&!P.includes(x.w)))]};
 const wrongList=()=>Object.keys(st.wrong).map(byW).filter(Boolean);
 const WCAP0=100,WBUY=10,WADD=10;
 const wCap=()=>WCAP0+(st.wx||0)*WADD,wCnt=()=>wrongList().length+Object.keys(st.exW||{}).length,wFull=()=>wCnt()>=wCap();
@@ -837,7 +844,6 @@ function quests(){const d=day(),due=dueList().length,wn=Object.keys(st.wrong).le
     {id:'new',v:'learn',t:'學 10 個新單字',sub:`今天已學 ${d.new||0} 個・不限量，想多背就繼續`,done:(d.new||0)>=10,paid:(d.new||0)>=10,xp:'每個 +2'},
     {id:'qz',v:'quiz',t:'通過 1 個生字關卡',sub:`第 ${st.quiz.lv} 關・10 題`,done:(d.qzc||0)>=1,paid:(d.qzc||0)>=1,xp:`+${XP.qzClear} 起`},
     {id:'wqz',v:'wrong',t:'打 1 次錯題關卡',sub:wn?`${wn} 個錯題待克服`:'目前沒有錯題',done:(d.wqz||0)>=1||!wn,paid:(d.wqz||0)>=1,xp:`每題 +${XP.wq}`},
-    {id:'ex',v:'exam',t:'玩 1 次歷屆試題',sub:(d.exr||0)?`今天做完 ${d.exr} 輪`:'隨機 10 題、整份考卷或歷屆錯題，做完一輪就算',done:(d.exr||0)>=1,paid:(d.exr||0)>=1,xp:'每題 +1~3'},
     {id:'bt',v:'battle',t:'完成 1 次對戰（包含機器人）',sub:(d.battle||0)?`今天打了 ${d.battle} 場`:'隨機配對、跟同學或機器人都可以，輸贏都算',done:(d.battle||0)>=1,paid:(d.battle||0)>=1,xp:'+5 起'}]}
 /* 每日任務鑽石：每完成一項送 DIA.quest 顆，每項每天只能領一次（要今天真的做過：複習過、打過關卡，自動打勾的不算） */
 const qGot=id=>!!(st.qDia&&st.qDia.d===today()&&(st.qDia.got||[]).includes(id));
@@ -977,7 +983,7 @@ const HEROES=(()=>{const x=hxData('heroes.json');if(!x||typeof x!=='object')retu
   return o})();
 const heroOK=k=>HEROES[k]?k:'h0';
 function homeItems(){const n=id=>{const e=$(id);return e&&!e.hidden?e.textContent:''},q=quests(),qd=q.filter(x=>!x.done).length;
-  const L=[['today','📋','今日任務',qd?String(qd):'',!qd],['battle','⚔️','對戰'],['learn','🃏','背單字',n('dueN')],['quiz','🎯','測驗關卡'],['exam','📝','歷屆試題'],['wrong','📕','錯題本',n('wN')],['list','📚','單字本'],['add','➕','新增單字'],['daily','📰','每日練習'],
+  const L=[['today','📋','今日任務',qd?String(qd):'',!qd],['battle','⚔️','對戰'],['learn','🃏','背單字',n('dueN')],['quiz','🎯','測驗關卡'],['wrong','📕','錯題本',n('wN')],['list','📚','單字本'],
     ['shop','🛒','商店'],['friends','🤝','好友'],['me','👤','我的資料'],['report','💬','回報建議',n('mN')]];if(STAGE)L.push(['jpsync','🔄','日語同步']);
   if(isOwner&&STAGE)L.push(['admin','🛠️','作者後台',n('aN')]);return L}
 function vHome(){const L=homeItems(),N=L.length,q=quests(),left=q.filter(x=>!x.done),hk=heroOK(st.eq.h);
@@ -987,7 +993,7 @@ function vHome(){const L=homeItems(),N=L.length,q=quests(),left=q.filter(x=>!x.d
   const ic=L.map(([v,e,t,b,done],i)=>{const a=-Math.PI/2+i*2*Math.PI/N,x=50+43*Math.cos(a),y=50+43*Math.sin(a);
     return `<button type="button" class="ic${done?' done':''}" data-v="${v}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%" aria-label="${t}${b?`（${b}）`:''}"><span class="o">${e}${b?`<span class="b">${esc(b)}</span>`:''}</span><span class="t">${t}</span></button>`}).join('');
   return `${browserEscapeH()}<div class="home" style="--icw:${icw}cqw;--frb:${esc(frb)};--frs:${esc(frs)}">${bgSvg(st.eq.b).replace('<svg class="bg"','<svg class="bg" id="homeBg"')}<div class="ring"><div class="hero"><div class="bub" id="heroBub" hidden></div><button type="button" class="fig herob" id="heroB" aria-label="點主角，跟你說話">${ART('l','atk',HEROES[hk][3].bot,hk)}</button><span class="hn">${esc(nick())}</span><span class="hl">Lv${level(st.xp)}・${esc(myTitle())}</span></div>${ic}</div>
-   <p class="tip">${left.length?`今天還有 ${left.length} 項任務：${esc(left[0].t)}${left.length>1?' 等':''}・點「今日任務」看全部`:'今天的任務全部完成了！🎉 想多練就點「歷屆試題」或「對戰」'}</p></div>`}
+   <p class="tip">${left.length?`今天還有 ${left.length} 項任務：${esc(left[0].t)}${left.length>1?' 等':''}・點「今日任務」看全部`:'今天的任務全部完成了！🎉 想多練就點「背單字」、「測驗關卡」或「對戰」'}</p></div>`}
 /* ---------- 點主角：張嘴說一句日常英文（有中文），換表情、做動作，會依你的進度說不同的話 ---------- */
 let heroLast=-1,heroTaps=[],heroT=0;
 function heroLines(){const h=new Date().getHours(),nm=nick()||'friend',due=dueList().length,sk=streak(),wn=Object.keys(st.wrong).length,q=quests(),left=q.filter(x=>!x.done).length,
@@ -1021,7 +1027,7 @@ function rngH(){const [a,b]=rng(),n=all().filter(x=>(!st.cards[x.w]||!st.cards[x
   <div class="rng"><div class="tr"></div><div class="fl" id="rngF" style="left:${pc(a)};right:calc(100% - ${pc(b)})"></div>
   <input type="range" id="rLo" min="0" max="4" step="1" value="${a}" aria-label="最低難度" style="z-index:${a===4?3:2}"><input type="range" id="rHi" min="0" max="4" step="1" value="${b}" aria-label="最高難度" style="z-index:${a===4?2:3}"></div>
   <div class="rngl">${LV.map((n,i)=>`<div class="${i>=a&&i<=b?'in':''}"><b>${n}</b><span>${RG[i]}</span></div>`).join('')}</div>
-  <p class="note" style="margin:6px 0 0">拖兩個圓點選下限和上限。新單字和生字關卡只會出這個範圍的字；已經在學的字和你自己加的字不受影響。</p></div>`}
+  <p class="note" style="margin:6px 0 0">拖兩個圓點選下限和上限。新單字和生字關卡只會出這個範圍的字；已經在學的字和你自己加的字不受影響。</p>${targetH()}<label class="row" style="margin-top:8px;gap:8px"><input type="checkbox" id="fastMode" ${st.fast?'checked':''}> <b>⚡ 快刷模式</b><span class="note">答對後自動進下一題</span></label></div>`}
 function setRng(lo,hi,full){if(lo>hi){if(document.activeElement&&document.activeElement.id==='rLo')hi=lo;else lo=hi}st.rng=[lo,hi];save();
   if(full){render();return}const [a,b]=rng(),n=all().filter(x=>(!st.cards[x.w]||!st.cards[x.w].b)&&inRng(x)).length,pc=i=>`calc(14px + (100% - 28px) * ${i/4})`;
   const F=$('rngF');if(F){F.style.left=pc(a);F.style.right=`calc(100% - ${pc(b)})`}const T=$('rngT');if(T)T.textContent=`${LV[a]}（${RG[a]}）～ ${LV[b]}（${RG[b]}）・可學新字 ${n} 個`;
@@ -1029,16 +1035,17 @@ function setRng(lo,hi,full){if(lo>hi){if(document.activeElement&&document.active
   if($('rLo')){$('rLo').style.zIndex=a===4?3:2;$('rHi').style.zIndex=a===4?2:3}}
 document.addEventListener('input',e=>{if(e.target.id==='rLo'||e.target.id==='rHi')setRng(+$('rLo').value,+$('rHi').value,false)});
 document.addEventListener('change',e=>{if(e.target.id==='rLo'||e.target.id==='rHi')setRng(+$('rLo').value,+$('rHi').value,false)});
+document.addEventListener('change',e=>{if(e.target.id==='fastMode'){st.fast=e.target.checked?1:0;save()}});
 function vToday(){const d=day(),g=growGain(d.xp),q=quests(),pn=POOL.filter(x=>x.src===today()).length;
   return `
   ${pn?`<div class="banner">🌙 系統今天凌晨新增了 <b>${pn}</b> 個生字，已經混進新單字和生字關卡裡（單字本可以篩「每日新增」）。</div>`:''}<h2>今日任務</h2>${loginH()}${rngH()}<p class="note">今日 ${Math.min(d.xp,GOAL)} / ${GOAL} XP</p><div class="goal"><i style="width:${Math.min(100,d.xp/GOAL*100)}%"></i></div>
   <div class="quest" style="margin-top:12px">${q.map(x=>`<button type="button" class="q${x.done?' done':''}" data-go="${x.v}"><span class="ck">${x.done?'✓':''}</span><span class="tt">${x.t}<br><span class="note">${esc(x.sub)}</span></span><span class="xp">${x.xp}<br><span class="note">${qGot(x.id)?`💎${DIA.quest} 已領`:`完成送 💎${DIA.quest}`}</span></span></button>`).join('')}</div>
   <div class="stat"><div><b>${d.new||0}</b>今天新學</div><div><b>${d.rev||0}</b>今天複習</div><div><b>${all().filter(x=>stOf(x.w)).length}</b>已學／字庫 ${all().length}</div><div><b>${Object.keys(st.wrong).length}</b>錯題</div></div>
   <p class="note">建議順序：背單字（先複習再學新字）→ 生字關卡 → 錯題關卡。背單字和關卡都不限次數。</p>
-  <div class="row" style="margin-top:10px"><button type="button" id="phCamGo" style="flex:1 1 200px;min-height:52px">📸 拍書加單字</button><button type="button" data-go="add" style="flex:1 1 160px;min-height:52px">➕ 新增單字</button></div>`}
+  `}
 
 /* ---------- learn (flash cards) ---------- */
-function startLearn(onlyNew){if(waitCloud())return;if(wFull()){toast(`錯題本滿了（${wCnt()} / ${wCap()}），先克服錯題或擴充`);render();return}const due=onlyNew?[]:shuffle(dueList()).map(x=>({w:x.w,k:'rev'})),nw=newList().slice(0,10).map(x=>({w:x.w,k:'new'}));
+function startLearn(onlyNew){if(waitCloud())return;if(wFull()){toast(`錯題本滿了（${wCnt()} / ${wCap()}），先克服錯題或擴充`);render();return}const due=onlyNew?[]:shuffle(dueList().filter(inTarget)).map(x=>({w:x.w,k:'rev'})),nw=newList().slice(0,10).map(x=>({w:x.w,k:'new'}));
   const q=[...due,...nw];if(!q.length){toast('單字都學完了，去「新增單字」加新的字吧');return}
   sess={q,cur:null,show:false,n:0,xp:0,again:new Set(),extra:!!onlyNew};nextCard();render()}
 function nextCard(){sess.show=false;sess.cur=sess.q.shift()||null;if(sess.cur)speak(sess.cur.w)}
@@ -1050,7 +1057,7 @@ function grade(ok){const s=sess,it=s.cur,x=byW(it.w),c=card(it.w),t=today();s.n+
 function cardBack(x,noEx){return `<div class="ans"><div class="mn">${esc(x.zh)}</div><div class="pos">${esc(x.pos)}</div>${noEx?'':exH(x)}<div style="margin-top:8px"><button type="button" data-rep="${esc(x.w)}" style="min-height:34px;padding:2px 10px;font-size:13px;font-weight:500">這個字有錯？回報</button></div></div>`}
 function vLearn(){const d=day(),due=dueList().length,nl=newList().length;
   if(wFull())return `<h2>背單字</h2>`+wBlockH('背單字');
-  if(!sess)return `<h2>背單字</h2><p>先複習到期的字，再學 10 個新字。<b>不限量</b>：一輪結束後可以一直按「再學 10 個新字」。</p>
+  if(!sess)return `<h2>背單字</h2>${targetH()}<p>先複習到期的字，再學 10 個新字。<b>不限量</b>：一輪結束後可以一直按「再學 10 個新字」。</p>
     <div class="stat"><div><b>${due}</b>到期要複習</div><div><b>${d.new||0}</b>今天新學</div><div><b>${nl}</b>還沒學的字</div></div>
     <div class="row"><button type="button" class="pri" id="lgo" style="flex:1 1 220px;min-height:56px;font-size:18px"${due||nl?'':' disabled'}>${due?`開始（複習 ${due} 個＋新字 ${Math.min(10,nl)} 個）`:`學 ${Math.min(10,nl)} 個新字`}</button></div>
     <p class="note">「忘了」的字會記進錯題本，這輪最後再考一次；記得的字會越隔越久才出現（1、2、4、7、15、30 天）。<b>連續答對 3 次</b>（背單字、關卡、錯題都算）就變成「熟練」，之後比較少出現在複習和關卡（還是會偶爾出來確認你沒忘）。電腦可以按空白鍵翻面、1 忘了、2 記得。</p>`;
@@ -1069,17 +1076,17 @@ function makeQ(x,pool){const right=x.zh,seen=new Set([right]),opts=[right];
   const same=shuffle(pool.filter(y=>y.w!==x.w&&y.pos===x.pos)),other=shuffle(pool.filter(y=>y.w!==x.w&&y.pos!==x.pos));
   for(const y of [...same,...other]){if(!y.zh||seen.has(y.zh))continue;seen.add(y.zh);opts.push(y.zh);if(opts.length===4)break}
   const o=shuffle(opts);return {w:x.w,opts:o,ans:o.indexOf(right)}}
-function levelWords(){const learning=shuffle(all().filter(x=>!st.wrong[x.w]&&(stOf(x.w)===1||(stOf(x.w)===2&&chance('q'+x.w,MQ))))),fresh=newList();
+function levelWords(){const learning=shuffle(all().filter(x=>inTarget(x)&&!st.wrong[x.w]&&(stOf(x.w)===1||(stOf(x.w)===2&&chance('q'+x.w,MQ))))),fresh=newList();
   const a=learning.slice(0,5),b=fresh.slice(0,10-a.length),c=a.length+b.length<10?learning.slice(5,5+10-a.length-b.length):[];
   return shuffle([...a,...b,...c])}
-function startQuiz(mode){if(waitCloud())return;if(mode!=='wrong'&&wFull()){toast(`錯題本滿了（${wCnt()} / ${wCap()}），先克服錯題或擴充`);qz=null;view='quiz';render();return}const pool=all();const src=mode==='wrong'?shuffle(wrongList()).slice(0,10):levelWords();
+function startQuiz(mode){if(waitCloud())return;if(mode!=='wrong'&&wFull()){toast(`錯題本滿了（${wCnt()} / ${wCap()}），先克服錯題或擴充`);qz=null;view='quiz';render();return}const pool=all().filter(inTarget);const src=mode==='wrong'?shuffle(wrongList().filter(inTarget)).slice(0,10):levelWords();
   if(!src.length){toast(mode==='wrong'?'目前沒有錯題':'沒有可以出題的生字');return}
   qz={mode,qs:src.map(x=>makeQ(x,pool)),i:0,picked:null,right:0,done:false,res:null,xp:0};view=mode==='wrong'?'wrong':'quiz';window.scrollTo(0,0);render();speak(src[0].w)}
 function pickQ(oi){if(!qz||qz.picked!=null||qz.done)return;const q=qz.qs[qz.i];qz.picked=oi;
   if(oi===q.ans){qz.right++;if(qz.mode==='wrong'){okUp(q.w);const fixed=markRight(q.w);qz.xp+=XP.wq;gain(XP.wq,null);if(fixed){qz.xp+=XP.wFix;gain(XP.wFix,null);toast(`克服錯題！+${XP.wq+XP.wFix} XP`)}else toast(`答對 +${XP.wq} XP，再對 1 次就克服`)}
     else{const c=card(q.w);if(!c.b){c.b=1;c.ok=0;c.due=addD(today(),1);day().new=(day().new||0)+1}okUp(q.w);qz.xp+=XP.qz;gain(XP.qz,'quiz')}}
   else{markWrong(q.w);save()}
-  render()}
+  render();if(oi===q.ans&&st.fast)setTimeout(()=>{if(qz&&qz.picked===oi&&!qz.done)nextQ()},220)}
 function nextQ(){if(!qz)return;if(qz.i<qz.qs.length-1){qz.i++;qz.picked=null;render();speak(qz.qs[qz.i].w);return}
   qz.done=true;const n=qz.qs.length,r=qz.right;
   if(qz.mode==='level'){const s=st.quiz,lv=s.lv,pass=r>=7;if(pass){st.quiz={...s,lv:lv+1,clears:s.clears+1,perfect:s.perfect+(r===n?1:0)};qz.xp+=XP.qzClear;gain(XP.qzClear,'qzc');if(r===n){qz.xp+=XP.qzPerfect;gain(XP.qzPerfect,null)}}qz.res={lv,pass}}
@@ -1104,7 +1111,7 @@ function vQuizEnd(){const n=qz.qs.length,r=qz.right,wn=Object.keys(st.wrong).len
   <div class="row" style="justify-content:center"><button type="button" class="pri" data-start="level">${qz.res.pass?'挑戰下一關':'再挑戰一次'}</button>${wn?'<button type="button" data-start="wrong">打錯題關卡</button>':''}<button type="button" id="qx">回關卡選單</button></div></div>`}
 function vQuiz(){if(qz&&qz.mode==='level')return qz.done?vQuizEnd():vQuizBody();
   const s=st.quiz,wn=Object.keys(st.wrong).length,d=day();
-  return `<h2>測驗關卡</h2><p>看英文，選出正確的中文意思。每關 10 題，不限次數。答錯的字會自動進<b>錯題本</b>。電腦可以用 1–4 鍵作答、Enter 下一題。</p>
+  return `<h2>測驗關卡</h2>${targetH()}<p>看英文，選出正確的中文意思。每關 10 題，不限次數。答錯的字會自動進<b>錯題本</b>。電腦可以用 1–4 鍵作答、Enter 下一題。</p>
   <div class="lvs">
     <div class="lvc"><span class="tag">關卡一・生字</span><h3>第 ${s.lv} 關</h3><p class="note" style="margin:0">從剛學的字和還沒學的字出 10 題，答對 7 題過關。答對沒學過的字，也算學會一個新字。</p>
       <p class="note" style="margin:0">答對 +${XP.qz}／題・過關 +${XP.qzClear}・全對再 +${XP.qzPerfect}</p><p class="note" style="margin:0">已通過 ${s.clears} 關・全對 ${s.perfect} 次・今天過了 ${d.qzc||0} 關</p>
@@ -1149,11 +1156,11 @@ let editW='';
 const myEdit=w=>(st.sugQ||[]).find(x=>x.w===w);
 function editH(x){return `<form class="edf" data-edf="${esc(x.w)}" style="margin-top:8px;display:grid;gap:8px;grid-template-columns:minmax(0,1fr) 7em"><input id="ed_z" maxlength="40" value="${esc(x.zh)}" aria-label="中文解釋" placeholder="中文解釋，兩個意思用「；」隔開"><select id="ed_l" aria-label="難度">${LV.map((n,i)=>`<option value="${i}"${lvOf(x)===i?' selected':''}>${n}</option>`).join('')}</select>
   <div class="row" style="grid-column:1/-1"><button type="submit" class="pri">儲存</button><button type="button" id="edX">取消</button><span class="note">${STAGE&&isOwner?'你是作者：儲存後直接變成正式版。':'儲存後你自己的單字本馬上改好，同時送給作者審核，作者同意後所有同學都會看到。'}</span></div></form>`}
-function vList(){const q=listQ.trim().toLowerCase(),A=(listF==='daily'?all().slice().sort((a,b)=>String(b.src||'').localeCompare(String(a.src||''))):all()).filter(x=>(listD==='all'||String(lvOf(x))===listD)&&(listF==='all'||String(stOf(x.w))===listF||(listF==='own'&&x.own)||(listF==='mine'&&x.ed)||(listF==='daily'&&x.src)||(listF==='wrong'&&st.wrong[x.w])||(listF==='exam'&&exCount(x.w)>0))&&(!q||(x.w+' '+x.zh).toLowerCase().includes(q)));
+function vList(){const q=listQ.trim().toLowerCase(),A=(listF==='daily'?all().slice().sort((a,b)=>String(b.src||'').localeCompare(String(a.src||''))):all()).filter(x=>inTarget(x)&& (listD==='all'||String(lvOf(x))===listD)&&(listF==='all'||String(stOf(x.w))===listF||(listF==='own'&&x.own)||(listF==='mine'&&x.ed)||(listF==='daily'&&x.src)||(listF==='wrong'&&st.wrong[x.w])||(listF==='exam'&&exCount(x.w)>0))&&(!q||(x.w+' '+x.zh).toLowerCase().includes(q)));
   const f=(k,l)=>`<button type="button" data-lf="${k}"${listF===k?' class="on"':''}>${l}</button>`;
   return `<h2>📚 單字本</h2><div class="row" style="margin:4px 0 8px"><button type="button" class="pri" data-go="add" style="flex:1 1 200px;min-height:50px">➕ 新增單字（拍照・打字）</button></div>
   <h3>全部 ${all().length} 個 <span class="note">／字庫上限 10000</span></h3><div class="goal"><i style="width:${Math.min(100,all().length/100)}%"></i></div><p class="note">系統每晚 12 點自動加 100 個常用字，加到 1 萬個就停。覺得中文或難度不對，按字旁邊的「✏️ 修改」就能改。</p>
-  <input id="lq" placeholder="搜尋英文或中文" value="${esc(listQ)}" aria-label="搜尋">
+  ${targetH()}<input id="lq" placeholder="搜尋英文或中文" value="${esc(listQ)}" aria-label="搜尋">
   <div class="seg" role="group" aria-label="篩選" style="margin-top:10px">${f('all','全部')}${f('0','未學')}${f('1','學習中')}${f('2','熟練')}${f('wrong','錯題')}${f('daily','每日新增')}${f('own','我加的')}${f('mine','我改的')}${EXD&&exMarkOn()?f('exam','歷屆考過'):''}</div>
   <div class="seg" role="group" aria-label="難度" style="margin-top:8px"><button type="button" data-ld="all"${listD==='all'?' class="on"':''}>全部難度</button>${LV.map((n,i)=>`<button type="button" data-ld="${i}"${listD===String(i)?' class="on"':''}>${n} <span class="note">${all().filter(x=>lvOf(x)===i).length}</span></button>`).join('')}</div>
   <p class="note">難度：簡單＝國中基礎・普通＝國中進階到高中初級・困難＝高中 Level 3–4（統測主力）・極難＝Level 5–6・地獄＝7000 字以外或艱澀片語。新單字和關卡題目都是隨機出，不照難度也不照字母。</p>
@@ -1864,7 +1871,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#logAdd,[data-lo
   else logSet(LOGP.items.filter((_,i)=>i!==+b.dataset.logd))});
 /* ---------- 公告與補償（db: ann/<id>，只有作者能寫） ---------- */
 /* 更新紀錄：每次更新都加一筆在最上面。更新進到公開版後，每個人的信箱會出現這則公告，可以簽收 💎10 */
-const CHANGELOG=[{v:'2026-12-17',t:'12/17 更新',items:['🦸 新角色：時間大師（時間錨點）、火焰老爺（灼燒）','⚔️ 角色平衡：橘色勇者 4 瓶藥水、藍色騎士減傷 20%、森林弓手 20% 暴擊、星光魔法師封印對手 5 秒、單字機器人自己換簡單題','✏️ 測驗結束後可以直接修改剛才答過的題目中文與難度','🔎 修正「隨機配對」有時卡在等待畫面：加入房間輪詢與狀態重送','🧪 新增測試版網址 /staging/（排行榜唯讀、房間獨立）']},{v:'2026-12-12',t:'12/12 大更新',items:['🔊 修好聽不到發音的問題：手機聲音和 瀏覽器語音會互相備援，多了「🔊 聲音檢查」','🛒 新增鑽石商店：角色 9 款、背景 8 款、頭像 14 款、外框、稱號、聲音','🙂 頭像可以買了；買角色會送那個角色的頭像','🏠 主畫面改成全螢幕背景，主角站在中間，點他會跟你說英文、做動作','📚「單字表」改名「單字本」；拍照和打字加字移到新的「➕ 新增單字」','✏️ 單字本每個字都能改中文和難度，會送給作者審核，同意後大家都看得到','📰 新增「每日練習」：每天一段英文聽力、一篇英文閱讀','➕ 字庫補到 3000 個字']}];
+const CHANGELOG=[{v:'2026-12-18',t:'12/18 更新',items:['🏠 首頁瘦身：隱藏歷屆試題、每日練習、新增單字入口','📦 單字庫支援多分類 JSON、標籤交集／聯集與 1 萬字擴充','⚡ 新增快刷模式，答對後自動進入下一題']},{v:'2026-12-17',t:'12/17 更新',items:['🦸 新角色：時間大師（時間錨點）、火焰老爺（灼燒）','⚔️ 角色平衡：橘色勇者 4 瓶藥水、藍色騎士減傷 20%、森林弓手 20% 暴擊、星光魔法師封印對手 5 秒、單字機器人自己換簡單題','✏️ 測驗結束後可以直接修改剛才答過的題目中文與難度','🔎 修正「隨機配對」有時卡在等待畫面：加入房間輪詢與狀態重送','🧪 新增測試版網址 /staging/（排行榜唯讀、房間獨立）']},{v:'2026-12-12',t:'12/12 大更新',items:['🔊 修好聽不到發音的問題：手機聲音和 瀏覽器語音會互相備援，多了「🔊 聲音檢查」','🛒 新增鑽石商店：角色 9 款、背景 8 款、頭像 14 款、外框、稱號、聲音','🙂 頭像可以買了；買角色會送那個角色的頭像','🏠 主畫面改成全螢幕背景，主角站在中間，點他會跟你說英文、做動作','📚「單字表」改名「單字本」；拍照和打字加字移到新的「➕ 新增單字」','✏️ 單字本每個字都能改中文和難度，會送給作者審核，同意後大家都看得到','📰 新增「每日練習」：每天一段英文聽力、一篇英文閱讀','➕ 字庫補到 3000 個字']}];
 const CLGIFT=10;
 const clAnn=()=>CHANGELOG.map(c=>({id:'cl-'+c.v,title:'更新紀錄：'+c.t,text:c.items.map(x=>'・'+x).join('\n')+`\n\n謝謝大家一起用單字本，送你 💎${CLGIFT}！`,at:c.v+'T00:00:00',gn:CLGIFT}));
 const annAll=()=>[...clAnn(),...ANN];
@@ -2457,7 +2464,7 @@ function vExamWrong(){if(exS&&exS.mode==='wrong')return exS.done?vExamEnd():vExa
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.mini){if(b.dataset.mini==='start')miniStart();else if(b.dataset.mini==='next')miniNext();else if(b.dataset.mini==='reset'){miniS=null;render()}return}
   if(b.dataset.miniAnswer!=null){miniAnswer(+b.dataset.miniAnswer);return}
-  if(b.dataset.exf){const [k,v]=b.dataset.exf.split(':'),f=exF();if(k==='ex'){f.ex=v;f.yr=[];f.sub=[]}else if(k==='big'){f.big=v;f.sub=[]}else if(k==='sub'){f.sub=f.sub.includes(v)?f.sub.filter(x=>x!==v):[...f.sub,v]}else if(k==='yr'){const y=+v;f.yr=f.yr.includes(y)?f.yr.filter(x=>x!==y):[...f.yr,y]}st.exF=f;save();render();return}
+  if(b.dataset.tg){const t=b.dataset.tg,a=targetTags();st.targetTags=a.includes(t)?a.filter(x=>x!==t):[...a,t];save();render();return}if(b.dataset.tgm){st.targetMode=b.dataset.tgm;save();render();return}if(b.id==='fastMode'){st.fast=b.checked?1:0;save();return}if(b.dataset.exf){const [k,v]=b.dataset.exf.split(':'),f=exF();if(k==='ex'){f.ex=v;f.yr=[];f.sub=[]}else if(k==='big'){f.big=v;f.sub=[]}else if(k==='sub'){f.sub=f.sub.includes(v)?f.sub.filter(x=>x!==v):[...f.sub,v]}else if(k==='yr'){const y=+v;f.yr=f.yr.includes(y)?f.yr.filter(x=>x!==y):[...f.yr,y]}st.exF=f;save();render();return}
   if(b.dataset.exs){const [m,a]=b.dataset.exs.split(':');exStart(m,a);return}
   if(b.dataset.exo!=null){exAnswer(+b.dataset.exo);return}
   if(b.id==='exn'){exNext();return}if(b.id==='exx'){exS=null;render();return}
