@@ -80,6 +80,18 @@ function validate(name, data) {
       seen.add(k);
       if (!r.zh) errs.push(`${r.w} 缺少 zh（中文意思）`);
     }
+  } else if (/^words_(basic|exam|adv)\.json$/.test(name)) {
+    const seen = new Set();
+    for (const r of data.words || []) {
+      if (!r.w) { errs.push('有一筆單字缺少 w'); continue; }
+      const k = r.w.toLowerCase();
+      if (seen.has(k)) errs.push(`單字重複：${r.w}`);
+      seen.add(k);
+      if (!r.zh) errs.push(`${r.w} 缺少 zh（中文意思）`);
+      if (r.tags != null && (!Array.isArray(r.tags) || r.tags.some(t => typeof t !== 'string'))) errs.push(`${r.w} 的 tags 必須是字串陣列`);
+      if (r.lv != null && !(Number.isInteger(r.lv) && r.lv >= 0 && r.lv <= 4)) errs.push(`${r.w} 的 lv 必須是 0～4 的整數`);
+    }
+    if (data.count != null && data.count !== (data.words || []).length) errs.push(`count（${data.count}）不等於 words 數量（${(data.words || []).length}）`);
   } else if (name === 'shop.json') {
     for (const g of ['bgs', 'frames', 'titles', 'avatars'])
       for (const [k, v] of Object.entries(data[g] || {})) if (!(v.price >= 0)) errs.push(`${g}.${k}.price 必須是 0 以上的數字`);
@@ -98,7 +110,7 @@ if (mode === 'export') {
 } else if (mode === 'check') {
   let bad = 0;
   for (const dir of [path.join(ROOT, 'data'), path.join(ROOT, 'data', 'staging')]) {
-    for (const f of ['heroes.json', 'words.json', 'shop.json']) {
+    for (const f of ['heroes.json', 'shop.json', 'words_basic.json', 'words_exam.json', 'words_adv.json', 'idioms.json', 'grammar.json']) {
       const p = path.join(dir, f);
       if (!fs.existsSync(p)) continue;
       let data;
@@ -110,7 +122,7 @@ if (mode === 'export') {
   }
   process.exit(bad ? 1 : 0);
 } else if (mode === 'promote') {
-  for (const f of ['heroes.json', 'words.json', 'shop.json']) {
+  for (const f of ['heroes.json', 'shop.json', 'words_basic.json', 'words_exam.json', 'words_adv.json', 'idioms.json', 'grammar.json']) {
     const s = path.join(ROOT, 'data', 'staging', f), d = path.join(ROOT, 'data', f);
     if (fs.existsSync(s)) { fs.copyFileSync(s, d); console.log(`已同步 ${f}（測試版 → 公開版）`); }
   }
