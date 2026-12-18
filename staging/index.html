@@ -22,6 +22,7 @@
     let html = await r.text();
     if (html.indexOf('<title>勇士學英文</title>') < 0) throw new Error('找不到標題');
     html = html.replace('<title>勇士學英文</title>', '<title>勇士學英文（測試版）</title>');
+    html = html.replace('<script src="hero-art.js"><\/script>', '<script src="../hero-art.js"><\/script>');
     document.open(); document.write(html); document.close();
   } catch (e) {
     document.body.textContent = '測試版載入失敗（' + (e && e.message) + '），請重新整理。';

@@ -449,7 +449,8 @@
     .span-2 { grid-column: span 1; }
   }
 </style>
-<style id="hsGateCss">#hsGate{position:fixed;inset:0;z-index:9999;background:#fffaf0;color:#2b2118;display:flex;align-items:flex-start;justify-content:center;padding:12vh 16px;font:16px/1.5 system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow:auto}#hsGate .c{background:#fff;border:1px solid #e8dcc8;border-radius:14px;padding:20px;max-width:420px;width:100%}#hsGate h3{margin:0 0 8px}#hsGate label{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}#hsGate input{width:100%;min-height:44px;padding:8px 10px;font:inherit;font-size:16px;border:1px solid #e8dcc8;border-radius:10px;box-sizing:border-box}#hsGate button,#hsGate a.b{min-height:44px;padding:8px 14px;border:1px solid #e8dcc8;border-radius:10px;background:#fff;font:inherit;cursor:pointer;display:inline-block;color:#2b2118;text-decoration:none;box-sizing:border-box}#hsGate .p{background:#e8590c;border-color:#e8590c;color:#fff;font-weight:700}#hsGate .r{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;justify-content:center}#hsGate .n{color:#7a6a58;font-size:13px;margin:6px 0 0}#hsGate .e{color:#c53030;font-weight:700}</style>
+<style id="hsGateCss">.hsvg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}.hsvg svg{width:100%;height:100%}.preview-box .hsvg{position:absolute;inset:0}.hero-avatar .hsvg,.editor-badge .hsvg{background:linear-gradient(135deg,#2b3350,#0d1017)}
+#hsGate{position:fixed;inset:0;z-index:9999;background:#fffaf0;color:#2b2118;display:flex;align-items:flex-start;justify-content:center;padding:12vh 16px;font:16px/1.5 system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow:auto}#hsGate .c{background:#fff;border:1px solid #e8dcc8;border-radius:14px;padding:20px;max-width:420px;width:100%}#hsGate h3{margin:0 0 8px}#hsGate label{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}#hsGate input{width:100%;min-height:44px;padding:8px 10px;font:inherit;font-size:16px;border:1px solid #e8dcc8;border-radius:10px;box-sizing:border-box}#hsGate button,#hsGate a.b{min-height:44px;padding:8px 14px;border:1px solid #e8dcc8;border-radius:10px;background:#fff;font:inherit;cursor:pointer;display:inline-block;color:#2b2118;text-decoration:none;box-sizing:border-box}#hsGate .p{background:#e8590c;border-color:#e8590c;color:#fff;font-weight:700}#hsGate .r{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;justify-content:center}#hsGate .n{color:#7a6a58;font-size:13px;margin:6px 0 0}#hsGate .e{color:#c53030;font-weight:700}</style>
 </head>
 <body>
 <div class="app">
@@ -514,6 +515,7 @@
 
 <div class="toast" id="toast"></div>
 
+<script src="hero-art.js"></script>
 <div id="hsGate"><div class="c"><h3>🎨 角色編輯器</h3><p class="n" id="gMsg">驗證中…</p><div id="gBody"></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -738,6 +740,20 @@ window.HS_MAIN=function () {
     return "";
   }
 
+  let HSTY = {};
+  fetch("data/heroes.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : {}).then(j => {
+    HSTY = j && typeof j === "object" && !Array.isArray(j) ? j : {};
+    try { renderSidebar(); renderEditor(); } catch (e) {}
+  }).catch(() => {});
+  function svgIdOf(h) { const s = String((h.assets && h.assets.svg_id) || h.id || "").trim().toLowerCase(); return /^h\d{1,2}$/.test(s) ? s : ""; }
+  function heroSvgH(h) {
+    const id = svgIdOf(h); if (!id || !window.HX_ART) return "";
+    const ov = {}, p = String((h.theme && h.theme.primary) || ""), q = String((h.theme && h.theme.secondary) || "");
+    if (/^#[0-9a-f]{6}$/i.test(p)) ov.c1 = p;
+    if (/^#[0-9a-f]{6}$/i.test(q)) ov.c2 = q;
+    return `<div class="hsvg" aria-hidden="true">${window.HX_ART(HSTY, "l", "atk", 0, id, ov)}</div>`;
+  }
+
   function getFilteredHeroes() {
     const q = searchQuery.trim().toLowerCase();
     return data.heroes.filter(h => {
@@ -776,7 +792,7 @@ window.HS_MAIN=function () {
       return `
         <div class="hero-card ${h.id === selectedId ? "active" : ""}" data-id="${esc(h.id)}">
           <div class="hero-avatar" style="background:${avSrc ? "var(--panel-3)" : grad}">
-            ${avSrc ? `<img src="${esc(avSrc)}" alt="" onerror="this.remove()" />` : esc((h.name || "?").slice(0, 1))}
+            ${avSrc ? `<img src="${esc(avSrc)}" alt="" onerror="this.remove()" />` : (heroSvgH(h) || esc((h.name || "?").slice(0, 1)))}
           </div>
           <div class="hero-meta">
             <div class="hero-row-top">
@@ -822,7 +838,7 @@ window.HS_MAIN=function () {
         <div class="editor-header">
           <div class="editor-title-wrap">
             <div class="editor-badge" style="background:${avSrc || coverSrc ? "var(--panel-3)" : grad}">
-              ${(avSrc || coverSrc) ? `<img src="${esc(avSrc || coverSrc)}" alt="" />` : esc((h.name || "?").slice(0, 1))}
+              ${(avSrc || coverSrc) ? `<img src="${esc(avSrc || coverSrc)}" alt="" />` : (heroSvgH(h) || esc((h.name || "?").slice(0, 1)))}
             </div>
             <div>
               <h2 class="editor-title" id="hdrName">${esc(h.name)}</h2>
@@ -891,11 +907,11 @@ window.HS_MAIN=function () {
 
         <!-- 2. 美術素材與預覽 -->
         <section class="card">
-          <div class="card-title">2. 美術素材與預覽 <span class="card-hint">支援原本 SVG 代號 ＋ 未來立體封面／PNG／WebP 圖片路徑</span></div>
+          <div class="card-title">2. 美術素材與預覽 <span class="card-hint">沒填圖片路徑時，直接以 SVG 代號（例如 h0～h11）與主色／副色即時預覽；有填圖片路徑則優先顯示圖片</span></div>
           <div class="cover-layout">
             <div style="display:flex;flex-direction:column;gap:8px;align-items:center;">
               <div class="preview-box" id="coverPreview">
-                ${coverSrc ? `<img src="${esc(coverSrc)}" alt="cover" />` : `<div>角色庫立體封面預覽<br>(assets.cover)<br><br>建議 3:4 直式 WebP / PNG</div>`}
+                ${coverSrc ? `<img src="${esc(coverSrc)}" alt="cover" />` : (heroSvgH(h) || `<div>角色庫立體封面預覽<br>(assets.cover)<br><br>建議 3:4 直式 WebP / PNG</div>`)}
               </div>
               <label class="file-label">
                 選本機圖檔預覽封面
@@ -960,7 +976,7 @@ window.HS_MAIN=function () {
                       <span class="action-key">${a.key}</span>
                     </div>
                     <div class="action-thumb" id="thumb_${a.key}">
-                      ${src ? `<img src="${esc(src)}" alt="${a.key}" />` : `<span>尚無圖片</span>`}
+                      ${src ? `<img src="${esc(src)}" alt="${a.key}" />` : (heroSvgH(h) || `<span>尚無圖片</span>`)}
                     </div>
                     <input type="text" data-bind="assets.actions.${a.key}" placeholder="assets/heroes/${esc(h.id)}/${a.key}.webp" value="${esc(h.assets.actions[a.key])}" />
                     <label class="file-label">

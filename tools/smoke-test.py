@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""v2.11 煙霧測試：本機啟動靜態伺服器，用 Chromium 打開公開版與測試版，檢查主控台錯誤與關鍵資料。"""
+"""v2.12 煙霧測試：本機啟動靜態伺服器，用 Chromium 打開公開版與測試版，檢查主控台錯誤與關鍵資料。"""
 import subprocess, sys, time, json, threading, http.server, socketserver, functools, os
 from playwright.sync_api import sync_playwright
 
@@ -57,7 +57,7 @@ def main():
 
         page_test(H, "公開版", [
             ("標題", ev("document.title")),
-            ("版本 v2.11", ev("document.getElementById('buildTag').textContent==='v2.11'")),
+            ("版本 v2.12", ev("document.getElementById('buildTag').textContent==='v2.12'")),
             ("角色 12 位（含 h10/h11）", ev("Object.keys(HEROES).length===12&&HEROES.h10[0]==='時間大師'&&HEROES.h11[0]==='火焰老爺'")),
             ("heroes.json 載入", ev("HEROES.h0[2].includes('4 瓶')")),
             ("單字 6183（basic 2099＋exam 2042＋adv 2042）", ev("all().length===6183")),
@@ -76,6 +76,12 @@ def main():
             ("管理員未登入時不顯示後台入口", ev("!homeItems().some(x=>x[0]==='adminlink')&&isOwner===false")),
             ("公告橫幅（模擬 1 則）", ev("(()=>{ANNS=[{title:'測試公告',body:'內容'}];const h=annH();ANNS=[];return h.includes('測試公告')})()")),
             ("管理後台入口走 admin.html（非 go()）", ev("document.documentElement.innerHTML.includes(\"dataset.v==='adminlink'\")&&document.documentElement.innerHTML.includes(\"location.href=hxRel('admin.html')\")")),
+            ("共用角色 SVG（hero-art.js）h10 可繪製", ev("(()=>{const h=ART('l','atk',false,'h10');return typeof HX_ART==='function'&&h.includes('<svg')&&h.includes('#90cdf4')})()")),
+            ("主畫面有獨立排行榜入口", ev("homeItems().some(x=>x[0]==='world'&&x[2]==='排行榜')")),
+            ("排行榜頁可獨立開啟", ev("(()=>{const o={n:st.nick,d:st.tutDone};st.nick='我';st.tutDone=1;go('world');const h=document.getElementById('main').innerHTML;st.nick=o.n;st.tutDone=o.d;go('home');return h.includes('🏆 排行榜')&&h.includes('返回主畫面')})()")),
+            ("對戰紀錄最多 10 筆且預設收合", ev("(()=>{const o=st.btHist;st.btHist=Array.from({length:15},(_,i)=>({t:'2026-12-01T10:0'+i,r:'win',k:'機器人',n:'x'+i,hp:10}));const h=btHistH();st.btHist=o;return h.includes('最近 10 場')&&h.includes('查看最近對戰紀錄 (10)')&&!h.includes('vs x0 ')&&!h.includes('x11')})()")),
+            ("對戰開始前 3 秒倒數", ev("new Promise(r=>{btBot('easy');const a=BT.sa>Date.now()+2000&&!BT.q&&btCdH().includes('>3<');BT.sa=Date.now()-1;setTimeout(()=>{const b=BT&&BT.roomStarted&&!!BT.q&&btCdH()==='';btLeave();r(a&&b)},900)})")),
+            ("隨機配對等待畫面（不進對戰地）", ev("(()=>{MM={t0:Date.now(),sec:0};BT=btNew('X');BT.mm=true;const h=vBattle();BT=null;MM=null;return h.includes('正在找對手')&&h.includes('不等了，打機器人')&&!h.includes('arena')})()")),
             ("錯題結算 ✓／✗ 依作答", ev("(()=>{const o=qz;qz={qs:[{w:'ability',ok:true},{w:'absent',ok:false}]};const h=qzRecH();qz=o;return h.includes('>✓<')&&h.includes('>✗<')&&!h.includes('❌')})()")),
             ("作答記錄 q.ok", ev("(()=>{const o=qz;qz={mode:'wrong',qs:[{w:'ability',ans:0,opts:['x','y']}],i:0,picked:null,right:0,done:false,xp:0};pickQ(1);const r=qz.qs[0].ok===false;qz=o;return r})()")),
             ("單字覆寫：改中文／停用", ev("(()=>{const a=byW('ability').zh;WOV={ability:{w:'ability',zh:'能力ZZ'},absent:{w:'absent',disabled:true}};allC=null;const ok=byW('ability').zh==='能力ZZ'&&!byW('absent')&&all().length===6182;WOV=null;allC=null;return ok&&byW('ability').zh===a})()")),
@@ -98,6 +104,7 @@ def main():
             ("標題", lambda pg: pg.evaluate("document.title")),
             ("未登入顯示管理員登入閘門、不啟動編輯器", lambda pg: pg.evaluate("!!document.getElementById('gEm')&&!window.__hsOk&&document.getElementById('gBody').textContent.includes('管理員')")),
             ("編輯器主程式存在", lambda pg: pg.evaluate("typeof window.HS_MAIN==='function'")),
+            ("原有角色以 SVG 預覽（封面／動作／列表）", lambda pg: pg.evaluate("(()=>{document.getElementById('hsGate').style.display='none';window.HS_MAIN();return new Promise(r=>setTimeout(()=>r(document.querySelectorAll('#coverPreview svg').length>0&&document.querySelectorAll('.action-thumb svg').length===5&&document.querySelectorAll('#heroList svg').length>0),900))})()")),
         ])
         b.close()
     srv.shutdown()
