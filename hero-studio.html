@@ -473,6 +473,7 @@
       </label>
       <a class="btn" href="./admin.html">← 返回管理後台</a>
       <button class="btn btn-primary" id="btnCloudSave" title="把所有角色存到 Supabase">☁️ 存到雲端</button>
+      <button class="btn btn-primary" id="btnPublish" title="把角色即時上／下架正式版（寫入 Supabase hero_overrides，所有玩家重整後生效）">🚀 同步到正式版／下架</button>
       <button class="btn btn-primary" id="btnTestTop" title="以新分頁開啟獨立測試模式（只有管理員可測試）">🧪 獨立測試此角色</button>
       <button class="btn" id="btnCloudLoad" title="從 Supabase 讀回最新存檔">☁️ 從雲端載入</button>
       <button class="btn" id="btnExport">匯出 heroes.json</button>
@@ -520,6 +521,22 @@
   </div>
 </div>
 
+<div class="modal-backdrop" id="pubModal">
+  <div class="modal">
+    <h3>🚀 同步到正式版／下架</h3>
+    <div style="font-size:12px;color:var(--muted);">
+      這裡寫的是 Supabase <b>hero_overrides</b>（所有人可讀、僅管理員可寫）。玩家重整遊戲就會看到最新狀態，不用等程式碼部署。
+      「上架正式版」會把這隻角色的名稱、說明、價格、外型與技能一起同步；「下架」後正式版商店與對戰都不會出現。
+    </div>
+    <div id="pubList" style="max-height:46vh;overflow:auto;display:flex;flex-direction:column;gap:8px;"></div>
+    <div id="pubMsg" style="font-size:13px;min-height:18px;"></div>
+    <div class="modal-actions">
+      <button class="btn" id="pubReload">重新讀取</button>
+      <button class="btn btn-primary" id="pubClose">關閉</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script src="hero-art.js"></script>
@@ -541,7 +558,7 @@ async function send(){email=(G('gEm')||{value:email}).value.trim();if(!/^[^\s@]+
 async function verify(){const token=(G('gOtp')||{value:''}).value.replace(/\s/g,'');if(!token){msg='✗ 請輸入驗證碼';paint();return}
   busy=true;msg='';paint();try{const {error}=await sb.auth.verifyOtp({email,token,type:'email'});if(error)throw error;if(await isAdmin()){ok()}else{await sb.auth.signOut();msg='✗ 這個帳號沒有管理員權限'} }catch(e){msg='✗ '+(e.message||'登入失敗')}busy=false;paint()}
 async function isAdmin(){const {data:s}=await sb.auth.getSession();const u=s&&s.session&&s.session.user;if(!u)return false;const {data:r,error}=await sb.from('admins').select('user_id').eq('user_id',u.id).maybeSingle();return !error&&!!r}
-function ok(){window.__hsOk=true;window.HS_SB=sb;G('hsGate').style.display='none';window.HS_MAIN()}
+function ok(){window.__hsOk=true;window.HS_SB=sb;G('hsGate').style.display='none';if(window.HS_MAIN){window.HS_MAIN();return}/* 驗證太快結束時，主程式 script 可能還沒執行 */let n=0,iv=setInterval(()=>{if(window.HS_MAIN){clearInterval(iv);window.HS_MAIN()}else if(++n>60)clearInterval(iv)},50)}
 (async()=>{try{if(await isAdmin())ok();else paint()}catch(e){G('gMsg').textContent='載入失敗：'+(e.message||e)}})();
 })();
 </script>
@@ -660,7 +677,7 @@ window.HS_MAIN=function () {
           voice: { intro: "", win: "", lose: "" }
         },
         {
-          id: "h12", name: "劍術士", enabled: true, stage_only: true, rarity: "epic", price_diamonds: 220,
+          id: "h12", name: "劍術士", enabled: true, stage_only: false, rarity: "epic", price_diamonds: 220,
           desc: "穿酒紅禮服的玫瑰劍士，手拿金色護手細劍。覺醒：免疫控制（冰凍、封印、櫻花遮眼）。",
           tags: ["對戰", "攻擊型", "測試中"],
           theme: { primary: "#be123c", secondary: "#fde68a", hair: "#2b1a2f", cape: "#7f1d1d", em: "#fbbf24", acc: "rose" },
@@ -919,6 +936,68 @@ window.HS_MAIN=function () {
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     toast("已匯出遊戲用 heroes.json（" + data.heroes.length + " 隻），請放到 data/heroes.json 後推送");
   }
+  /* ===== 一鍵同步到正式版／下架（Supabase hero_overrides + admin_set_hero_override） ===== */
+  function pubMsg(t, bad) { const e = document.getElementById("pubMsg"); if (e) { e.textContent = t; e.style.color = bad ? "#ff8a80" : "#7ee2a8"; } }
+  function pubErr(e) {
+    const m = String((e && (e.message || e.code)) || e || "未知錯誤");
+    if (/does not exist|schema cache|PGRST202|404/i.test(m)) return "資料庫還沒建立 hero_overrides 或函式：請在 Supabase SQL Editor 執行 supabase-hero-overrides-v2.19.sql";
+    if (/JWT|session|401|42501|permission|row-level|管理員/i.test(m)) return "沒有寫入權限（請確認用管理員帳號登入）：" + m;
+    return m;
+  }
+  function gamePayload(h) {
+    const t = h.theme || {}, sx = {}, hx = v => /^#[0-9a-f]{6}$/i.test(String(v || ""));
+    if (hx(t.primary)) sx.c1 = t.primary; if (hx(t.secondary)) sx.c2 = t.secondary;
+    if (hx(t.hair)) sx.hair = t.hair; if (hx(t.cape)) sx.cape = t.cape; if (hx(t.em)) sx.em = t.em;
+    if (t.acc) sx.acc = t.acc;
+    if (t.long) sx.long = 1; if (t.skirt) sx.skirt = 1; if (t.nocape) sx.nocape = 1; if (t.tail) sx.tail = 1; if (t.bot) sx.bot = 1;
+    if (hx(t.sk0) && hx(t.sk1)) sx.sk = [t.sk0, t.sk1];
+    const out = { name: h.name, price: Number(h.price_diamonds) || 0, desc: h.desc || "", style: sx };
+    const sk = h.skill;
+    if (sk && typeof sk === "object" && sk.type && sk.type !== "none") out.skill = sk;
+    return out;
+  }
+  async function pubLoad() {
+    const box = document.getElementById("pubList"); if (!box) return;
+    const sb = window.HS_SB;
+    if (!sb) { box.innerHTML = '<div style="color:#ff8a80">雲端未連線（請重新登入）</div>'; return; }
+    box.textContent = "讀取中…";
+    const heroes = (data.heroes || []).filter(h => /^h\d{1,2}$/.test(h.id)).sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
+    const { data: rows, error } = await sb.from("hero_overrides").select("id,enabled,stage_only,updated_at");
+    const ov = {}; (rows || []).forEach(r => { ov[r.id] = r; });
+    if (error) pubMsg("讀取 hero_overrides 失敗：" + pubErr(error), 1);
+    box.innerHTML = heroes.map(h => {
+      const o = ov[h.id], live = o ? (o.enabled && !o.stage_only) : false;
+      return `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:8px">
+        <span><b>${esc(h.name)}</b> <span style="color:var(--muted);font-size:12px">${esc(h.id)}</span>
+        ${live ? '<span class="pill pill-on">正式版上架中</span>' : o ? '<span class="pill pill-off">已下架</span>' : '<span class="pill">未覆寫（依程式內建）</span>'}
+        ${h.stage_only ? '<span class="pill pill-stage">編輯器標記：測試版</span>' : ""}</span>
+        <span style="display:flex;gap:6px">
+          <button class="btn btn-primary" data-pub="${esc(h.id)}" data-on="1"${live ? " disabled" : ""}>🚀 上架正式版</button>
+          <button class="btn" data-pub="${esc(h.id)}" data-on="0"${live ? "" : " disabled"}>🚧 下架</button>
+        </span></div>`;
+    }).join("") || '<div style="color:var(--muted)">編輯器裡沒有 h 開頭的角色</div>';
+    box.querySelectorAll("[data-pub]").forEach(b => b.addEventListener("click", () => pubSet(b.dataset.pub, b.dataset.on === "1")));
+  }
+  async function pubSet(id, on) {
+    const h = (data.heroes || []).find(x => x.id === id); if (!h) return;
+    if (on && !confirm(`確定讓「${h.name}」在正式版上架？所有玩家重整後就能使用。`)) return;
+    if (!on && !confirm(`確定下架「${h.name}」？下架後正式版商店與對戰都不會出現。`)) return;
+    const sb = window.HS_SB; if (!sb) { pubMsg("雲端未連線", 1); return; }
+    pubMsg(on ? "上架中…" : "下架中…", 0);
+    try {
+      const args = on ? { p_id: id, p_enabled: true, p_stage_only: false, p_data: gamePayload(h) } : { p_id: id, p_enabled: false, p_stage_only: true, p_data: null };
+      const { data: row, error } = await sb.rpc("admin_set_hero_override", args);
+      if (error) throw error;
+      if (!row || !row.id) throw new Error("資料庫沒有寫入任何資料（可能沒有管理員權限）");
+      h.stage_only = !(row.enabled && !row.stage_only);
+      pubMsg(`✓ 已${row.enabled ? "上架" : "下架"}「${h.name}」→ 所有玩家重整後生效`, 0);
+      renderSidebar(); pubLoad();
+    } catch (e) { pubMsg("✗ 操作失敗：" + pubErr(e), 1); }
+  }
+  document.getElementById("btnPublish").addEventListener("click", () => { document.getElementById("pubModal").classList.add("open"); pubLoad(); });
+  document.getElementById("pubClose").addEventListener("click", () => document.getElementById("pubModal").classList.remove("open"));
+  document.getElementById("pubReload").addEventListener("click", pubLoad);
+
   document.getElementById("btnCloudSave").addEventListener("click", () => cloudSave(false));
   document.getElementById("btnCloudLoad").addEventListener("click", () => cloudLoad(false));
   document.getElementById("btnExportGame").addEventListener("click", exportGame);

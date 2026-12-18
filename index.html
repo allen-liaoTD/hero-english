@@ -297,7 +297,8 @@ body.homev .home .tip{position:absolute;left:0;right:0;bottom:0;padding:8px 12px
 @keyframes shotR{from{left:22%;opacity:1}to{left:72%;opacity:.9}}@keyframes shotL{from{left:72%;opacity:1}to{left:22%;opacity:.9}}
 .ft .potI{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#2ecc40;color:#fff;font-weight:900;font-size:20px;line-height:1;box-shadow:0 0 0 2px #fff}.opt.elim{opacity:.28;background:#2d3748;color:#a0aec0;text-decoration:line-through}.qw.cov{font-size:22px;font-weight:800;text-align:center;margin:4px 0;padding:6px;border-radius:12px;background:#ffe4ef;color:#d53f8c}.hellq{font-size:14px;background:#2d3748;color:#fc8181;border-radius:8px;padding:2px 8px;vertical-align:middle}.bst{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0}.bst span{background:#edf2f7;border-radius:999px;padding:3px 10px;font-size:14px;font-weight:700}.fig.frz{position:relative;filter:hue-rotate(170deg) saturate(.5) brightness(1.25) drop-shadow(0 0 8px #90cdf4)}.icec{position:absolute;right:4%;top:2%;font-size:34px;animation:plusUp 1.2s ease-in-out infinite alternate}
 .plus{position:absolute;left:50%;top:20%;transform:translateX(-50%);font-size:46px;font-weight:900;color:#2ecc40;text-shadow:0 0 6px #fff,0 2px 4px rgba(0,0,0,.35);animation:plusUp 1s ease-out forwards;pointer-events:none;z-index:3}
-@keyframes plusUp{from{opacity:1;transform:translate(-50%,10px) scale(.7)}to{opacity:0;transform:translate(-50%,-40px) scale(1.2)}}
+@keyframes plusUp{from{opacity:1;transform:translate(-50%,10px) scale(.7)}to{opacity:0;transform:translate(-50%,-40px) scale(1.2)}}/* v2.19 傷害飄字 */
+.ft .fig .dnum{position:absolute;z-index:5;left:50%;top:30%;transform:translateX(-50%);font-size:34px;font-weight:900;color:#ff3b30;-webkit-text-stroke:2px #fff;text-shadow:0 0 10px rgba(255,59,48,.75),0 2px 4px rgba(0,0,0,.35);pointer-events:none;white-space:nowrap;animation:dnumUp 1s ease-out forwards}@keyframes dnumUp{0%{opacity:0;transform:translate(-50%,6px) scale(.6)}20%{opacity:1;transform:translate(-50%,0) scale(1.15)}100%{opacity:0;transform:translate(-50%,-46px) scale(1)}}@media (prefers-reduced-motion:reduce){.ft .fig .dnum{animation-duration:.01s}}
 .ft .fn{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:13px}.arena{min-height:0;padding-top:6px}
 @media (prefers-reduced-motion:reduce){.ft.lunge .fig,.arena .shot,.ft .plus{animation-duration:.01s}}
 #buildTag{position:fixed;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:90;padding:2px 7px;border-radius:999px;background:rgba(42,26,16,.68);color:#fff;font:11px/1.4 system-ui,sans-serif;pointer-events:none}
@@ -349,7 +350,7 @@ html.testmode header::after{content:'🧪';margin-left:6px}
   </nav>
 </header>
 <main id="main"></main>
-<div class="toast" id="toast"></div><div id="pops" aria-live="polite"></div><div id="tutHole" hidden></div><div id="tut" role="dialog" aria-modal="false" aria-labelledby="tutT" hidden></div><span id="buildTag" title="頁面版本">v2.18</span>
+<div class="toast" id="toast"></div><div id="pops" aria-live="polite"></div><div id="tutHole" hidden></div><div id="tut" role="dialog" aria-modal="false" aria-labelledby="tutT" hidden></div><span id="buildTag" title="頁面版本">v2.19</span>
 <script src="hero-art.js"></script>
 <script>
 {
@@ -732,7 +733,7 @@ const all=()=>{const lv=(st.lvOv?JSON.stringify(st.lvOv):'')+(st.zhOv?JSON.strin
     /* 同一個字出現第二次（作者的正式修改）：蓋過中文、難度，位置不變 */
     if(seen.has(k)){const i=seen.get(k),o=out[i];out[i]={...o,zh:x0.zh||o.zh,lv:x0.lv!=null?x0.lv:o.lv,pos:x0.pos||o.pos,ex:o.ex||x0.ex,exz:o.exz||x0.exz};continue}seen.set(k,out.length);out.push(x0)}
   for(let i=0;i<out.length;i++){const x=out[i],w=x.w;if(Z[w]!=null||Lo[w]!=null||SQ.has(w)){out[i]={...x,zh:Z[w]!=null?Z[w]:x.zh,lv:Lo[w]!=null?Lo[w]:x.lv,ed:SQ.has(w)?(Z[w]==null&&Lo[w]==null?2:1):0}}}
-  if(WOV){for(let i=out.length-1;i>=0;i--){const o=WOV[String(out[i].w).toLowerCase()];if(!o)continue;if(o.disabled){out.splice(i,1);continue}const y=out[i];out[i]={...y,pos:o.pos||y.pos,zh:o.zh||y.zh,ex:o.ex||y.ex,exz:o.exz||y.exz,tags:Array.isArray(o.tags)&&o.tags.length?o.tags:y.tags}}
+  if(WOV){for(let i=out.length-1;i>=0;i--){const o=WOV[String(out[i].w).toLowerCase()];if(!o)continue;if(o.disabled){out.splice(i,1);continue}const y=out[i],dw=o.w_display!=null?String(o.w_display).trim():'';out[i]={...y,w:dw||y.w,pos:o.pos||y.pos,zh:o.zh||y.zh,ex:o.ex||y.ex,exz:o.exz||y.exz,tags:Array.isArray(o.tags)&&o.tags.length?o.tags:y.tags}}
   }
   allC=out;allK=[POOL,POOL.length,cu,cu.length,lv,st];return out.slice()};
 const byW=w=>all().find(x=>x.w===w);
@@ -1008,6 +1009,16 @@ const HEROES=(()=>{const x=hxData('heroes.json');if(!x||typeof x!=='object')retu
     o[k]=[String(v.name).slice(0,12),Math.max(0,Number(v.price)||0),String(v.desc||(d?d[2]:'')),{...(d?d[3]:{}),...(v.style&&typeof v.style==='object'?v.style:{})}]}
   return o})();
 const heroOK=k=>HEROES[k]?k:'h0';
+/* v2.19：正式版技能預設。以前 hSkill() 只在測試草稿（TEST&&HKSK）才有值，所以 h12 劍術士在正式版沒有 combo_awaken 技能；現在正式版預設也在這裡，並可由 Supabase hero_overrides.data.skill 即時覆寫 */
+const HERO_SKILL_DEF={h12:{type:'combo_awaken',value:2,max_atk:16,awaken_combo:4,wrong_self_stun_sec:5}};
+let HERO_SKILL={...HERO_SKILL_DEF};const HERO_OV={};
+function applyHeroOverrides(rows){if(!Array.isArray(rows))return;let ch=0,seen=[];for(const r of rows){const id=String((r&&r.id)||'');if(!/^h\d{1,2}$/.test(id))continue;const d=(r.data&&typeof r.data==='object')?r.data:{};seen.push(id);HERO_OV[id]={enabled:r.enabled!==false&&r.stage_only!==true,stage_only:!!r.stage_only};
+    if(HERO_OV[id].enabled){const base=HEROES[id]||HEROES_DEF[id];if(base){const sx=(d.style&&typeof d.style==='object')?d.style:null;HEROES[id]=[String(d.name||base[0]).slice(0,12),d.price!=null?Math.max(0,Number(d.price)||0):base[1],String(d.desc||base[2]),{...(sx?base[3]:base[3]),...(sx||{})}];ch=1}}
+    else if(HEROES[id]&&id!=='h0'){delete HEROES[id];ch=1}
+    if(d.skill&&typeof d.skill==='object'){HERO_SKILL[id]=Object.assign({},d.skill);ch=1}else if(d.skill===null){delete HERO_SKILL[id];ch=1}}
+  for(const id of Object.keys(HERO_SKILL)){if(/^h\d{1,2}$/.test(id)&&!seen.includes(id)&&HERO_OV[id]&&!HERO_OV[id].enabled)delete HERO_SKILL[id]}
+  if(ch){if(!HEROES[st.eq.h]){st.eq.h='h0';try{save()}catch(e){}}allC=null;try{header()}catch(e){}try{render()}catch(e){}}}
+async function heroOverridesLoad(){if(!cloudClient)return;try{const {data,error}=await cloudClient.from('hero_overrides').select('id,enabled,stage_only,data');if(error||!Array.isArray(data))return;applyHeroOverrides(data)}catch(e){}}
 function homeItems(){const n=id=>{const e=$(id);return e&&!e.hidden?e.textContent:''},q=quests(),qd=q.filter(x=>!x.done).length;
   const L=[['today','📋','今日任務',qd?String(qd):'',!qd],['battle','⚔️','對戰'],['learn','🃏','背單字',n('dueN')],['quiz','🎯','測驗關卡'],['wrong','📕','錯題本',n('wN')],['list','📚','單字本'],
     ['shop','🛒','商店'],['friends','🤝','好友'],['world','🏆','排行榜'],['me','👤','我的資料'],['report','💬','回報建議',n('mN')]];if(STAGE)L.push(['jpsync','🔄','日語同步']);
@@ -1181,8 +1192,8 @@ function vAdd(){return `<h2>➕ 新增單字</h2><p class="note" style="margin:0
 /* 單字本：全部的字；每個字都能改中文和難度（存在自己的進度裡，並送給作者審核，作者同意後變成正式版） */
 let editW='';
 const myEdit=w=>(st.sugQ||[]).find(x=>x.w===w);
-function editH(x){return `<form class="edf" data-edf="${esc(x.w)}" style="margin-top:8px;display:grid;gap:8px;grid-template-columns:minmax(0,1fr) 7em"><input id="ed_z" maxlength="40" value="${esc(x.zh)}" aria-label="中文解釋" placeholder="中文解釋，兩個意思用「；」隔開"><select id="ed_l" aria-label="難度">${LV.map((n,i)=>`<option value="${i}"${lvOf(x)===i?' selected':''}>${n}</option>`).join('')}</select>
-  <div class="row" style="grid-column:1/-1"><button type="submit" class="pri">儲存</button><button type="button" id="edX">取消</button><span class="note">${STAGE&&isOwner?'你是作者：儲存後直接變成正式版。':'儲存後你自己的單字本馬上改好，同時送給作者審核，作者同意後所有同學都會看到。'}</span></div></form>`}
+function editH(x){return `<form class="edf" data-edf="${esc(x.w)}" style="margin-top:8px;display:grid;gap:8px;grid-template-columns:minmax(0,1fr) 7em">${isOwner?`<input id="ed_w" maxlength="60" value="${esc(x.w)}" aria-label="英文單字" placeholder="英文單字（可改拼字或大小寫，例如 Internet）" autocomplete="off" autocapitalize="off" spellcheck="false" style="grid-column:1/-1;font-weight:700">`:''}<input id="ed_z" maxlength="40" value="${esc(x.zh)}" aria-label="中文解釋" placeholder="中文解釋，兩個意思用「；」隔開"><select id="ed_l" aria-label="難度">${LV.map((n,i)=>`<option value="${i}"${lvOf(x)===i?' selected':''}>${n}</option>`).join('')}</select>
+  <div class="row" style="grid-column:1/-1"><button type="submit" class="pri">儲存</button><button type="button" id="edX">取消</button><span class="note">${STAGE&&isOwner?'你是作者：儲存後直接變成正式版。':isOwner?'你是作者：英文、中文、難度會直接寫入 Supabase 正式覆寫（word_overrides），失敗會顯示真正原因。':'儲存後你自己的單字本馬上改好，同時送給作者審核，作者同意後所有同學都會看到。'}</span></div></form>`}
 let listN=120;
 function vList(){const q=listQ.trim().toLowerCase(),A=(listF==='daily'?all().slice().sort((a,b)=>String(b.src||'').localeCompare(String(a.src||''))):all()).filter(x=>inTarget(x)&& (listD==='all'||String(lvOf(x))===listD)&&(listF==='all'||String(stOf(x.w))===listF||(listF==='own'&&x.own)||(listF==='mine'&&x.ed)||(listF==='daily'&&x.src)||(listF==='wrong'&&st.wrong[x.w])||(listF==='exam'&&exCount(x.w)>0))&&(!q||(x.w+' '+x.zh).toLowerCase().includes(q)));
   const f=(k,l)=>`<button type="button" data-lf="${k}"${listF===k?' class="on"':''}>${l}</button>`;
@@ -1195,11 +1206,26 @@ function vList(){const q=listQ.trim().toLowerCase(),A=(listF==='daily'?all().sli
   <div class="list">${A.slice(0,listN).map(x=>{const s=stOf(x.w);return `<div class="it"><div class="row" style="justify-content:space-between"><span><span class="t">${esc(x.w)}</span> <span class="note">${esc(x.pos)}</span> ${esc(x.zh)}</span><span class="row">${exTag(x)}${dlH(x,1)}<span class="pill s${s}">${STN[s]}</span>${st.wrong[x.w]?'<span class="pill s0">錯題</span>':''}<button type="button" data-edw="${esc(x.w)}">✏️ 修改</button>${x.ed?`<span class="pill exm" title="你改過這個字">${x.ed===2?'已採用':'我改的・待審'}</span>`:''}${x.own?`<button type="button" data-del="${esc(x.w)}"${arm==='d:'+x.w?' class="arm"':''}>${arm==='d:'+x.w?'確定刪除':'刪除'}</button>`:''}</span></div>${(()=>{const e=exOf(x);return `<div class="exl"><div class="row" style="gap:6px;margin:2px 0">${sayBtns(x.w,'發音')}</div>${e?(exOpen.has(x.w)?`<div class="en">${esc(e[0])}</div>${e[1]?`<div class="exz">${esc(e[1])}</div>`:''}<div class="row" style="gap:6px;margin-top:2px">${sayBtns(e[0],'例句')}${exBtn(x.w,true)}</div>`:`<div class="row" style="gap:6px;margin-top:2px">${exBtn(x.w,false)}</div>`):''}</div>`})()}${editW===x.w?editH(x):''}</div>`}).join('')}</div>
   ${A.length>listN?`<button type="button" data-lmore="1" style="width:100%;min-height:48px">顯示更多（還有 ${A.length-listN} 個）</button>`:A.length>120?'<p class="note">已顯示全部。</p>':''}`}
 /* 存修改：作者（測試版）直接改正式版；同學存在自己的進度，並排進「同學加的」等作者審核 */
-function saveEdit(w,zh,lv){const x=byW(w);if(!x)return;zh=String(zh||'').trim().slice(0,40);if(!zh){toast('中文不能空白');return}
-  if(isOwner&&cloudClient&&cloudSession&&!STAGE){ /* 作者：直接寫入 word_overrides，所有玩家重新載入即同步 */
-    const o=WOV&&WOV[w.toLowerCase()],row={...o,w,pos:(o&&o.pos)||null,zh,ex:(o&&o.ex)||null,exz:(o&&o.exz)||null,tags:(o&&o.tags)||null,disabled:!!(o&&o.disabled),updated_at:new Date().toISOString()};
-    st.lvOv={...(st.lvOv||{}),[w]:lv};save();editW='';render();toast(`已同步 ${w}（所有玩家重新載入後套用）`);
-    cloudClient.from('word_overrides').upsert(row,{onConflict:'w'}).then(({error})=>{if(error){toast('同步失敗：'+error.message);return}WOV={...(WOV||{}),[w.toLowerCase()]:row};allC=null;render()},()=>{});
+/* v2.19：單字覆寫寫入。以前作者改單字是「先 toast 成功、後才送 upsert」，而且沒有檢查寫回的資料列；
+   PostgREST 在 RLS 擋下 UPDATE 時是「靜默 0 列」（不報錯），所以畫面提示成功但資料完全沒變。
+   現在改用 admin_save_word_override（SECURITY DEFINER，函式內檢查 is_admin），並拿回傳的資料列確認內容真的寫進去了。 */
+const woErrMsg=e=>{const m=String((e&&(e.message||e.error_description||e.code))||e||'未知錯誤');return /does not exist|schema cache|PGRST202|404|function/i.test(m)?'資料庫還沒建立新函式，請在 Supabase SQL Editor 執行 supabase-hero-overrides-v2.19.sql':/w_display/.test(m)?'word_overrides 缺 w_display 欄位，請執行 supabase-hero-overrides-v2.19.sql':/JWT|session|401|42501|permission|row-level|管理員/i.test(m)?('沒有寫入權限（請確認已用管理員帳號登入）：'+m):m};
+function applyWov(row){if(!row||!row.w)return;WOV={...(WOV||{}),[String(row.w).toLowerCase()]:row};allC=null;}
+async function woSaveRpc(p){if(!cloudClient)throw new Error('雲端未連線，請檢查網路');
+  const r=await cloudClient.rpc('admin_save_word_override',{p});
+  if(!r.error&&r.data&&typeof r.data==='object'&&r.data.w){return r.data}
+  const m=String((r.error&&(r.error.message||r.error.code))||'');
+  if(/does not exist|schema cache|PGRST202|404/i.test(m)){ /* 新 SQL 還沒執行：退回直接寫入，但仍要驗證回傳資料列 */
+    const {data,error}=await cloudClient.from('word_overrides').upsert(p,{onConflict:'w'}).select('*').maybeSingle();
+    if(error)throw error;if(!data||!data.w)throw new Error('資料庫沒有寫入任何資料（可能沒有管理員權限或登入已過期）');return data}
+  throw (r.error||new Error('寫入失敗'));}
+function saveEdit(w,zh,lv,disp){const x=byW(w);if(!x)return;zh=String(zh||'').trim().slice(0,40);if(!zh){toast('中文不能空白');return}
+  if(isOwner&&!STAGE){ /* 作者：直接寫入 Supabase word_overrides，所有玩家重新載入即同步 */
+    if(!cloudClient||!cloudSession){toast('請先用管理員帳號登入，再修改正式單字');return}
+    const key=String(w).toLowerCase(),o=(WOV&&WOV[key])||{},dw=disp==null?w:String(disp).trim().slice(0,60)||w;
+    if(!/^[A-Za-z][A-Za-z'’.\- ]*$/.test(dw)){toast('英文單字只能有英文字母、空格、- 和 .');return}
+    const row={w:key,pos:o.pos||null,zh,ex:o.ex||null,exz:o.exz||null,tags:Array.isArray(o.tags)?o.tags:null,disabled:!!o.disabled,w_display:dw===w?null:dw};
+    (async()=>{try{const saved=await woSaveRpc(row);applyWov(saved);st.lvOv={...(st.lvOv||{}),[w]:lv};save();editW='';allC=null;render();toast(`✓ 已同步「${saved.w_display||saved.w}」（所有玩家重整後套用）`)}catch(e){toast('同步失敗：'+woErrMsg(e))}})();
     return}
   if(STAGE&&isOwner){officialEdit(w,x.pos,zh,lv,x.ex||'',x.exz||'');editW='';render();toast(`已改好 ${w}（正式版，下一次同步後同學也會看到）`);return}
   st.zhOv={...(st.zhOv||{}),[w]:zh};st.lvOv={...(st.lvOv||{}),[w]:lv};
@@ -1211,7 +1237,7 @@ function officialEdit(w,pos,zh,lv,ex,exz){const C=(st.custom||[]).slice(),i=C.fi
   if(i>=0){const c=C[i].slice();c[2]=zh;c[3]=lv;C[i]=c}else C.push([w,pos||'',zh,lv,...(ex?[ex,exz||'']:[])]);st.custom=C;
   if(st.zhOv&&st.zhOv[w]!=null){const o={...st.zhOv};delete o[w];st.zhOv=o}if(st.lvOv&&st.lvOv[w]!=null){const o={...st.lvOv};delete o[w];st.lvOv=o}save()}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-edw],#edX');if(!b)return;editW=b.id==='edX'?'':(editW===b.dataset.edw?'':b.dataset.edw);render();if(editW)setTimeout(()=>{const i=$('ed_z');i&&i.focus()},0)});
-document.addEventListener('submit',e=>{const f=e.target;if(!f.dataset||f.dataset.edf==null)return;e.preventDefault();saveEdit(f.dataset.edf,($('ed_z')||{}).value,+(($('ed_l')||{}).value||1))});
+document.addEventListener('submit',e=>{const f=e.target;if(!f.dataset||f.dataset.edf==null)return;e.preventDefault();saveEdit(f.dataset.edf,($('ed_z')||{}).value,+(($('ed_l')||{}).value||1),$('ed_w')?$('ed_w').value:null)});
 /* ---------- 每日學習提醒：加到手機行事曆（Google 日曆連結，或下載 .ics 給 iPhone／其他行事曆），時間到手機就會跳通知 ---------- */
 const APP_URL='https://claude.ai/artifact/9bD6UxcUue3vGxYpAEutCS';
 const remT=()=>/^\d\d:\d\d$/.test(st.remT||'')?st.remT:'21:00';
@@ -2032,7 +2058,7 @@ async function cloudInit(){if(cloudStarted)return;cloudStarted=true;cloudLoading
     if(!window.supabase||!window.supabase.createClient){const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.crossOrigin='anonymous';await new Promise((resolve,reject)=>{s.onload=resolve;s.onerror=()=>reject(new Error('登入程式載入失敗，請檢查網路後重試。'));document.head.appendChild(s)})}
     if(!window.supabase||!window.supabase.createClient)throw new Error('登入程式無法啟動。');
     cloudClient=window.supabase.createClient(CLOUD_URL,CLOUD_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-    socialLoad();
+    socialLoad();heroOverridesLoad();
     cloudClient.auth.onAuthStateChange((_event,session)=>cloudSetSession(session));const {data,error}=await cloudClient.auth.getSession();if(error)throw error;cloudLoading=false;cloudSetSession(data.session);if(!data.session)cloudRender();if(view==='world'||view==='friends'&&lbMode==='world'){lbWatch();render()}
   }catch(e){cloudLoading=false;cloudError=e.message||'雲端登入初始化失敗。';cloudRender()}}
 document.addEventListener('submit',e=>{if(e.target&&e.target.id==='cloudSendForm'){e.preventDefault();cloudSendCode()}else if(e.target&&e.target.id==='cloudVerifyForm'){e.preventDefault();cloudVerifyCode()}});
@@ -2070,8 +2096,8 @@ const KREV=20,KINV=3000,KRVW=10000,BMAX=100,BATK=10,BMISS=5,BHEAL=15,BDEF=.6,BHN
 /* 🧪 測試模式：讀取角色編輯器草稿中的 skill／desc（只影響 ?stage=1 且載入的草稿角色；正式角色不受影響） */
 let HKSK=null;const SKMAP={burn:'h11',rewind:'h10',silence:'h3',easy_swap:'h7',shield:'h1',heal:'h0'};
 function PH(h){if(!TEST||!HKSK||!Object.prototype.hasOwnProperty.call(HKSK,h))return h;return SKMAP[String(((HKSK[h]||{}).type)||'')]||h}
-function PSV(h,k,def){const s=TEST&&HKSK&&HKSK[h];const v=s?Number(s[k]):NaN;return Number.isFinite(v)&&v>0?v:def}
-function hSkill(h){return TEST&&HKSK&&HKSK[h]&&typeof HKSK[h]==='object'?HKSK[h]:null}
+function PSV(h,k,def){const s=hSkill(h);const v=s?Number(s[k]):NaN;return Number.isFinite(v)&&v>0?v:def}
+function hSkill(h){if(TEST&&HKSK&&Object.prototype.hasOwnProperty.call(HKSK,h)){const q=HKSK[h];return q&&typeof q==='object'?q:null}const q=HERO_SKILL[h];return q&&typeof q==='object'?q:null}
 function hType(h){const q=hSkill(h);return q&&q.type||''}
 function undyingOn(h){return hType(h)==='undying_extend'||(!TEST&&h==='h9')}
 function comboAwake(S,h){return hType(h)==='combo_awaken'&&!!(S&&S.awaken)}
@@ -2158,17 +2184,17 @@ function botAct(){if(!BT||!BT.bot||BT.over||!BT.q)return;const o=BT.opp,oh=oppH(
   else{const acc=E.hell?.4:E.elim||E.easy?.95:BOTACC;E.hell=0;E.elim=0;E.easy=0;const ok=Math.random()<acc;
     if(ok){o.combo=(o.combo||0)+1;comboCheck(o,oh);let d=Math.round((comboDmg(o,oh)||BATK)*atkMul(o,oh)*(BT.hp<=BLOW?BDEF:1)),exe=false;if(oh==='h9'&&o.ls>now){o.hp=Math.min(hmx(oh),o.hp+5);BT.log.unshift(`🧜‍♀️ ${o.n} 免死中答對，回 5 血`);btFx('heal','opp')}
       if(oh==='h8'&&!(BT.ls>now)){const left=BT.hp-d;if(left>0&&left<=hmx(myH())*BEXE){d+=left;exe=true}}
-      const [d2,msg]=defend(BT,myH(),d);btFx('atk','opp');
+      const [d2,msg]=defend(BT,myH(),d);btFx('atk','opp',d2);
       if(d2>0){hurt(BT,myH(),d2,'me');BT.log.unshift(exe?`👑 ${o.n} 斬殺！你的血量低於 10%，直接被擊倒`:`💥 ${o.n} 打中你 −${d2}`);if(exe)btExe('opp')}else BT.log.unshift(msg)}
-    else{o.combo=0;hurt(o,oh,BMISS,'opp');BT.log.unshift(`😵 ${o.n} 答錯，自己 −${BMISS}`)}}
-  const E2=o.ef||{};if(!drank&&E2.burn>0&&o.hp>0&&BT.hp>0){E2.burn--;if(oh==='h4'&&o.nimm>0){o.nimm=0;BT.log.unshift(`🥷 ${o.n} 用忍術擋下了灼燒`)}else if(hurt(o,oh,Number(E2.burnV)||BURN,'opp'))BT.log.unshift(`🔥 ${o.n} 被灼燒 −${BURN}（還剩 ${E2.burn} 次）`)}
+    else{o.combo=0;hurt(o,oh,BMISS,'opp');btFloat('opp',BMISS);BT.log.unshift(`😵 ${o.n} 答錯，自己 −${BMISS}`)}}
+  const E2=o.ef||{};if(!drank&&E2.burn>0&&o.hp>0&&BT.hp>0){E2.burn--;if(oh==='h4'&&o.nimm>0){o.nimm=0;BT.log.unshift(`🥷 ${o.n} 用忍術擋下了灼燒`)}else if(hurt(o,oh,Number(E2.burnV)||BURN,'opp')){btFloat('opp',Number(E2.burnV)||BURN);BT.log.unshift(`🔥 ${o.n} 被灼燒 −${BURN}（還剩 ${E2.burn} 次）`)}}
   o.mode=o.hp<=BLOW?'def':'atk';
   BT.log=BT.log.slice(0,6);if(BT.hp<=0)btEnd('lose');else if(o.hp<=0)btEnd('win');if(view==='battle')render()}
 function btSend(){if(!BT||!BT.r||!BT.r.ch||!BT.connected)return;const game=BT;btAuto();const qk=game.q&&game.q.w?mmHash(String(game.q.w).toLowerCase()):'',state={sa:game.sa||0,v:1,ready:true,role:game.role||'',roomStarted:!!game.roomStarted,qk,question:game.q?{w:game.q.w,pos:game.q.pos}:null,diff:(game.diff??(game.diff=rng()[1])),n:nick(),f:st.eq.f,h:heroOK(st.eq.h),b:BGS[st.eq.b]?st.eq.b:'b0',lv:level(st.xp),hp:game.hp,mx:hmx(myH()),mode:game.mode,dmg:game.dmg,freezeUntil:game.ef.freezeUntil||0,awaken:!!game.awaken,combo:game.combo||0,stunUntil:game.stunUntil||0,ex:game.exn||0,ls:game.ls>Date.now()?1:0,fz:game.ef&&game.ef.frz?1:0,fx:game.fxo||[],over:game.over,rs:game.resend||0};const payload={v:1,role:game.role,cid:game.cid,state},signature=JSON.stringify(payload);if(signature===game.sent&&!game.force)return;game.force=0;game.sent=signature;game.r.ch.send({type:'broadcast',event:'state',payload}).catch(()=>{})}
 function btPeers(L){if(!BT)return;const peers=(Array.isArray(L)?L:[]).filter(p=>!pYou(p)).map(p=>{const s=pState(p)||p;return s&&{...s,peerUid:p.peerUid||s.peerUid}}).filter(s=>s&&s.v===1&&typeof s.dmg==='number').sort((a,b)=>String(a.peerUid||'').localeCompare(String(b.peerUid||''))),o=peers[0]||null;
   if(o){if(MM)mmStop();BT.peerSeen=true;BT.peerDisconnected=false;
     const on=String(o.n||'對手').slice(0,12),d=Math.max(0,Math.min(1000,o.dmg))-BT.seen,exe=(+o.ex||0)>(BT.exSeen||0);BT.exSeen=Math.max(BT.exSeen||0,+o.ex||0);
-    if(d>0&&!BT.over){const [d2,msg]=defend(BT,myH(),d);btFx('atk','opp');if(d2>0){hurt(BT,myH(),d2,'me');BT.log.unshift(exe?`👑 ${on} 斬殺！你被直接擊倒`:`💥 ${on} 打中你 −${d2}`);if(exe)btExe('opp')}else BT.log.unshift(msg)}BT.seen=Math.max(BT.seen,Math.min(1000,o.dmg));
+    if(d>0&&!BT.over){const [d2,msg]=defend(BT,myH(),d);btFx('atk','opp',d2);if(d2>0){hurt(BT,myH(),d2,'me');BT.log.unshift(exe?`👑 ${on} 斬殺！你被直接擊倒`:`💥 ${on} 打中你 −${d2}`);if(exe)btExe('opp')}else BT.log.unshift(msg)}BT.seen=Math.max(BT.seen,Math.min(1000,o.dmg));
     const hk=HEROES[o.h]&&o.h!=='h0'?o.h:'',mx=hmx(hk||'h0'),prev=BT.opp;BT.opp={b:BGS[o.b]?o.b:'',n:on,f:FR[o.f]?o.f:'fr0',h:hk,lv:Math.max(1,Math.min(999,+o.lv||1)),diff:Math.max(0,Math.min(4,Number(o.diff)||0)),qk:String(o.qk||''),hp:Math.max(0,Math.min(mx,+o.hp||0)),mode:o.mode==='def'?'def':'atk',fz:o.fz?1:0,ls:o.ls?(prev&&prev.ls>Date.now()?prev.ls:Date.now()+BLS):0,freezeUntil:o.freezeUntil||0,awaken:!!o.awaken,combo:o.combo||0,stunUntil:o.stunUntil||0,ef:{...(prev&&prev.ef||{}),frz:!!o.fz}};if(prev&&BT.opp.hp>prev.hp&&!BT.over)btFx('heal','opp');BT.started=!!o.ready;
     if(!BT.sa)BT.sa=Math.max(Date.now()+3000,+o.sa||0);if(o.ready&&!BT.roomStarted&&Date.now()>=BT.sa){BT.roomStarted=true;BT.qid=1;btNextQ()}
     if(BT.role==='guest'&&!BT.picked&&BT.q&&BT.opp.qk&&mmHash(String(BT.q.w).toLowerCase())===BT.opp.qk){BT.qid=(BT.qid||0)+1;btNextQ()}
@@ -2188,10 +2214,10 @@ function btPick(i){if(!BT||!BT.q||BT.picked!=null||BT.over||!BT.opp||BT.peerDisc
   if(BT.ef.freezeUntil>Date.now()){BT.log.unshift(`❄️ 你仍被冰凍，還剩 ${Math.ceil((BT.ef.freezeUntil-Date.now())/1000)} 秒`);BT.picked=null;return}if(BT.ef.frz){BT.ef.frz=0;BT.log.unshift(`❄️ 你被冰凍了，這題${ok?'答對也':''}不算`)}
   else if(ok){BT.combo++;comboCheck(BT,mh);let d=Math.round((comboDmg(BT,mh)||BATK)*atkMul(BT,mh)*(o.hp<=BLOW?BDEF:1)),exe=false;if(BT.ls>now&&undyingOn(mh)){const sec=PSV(mh,'extend_on_correct_sec',2);extendUndying(BT,mh,sec,`🧜‍♀️ 答對！免死延長 ${sec} 秒`)}if(mh==='h9'&&BT.ls>now){BT.hp=Math.min(hmx(mh),BT.hp+5);BT.log.unshift('🧜‍♀️ 免死中答對，回 5 血');btFx('heal','me')}
     if(mh==='h8'&&!(o.ls>now)){const left=o.hp-d;if(left>0&&left<=hmx(oh)*BEXE){d+=left;exe=true}}
-    btFx('atk','me');
-    if(BT.bot){const [d2,msg]=defend(o,oh,d);if(d2>0){hurt(o,oh,d2,'opp');BT.log.unshift(exe?`👑 斬殺！${o.n} 血量低於 10%，直接擊倒`:`⚔️ ${BT.q.w} 答對，打 ${o.n} −${d2}`);if(exe)btExe('me')}else BT.log.unshift(`${BT.q.w} 答對，但 ${o.n}：${msg}`)}
-    else{BT.dmg+=d;if(exe){BT.exn=(BT.exn||0)+1;btExe('me')}BT.log.unshift(exe?`👑 斬殺！${o.n} 血量低於 10%，直接擊倒`:`⚔️ ${BT.q.w} 答對，打 ${o.n} −${d}`)}}
-  else{const wasCombo=hType(mh)==='combo_awaken';BT.combo=0;if(wasCombo){BT.awaken=0;BT.stunUntil=Date.now()+comboCfg(mh,'wrong_self_stun_sec',5)*1000;BT.log.unshift(`🌹 劍術士連勝中斷，傷害重置 2，暫停 ${comboCfg(mh,'wrong_self_stun_sec',5)} 秒`)}hurt(BT,mh,BMISS,'me');BT.log.unshift(`😵 ${BT.q.w} 答錯，自己 −${BMISS}`);btShake('me')}
+    const botD=BT.bot?defend(o,oh,d):[0,''];btFx('atk','me',BT.bot?botD[0]:d);
+    if(BT.bot){const [d2,msg]=botD;if(d2>0){hurt(o,oh,d2,'opp');BT.log.unshift(exe?`👑 斬殺！${o.n} 血量低於 10%，直接擊倒`:`⚔️ ${BT.q.w} 答對，打 ${o.n} −${d2}`);if(exe)btExe('me')}else BT.log.unshift(`${BT.q.w} 答對，但 ${o.n}：${msg}`)}
+    else{BT.dmg+=d;btFloat('opp',d);if(exe){BT.exn=(BT.exn||0)+1;btExe('me')}BT.log.unshift(exe?`👑 斬殺！${o.n} 血量低於 10%，直接擊倒`:`⚔️ ${BT.q.w} 答對，打 ${o.n} −${d}`)}}
+  else{const wasCombo=hType(mh)==='combo_awaken';BT.combo=0;if(wasCombo){BT.awaken=0;BT.stunUntil=Date.now()+comboCfg(mh,'wrong_self_stun_sec',5)*1000;BT.log.unshift(`🌹 劍術士連勝中斷，傷害重置 2，暫停 ${comboCfg(mh,'wrong_self_stun_sec',5)} 秒`)}hurt(BT,mh,BMISS,'me');btFloat('me',BMISS);BT.log.unshift(`😵 ${BT.q.w} 答錯，自己 −${BMISS}`);btShake('me')}
   if(!ok)markWrong&&markWrong(BT.q.w);
   if(BT.ef.burn>0&&BT.hp>0&&!(BT.bot&&o.hp<=0)){BT.ef.burn--;if(mh==='h4'&&BT.nimm>0){BT.nimm=0;BT.log.unshift('🥷 忍術擋下了灼燒')}else if(hurt(BT,mh,Number(BT.ef.burnV)||BURN,'me'))BT.log.unshift(`🔥 灼燒 −${BURN}（還剩 ${BT.ef.burn} 次）`)}
   BT.log=BT.log.slice(0,6);if(BT.hp<=0)btEnd('lose');else if(BT.bot&&o.hp<=0)btEnd('win');btSend();render();setTimeout(()=>{if(BT!==game||game.over||game.q!==question||game.picked!==i)return;game.qid=(game.qid||0)+1;btNextQ();btSend();render()},ok?700:2000)}
@@ -2209,12 +2235,15 @@ const ART=(kind,mode,bot,hk)=>HX_ART(HEROES,kind,mode,bot,hk);
 /* ---------- 對戰特效：近戰衝過去再回來；遠程（弓手、魔法師、機器人）發射特效；防禦回血跳綠色加號 ---------- */
 const WFIRE=`<path d="M95 106l-1-62q-3-6 0-12" stroke="#6b3e1f" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="94" cy="28" r="17" fill="#ff7b00" opacity=".25"/><path d="M94 12q12 10 8 20q-2 8-8 8t-8-8q-2-8 4-12q0 6 4 6q-4-8 0-14z" fill="#ff7b00"/><path d="M94 24q6 5 3 11q-1 3-3 3t-3-3q-1-5 3-11z" fill="#ffd166"/>`;
 let battleAudio=null;function battleSound(kind){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=battleAudio||(battleAudio=new C());if(c.state==='suspended')c.resume();const t=c.currentTime,seq=kind==='win'?[659,784,988]:kind==='lose'?[392,330,262]:kind==='heal'?[523,659]:kind==='hurt'?[180,130]:[440,660];seq.forEach((hz,i)=>{const o=c.createOscillator(),g=c.createGain();o.type=kind==='hurt'?'triangle':'sine';o.frequency.setValueAtTime(hz,t+i*.09);g.gain.setValueAtTime(.0001,t+i*.09);g.gain.exponentialRampToValueAtTime(kind==='hurt'?.045:.035,t+i*.09+.012);g.gain.exponentialRampToValueAtTime(.0001,t+i*.09+.12);o.connect(g);g.connect(c.destination);o.start(t+i*.09);o.stop(t+i*.09+.13)})}catch(e){}}
-function btFx(type,who){battleSound(type==='heal'?'heal':who==='opp'?'hurt':'attack');setTimeout(()=>{const ar=document.querySelector('.arena'),me=$('ftMe'),op=$('ftOpp');if(!ar)return;const src=who==='me'?me:op,dst=who==='me'?op:me;if(!src)return;
+/* v2.19：v2.12 把 ART 搬到 hero-art.js 時連帶刪掉了 RANGED，btFx 每次都在 setTimeout 裡 ReferenceError，揮擊／衝刺／受擊震動／遠程彈道全部消失；這裡補回並加防呆 */
+const RANGED={h2:'➶',h3:'✦',h4:'✴',h5:'🌸',h6:'❄',h7:'⚡'};
+function btFloat(who,n){const v=Math.round(Number(n)||0);if(v<=0)return;const f=document.getElementById(who==='me'?'ftMe':'ftOpp');const g=f&&(f.querySelector('.fig')||f);if(!g)return;const s=document.createElement('span');s.className='dnum';s.textContent='-'+v;g.appendChild(s);setTimeout(()=>s.remove(),1100)}
+function btFx(type,who,dmg){battleSound(type==='heal'?'heal':who==='opp'?'hurt':'attack');setTimeout(()=>{try{const ar=document.querySelector('.arena'),me=$('ftMe'),op=$('ftOpp');if(!ar)return;const src=who==='me'?me:op,dst=who==='me'?op:me;if(!src)return;
   if(type==='heal'){const p=document.createElement('span');p.className='plus';p.textContent='＋';src.appendChild(p);setTimeout(()=>p.remove(),1100);return}
   const hk=who==='me'?heroOK(st.eq.h):((BT&&BT.opp&&BT.opp.h)||(BT&&BT.bot?'h7':'h0')),sh=RANGED[hk];
   if(sh){const s=document.createElement('span');s.className='shot '+(who==='me'?'toR':'toL')+(hk==='h7'?' laser':hk==='h4'?' spin':hk==='h6'?' ice':hk==='h5'?' sak':'');s.textContent=sh;ar.appendChild(s);setTimeout(()=>s.remove(),700)}
   else{src.classList.remove('lunge');void src.offsetWidth;src.classList.add('lunge');setTimeout(()=>src.classList.remove('lunge'),600)}
-  setTimeout(()=>{if(dst){dst.classList.remove('hit');void dst.offsetWidth;dst.classList.add('hit');if(hk==='h9'){const w=document.createElement('span');w.className='plus splash';w.textContent='💦';dst.appendChild(w);setTimeout(()=>w.remove(),900)}}},sh?450:250)},30)}
+  setTimeout(()=>{if(dst){dst.classList.remove('hit');void dst.offsetWidth;dst.classList.add('hit');btFloat(who==='me'?'opp':'me',dmg);if(hk==='h9'){const w=document.createElement('span');w.className='plus splash';w.textContent='💦';dst.appendChild(w);setTimeout(()=>w.remove(),900)}}},sh?450:250)}catch(e){console.warn('btFx',e)}},30)}
 /* 戰場背景：自己裝備的背景；真人對戰用等級較高那個人的背景 */
 function btBg(){const me=level(st.xp),o=BT&&BT.opp;const k=o&&!BT.bot&&o.lv>me&&o.b?o.b:st.eq.b;return bgSvg(BGS[k]?k:'b0').replace('<svg class="bg"','<svg class="abg"')}
 /* 對手是誰：對戰中不顯示，結束才公開（真人／AI 難度／練習） */
@@ -2532,7 +2561,7 @@ function adminCheck(uid){if(!cloudClient||!uid||adminCheck.on===uid)return;admin
   cloudClient.from('admins').select('user_id').eq('user_id',uid).maybeSingle().then(({data,error})=>{const v=!error&&!!data;if(v!==isOwner){isOwner=v;header();if(view==='home')render()}if(v&&TESTQ)testEnable()},(()=>{}))}
 async function socialLoad(){if(!cloudClient)return;
   try{const {data,error}=await cloudClient.from('announcements').select('id,title,body,created_at').eq('active',true).order('created_at',{ascending:false}).limit(5);if(!error&&Array.isArray(data)){ANNS=data;if(view==='home'||view==='today')render()}}catch(e){}
-  try{const {data,error}=await cloudClient.from('word_overrides').select('w,pos,zh,ex,exz,tags,disabled');if(!error&&Array.isArray(data)){const m={};for(const o of data)if(o&&o.w)m[String(o.w).toLowerCase()]=o;WOV=m;allC=null;render()}}catch(e){}}
+  try{const {data,error}=await cloudClient.from('word_overrides').select('*');if(!error&&Array.isArray(data)){const m={};for(const o of data)if(o&&o.w)m[String(o.w).toLowerCase()]=o;WOV=m;allC=null;render()}}catch(e){}}
 function annH(){if(!ANNS.length)return '';return `<div class="annb" role="status">${ANNS.map((a,i)=>i===0?`<div class="annTop" style="font-size:14px;line-height:1.45;white-space:pre-wrap"><b>📢 ${esc(a.title)}</b>${a.body?`\n${esc(a.body)}`:''}</div>`:`<details class="annMore"><summary>還有 ${ANNS.length-1} 則公告</summary><div style="white-space:pre-wrap"><b>${esc(a.title)}</b>${a.body?`\n${esc(a.body)}`:''}</div></details>`).join('')}</div>`}
 async function sendFeedback(){if(!cloudClient||!rep.text.trim())return;try{await cloudClient.from('feedback').insert({user_id:cloudSession&&cloudSession.user?cloudSession.user.id:null,player_uid:String(st.uid||''),nickname:String(nick()||''),type:rep.type,word:rep.word||null,body:rep.text.slice(0,4000),email:st.email||null,stats:rep.stats?String(statsLine()||'').slice(0,4000):null})}catch(e){}}
 /* ---------- boot ---------- */

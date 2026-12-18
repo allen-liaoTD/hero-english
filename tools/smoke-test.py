@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""v2.18 煙霧測試：本機啟動靜態伺服器，用 Chromium 打開公開版與測試版，檢查主控台錯誤與關鍵資料。"""
+"""v2.19 煙霧測試：本機啟動靜態伺服器，用 Chromium 打開公開版與測試版，檢查主控台錯誤與關鍵資料。"""
 import subprocess, sys, time, json, threading, http.server, socketserver, functools, os
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # 這兩個 Supabase 表要先在 SQL Editor 執行 supabase-admin.sql 才會存在；還沒執行時 404 屬預期
-OPTIONAL_404 = ('announcements', 'word_overrides', 'admins', 'word_override_requests', 'game_saves', 'hero_studio')
+OPTIONAL_404 = ('announcements', 'word_overrides', 'admins', 'word_override_requests', 'game_saves', 'hero_studio', 'hero_overrides')
 PORT = 8765
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -58,7 +58,7 @@ def main():
 
         page_test(H, "公開版", [
             ("標題", ev("document.title")),
-            ("版本 v2.18", ev("document.getElementById('buildTag').textContent==='v2.18'")),
+            ("版本 v2.19", ev("document.getElementById('buildTag').textContent==='v2.19'")),
             ("角色 13 位（含 h10/h11/h12）", ev("Object.keys(HEROES).length===13&&HEROES.h10[0]==='時間大師'&&HEROES.h11[0]==='火焰老爺'")),
             ("heroes.json 載入", ev("HEROES.h0[2].includes('4 瓶')")),
             ("單字 6183（basic 2099＋exam 2042＋adv 2042）", ev("all().length===6183")),
@@ -87,6 +87,11 @@ def main():
             ("隨機配對等待畫面（不進對戰地）", ev("(()=>{MM={t0:Date.now(),sec:0};BT=btNew('X');BT.mm=true;const h=vBattle();BT=null;MM=null;return h.includes('正在找對手')&&h.includes('不等了，打機器人')&&!h.includes('arena')})()")),
             ("錯題結算 ✓／✗ 依作答", ev("(()=>{const o=qz;qz={qs:[{w:'ability',ok:true},{w:'absent',ok:false}]};const h=qzRecH();qz=o;return h.includes('>✓<')&&h.includes('>✗<')&&!h.includes('❌')})()")),
             ("作答記錄 q.ok", ev("(()=>{const o=qz;qz={mode:'wrong',qs:[{w:'ability',ans:0,opts:['x','y']}],i:0,picked:null,right:0,done:false,xp:0};pickQ(1);const r=qz.qs[0].ok===false;qz=o;return r})()")),
+            ("攻擊動畫恢復：RANGED 有定義、揮擊 class、受擊震動、傷害飄字", ev("new Promise(r=>{const o={n:st.nick,d:st.tutDone};st.nick='煙霧測試';st.tutDone=1;btBot('easy');BT.sa=Date.now()-1;setTimeout(()=>{btFx('atk','me',16);setTimeout(()=>{const op=document.getElementById('ftOpp'),me=document.getElementById('ftMe');const ok=typeof RANGED==='object'&&!!RANGED.h2&&!!op&&op.classList.contains('hit')&&!!me&&me.classList.contains('lunge')&&!!op.querySelector('.fig .dnum')&&op.querySelector('.fig .dnum').textContent==='-16';if(BT)btLeave();st.nick=o.n;st.tutDone=o.d;r(ok)},450)},3900)})")),
+            ("h12 劍術士正式版就有 combo_awaken（不需測試草稿）", ev("!TEST&&HEROES.h12&&hType('h12')==='combo_awaken'&&comboDmg({combo:1},'h12')===2&&comboDmg({combo:4},'h12')===16&&comboDmg({combo:9},'h12')===16&&comboCfg('h12','wrong_self_stun_sec',5)===5")),
+            ("hero_overrides：下架即隱藏、上架與 skill 覆寫即生效", ev("(()=>{const bak=HEROES.h12;applyHeroOverrides([{id:'h12',enabled:false,stage_only:true,data:{}}]);const off=!HEROES.h12;applyHeroOverrides([{id:'h12',enabled:true,stage_only:false,data:{name:'劍術士',desc:'x',price:220,skill:{type:'combo_awaken',value:3,max_atk:12}}}]);const on=!!HEROES.h12&&hSkill('h12').value===3&&comboDmg({combo:3},'h12')===12;HEROES.h12=bak;HERO_SKILL.h12={...HERO_SKILL_DEF.h12};delete HERO_OV.h12;allC=null;return off&&on&&typeof heroOverridesLoad==='function'})()")),
+            ("單字覆寫：英文顯示 w_display 生效（internet→Internet）", ev("(()=>{WOV={internet:{w:'internet',w_display:'Internet'}};allC=null;const a=!!byW('Internet')&&byW('Internet').zh.includes('網路')&&!byW('internet');WOV=null;allC=null;return a&&!!byW('internet')})()")),
+            ("單字覆寫：作者編輯表單有英文欄位、寫入走 admin_save_word_override 並驗證回傳", ev("(()=>{const o=isOwner;isOwner=true;const h=editH(byW('internet'));isOwner=o;return h.includes('id=\"ed_w\"')&&typeof woSaveRpc==='function'&&document.documentElement.innerHTML.includes('admin_save_word_override')&&typeof woErrMsg==='function'})()")),
             ("單字覆寫：改中文／停用", ev("(()=>{const a=byW('ability').zh;WOV={ability:{w:'ability',zh:'能力ZZ'},absent:{w:'absent',disabled:true}};allC=null;const ok=byW('ability').zh==='能力ZZ'&&!byW('absent')&&all().length===6182;WOV=null;allC=null;return ok&&byW('ability').zh===a})()")),
         ])
         page_test(S, "測試版", [
@@ -102,6 +107,7 @@ def main():
             ("未登入顯示登入閘門", lambda pg: pg.evaluate("!!document.getElementById('em')&&document.body.textContent.includes('管理後台')")),
             ("沒有寫死密碼／管理員名單", lambda pg: pg.evaluate("!/password|pwd|adminPass/i.test(document.documentElement.innerHTML)")),
             ("含角色編輯器分頁", lambda pg: pg.evaluate("document.documentElement.innerHTML.includes('hero-studio.html')&&document.documentElement.innerHTML.includes('角色編輯器')")),
+            ("角色上／下架分頁走 admin_set_hero_override、單字覆寫有英文欄位", lambda pg: pg.evaluate("(()=>{const t=document.documentElement.innerHTML;return t.includes('角色上／下架')&&t.includes('admin_set_hero_override')&&t.includes('admin_save_word_override')&&t.includes('id=\\\"wDisp\\\"')&&typeof heroH==='function'&&typeof heroSet==='function'&&typeof woWrite==='function'})()")),
         ])
         page_test(f"http://127.0.0.1:{PORT}/hero-studio.html", "角色編輯器", [
             ("JSON 只編輯 desc/skill、套用保留自訂欄位、錯誤 JSON 不覆蓋、復原按鈕救回", lambda pg: pg.evaluate("(()=>{document.getElementById('hsGate').style.display='none';window.HS_MAIN();return new Promise(r=>{setTimeout(()=>{try{const ta=()=>document.getElementById('singleJsonView');document.querySelector('.hero-card').click();const o=JSON.parse(ta().value);const keys=Object.keys(o).join(',');const before=ta().value;o.skill.type='burn';o.skill.custom_x=5;o.desc='煙霧測試';ta().value=JSON.stringify(o);document.getElementById('btnApplyJson').click();const ok1=keys==='desc,skill'&&ta().tagName==='TEXTAREA';setTimeout(()=>{const cur=JSON.parse(ta().value);const ok2=cur.desc==='煙霧測試'&&cur.skill.custom_x===5&&cur.skill.type==='burn';ta().value='{bad';document.getElementById('btnApplyJson').click();const ok3=document.getElementById('jsonErr').style.display==='block'&&JSON.parse(before).desc!=='煙霧測試';document.getElementById('btnUndoJson').click();setTimeout(()=>{const u=JSON.parse(ta().value);const ok4=u.desc!=='煙霧測試'&&u.skill.type!=='burn';r(ok1&&ok2&&ok3&&ok4)},400)},400)}catch(e){console.log('SMOKE',e.message);r(false)}},1500)})})()")),
@@ -109,6 +115,8 @@ def main():
             ("未登入顯示管理員登入閘門、不啟動編輯器", lambda pg: pg.evaluate("!!document.getElementById('gEm')&&!window.__hsOk&&document.getElementById('gBody').textContent.includes('管理員')")),
             ("編輯器主程式存在", lambda pg: pg.evaluate("typeof window.HS_MAIN==='function'")),
             ("13 隻角色＋全部外型欄位＋雲端按鈕", lambda pg: pg.evaluate("(()=>{document.getElementById('hsGate').style.display='none';window.HS_MAIN();return new Promise(r=>setTimeout(()=>r(document.querySelectorAll('.hero-card').length>=12&&document.body.textContent.includes('劍術士')&&!!document.getElementById('btnCloudSave')&&!!document.getElementById('btnExportGame')&&!!document.getElementById('cloudStatus')),1200))})()")),
+            ("一鍵同步到正式版／下架按鈕與彈窗", lambda pg: pg.evaluate("(()=>{const b=document.getElementById('btnPublish');return !!b&&b.textContent.includes('同步到正式版')&&!!document.getElementById('pubModal')&&document.documentElement.innerHTML.includes('admin_set_hero_override')})()")),
+            ("h12 預設為正式版上架（stage_only:false）", lambda pg: pg.evaluate("(()=>{const d=JSON.parse(localStorage.getItem('hero_studio_data_v1')||'{}');const h=(d.heroes||[]).find(x=>x.id==='h12');return !!h&&h.enabled===true&&h.stage_only===false})()")),
             ("原有角色以 SVG 預覽（封面／動作／列表）", lambda pg: pg.evaluate("(()=>{document.getElementById('hsGate').style.display='none';window.HS_MAIN();return new Promise(r=>setTimeout(()=>r(document.querySelectorAll('#coverPreview svg').length>0&&document.querySelectorAll('.action-thumb svg').length===5&&document.querySelectorAll('#heroList svg').length>0),900))})()")),
         ])
         page_test(f"http://127.0.0.1:{PORT}/hero-studio.html", "編輯器舊草稿", [
