@@ -464,12 +464,16 @@
     </div>
     <div class="top-actions">
       <span class="save-pill" id="saveStatus">已就緒</span>
+      <span class="save-pill" id="cloudStatus">雲端：未連線</span>
       <label class="btn" style="cursor:pointer;">
         匯入 JSON
         <input type="file" id="importFile" accept=".json,application/json" style="display:none;" />
       </label>
       <a class="btn" href="./admin.html">← 返回管理後台</a>
+      <button class="btn btn-primary" id="btnCloudSave" title="把所有角色存到 Supabase">☁️ 存到雲端</button>
+      <button class="btn" id="btnCloudLoad" title="從 Supabase 讀回最新存檔">☁️ 從雲端載入</button>
       <button class="btn" id="btnExport">匯出 heroes.json</button>
+      <button class="btn" id="btnExportGame" title="只含遊戲需要的 name／price／desc／style">匯出遊戲用 heroes.json</button>
       <button class="btn btn-sm" id="btnReset" title="還原為預設範例資料">重設範例</button>
     </div>
   </header>
@@ -534,7 +538,7 @@ async function send(){email=(G('gEm')||{value:email}).value.trim();if(!/^[^\s@]+
 async function verify(){const token=(G('gOtp')||{value:''}).value.replace(/\s/g,'');if(!token){msg='✗ 請輸入驗證碼';paint();return}
   busy=true;msg='';paint();try{const {error}=await sb.auth.verifyOtp({email,token,type:'email'});if(error)throw error;if(await isAdmin()){ok()}else{await sb.auth.signOut();msg='✗ 這個帳號沒有管理員權限'} }catch(e){msg='✗ '+(e.message||'登入失敗')}busy=false;paint()}
 async function isAdmin(){const {data:s}=await sb.auth.getSession();const u=s&&s.session&&s.session.user;if(!u)return false;const {data:r,error}=await sb.from('admins').select('user_id').eq('user_id',u.id).maybeSingle();return !error&&!!r}
-function ok(){window.__hsOk=true;G('hsGate').style.display='none';window.HS_MAIN()}
+function ok(){window.__hsOk=true;window.HS_SB=sb;G('hsGate').style.display='none';window.HS_MAIN()}
 (async()=>{try{if(await isAdmin())ok();else paint()}catch(e){G('gMsg').textContent='載入失敗：'+(e.message||e)}})();
 })();
 </script>
@@ -657,7 +661,7 @@ window.HS_MAIN=function () {
     const def = {
       id: "h_new", name: "未命名角色", enabled: true, stage_only: false, rarity: "common", price_diamonds: 100,
       desc: "", tags: [],
-      theme: { primary: "#f59e0b", secondary: "#fde68a", weapon_key: "" },
+      theme: { primary: "#f59e0b", secondary: "#fde68a", weapon_key: "", hair: "", cape: "", em: "", acc: "", long: false, skirt: false, nocape: false, tail: false, bot: false, sk0: "", sk1: "" },
       assets: { cover: "", avatar: "", svg_id: "", actions: { idle: "", attack: "", hurt: "", win: "", lose: "" } },
       stats: { hp: 100, base_atk: 15, potions: 3, dmg_reduce_pct: 0, crit_chance_pct: 0, crit_mult: 1.5, bonus_time_sec: 0, easy_swap_count: 0 },
       skill: { type: "none", name: "", trigger: "on_potion", value: 0, ticks: 0, duration_sec: 0, note: "" },
@@ -683,12 +687,14 @@ window.HS_MAIN=function () {
   // Temporary in-memory preview URLs (not saved to localStorage so storage stays tiny)
   const tempPreviews = {};
 
+  let hadLocal = false;
   function loadData() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.heroes)) {
+          hadLocal = true;
           return {
             v: parsed.v || 1,
             updated_at: parsed.updated_at || new Date().toISOString().slice(0, 10),
@@ -704,10 +710,11 @@ window.HS_MAIN=function () {
 
   let saveTimer = null;
   function saveData(immediate) {
-    data.updated_at = new Date().toISOString().slice(0, 10);
+    if (!cloudSuppress) data.updated_at = new Date().toISOString();
     const run = () => {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        cloudSchedule();
         const t = new Date().toTimeString().slice(0, 8);
         document.getElementById("saveStatus").textContent = "已自動暫存 · " + t;
       } catch (e) {
@@ -740,19 +747,151 @@ window.HS_MAIN=function () {
     return "";
   }
 
-  let HSTY = {};
+  /* ===== 遊戲角色（data/heroes.json）→ 編輯器格式 ===== */
+  let HSTY = {}, hadCloudCheck = false, cloudSuppress = false, cloudTimer = null, cloudUid = null, cloudLast = null;
+  const CLOUD_TABLE = "hero_studio", CLOUD_ID = "main";
+
+  function gameHero(id, g) {
+    const st = (g && g.style) || {};
+    const hex = v => (typeof v === "string" && /^#[0-9a-fA-F]{3,8}$/.test(v)) ? v : "";
+    const sk = Array.isArray(st.sk) ? st.sk : [];
+    return normalizeHero({
+      id, name: String((g && g.name) || id), price_diamonds: Number((g && g.price) || 0), desc: String((g && g.desc) || ""),
+      rarity: "common",
+      theme: { primary: hex(st.c1), secondary: hex(st.c2), weapon_key: "", hair: hex(st.hair), cape: hex(st.cape), em: hex(st.em),
+        acc: st.acc || "", long: !!st.long, skirt: !!st.skirt, nocape: !!st.nocape, tail: !!st.tail, bot: !!st.bot,
+        sk0: hex(sk[0]), sk1: hex(sk[1]) },
+      assets: { cover: "", avatar: "", svg_id: id, actions: { idle: "", attack: "", hurt: "", win: "", lose: "" } }
+    });
+  }
+  function sortHeroes() {
+    data.heroes.sort((a, b) => { const n = x => /^h(\d+)$/.test(x) ? +x.slice(1) : 999; return n(a.id) - n(b.id) || String(a.id).localeCompare(String(b.id)); });
+  }
   fetch("data/heroes.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : {}).then(j => {
     HSTY = j && typeof j === "object" && !Array.isArray(j) ? j : {};
-    try { renderSidebar(); renderEditor(); } catch (e) {}
-  }).catch(() => {});
+    try {
+      if (!hadLocal && Object.keys(HSTY).length) {
+        data = { v: 1, updated_at: new Date().toISOString(), heroes: Object.entries(HSTY).filter(([id]) => /^h\d{1,2}$/.test(id)).map(([id, g]) => gameHero(id, g)) };
+        sortHeroes(); selectedId = data.heroes[0] ? data.heroes[0].id : null; saveData(true);
+      } else if (Object.keys(HSTY).length) {
+        let added = false;
+        for (const [id, g] of Object.entries(HSTY)) {
+          if (/^h\d{1,2}$/.test(id) && !data.heroes.some(x => x.id === id)) { data.heroes.push(gameHero(id, g)); added = true; }
+        }
+        if (added) { sortHeroes(); saveData(true); }
+      }
+    } catch (e) { console.warn("載入遊戲角色失敗", e); }
+    renderSidebar(); renderEditor(); cloudBoot();
+  }).catch(() => { cloudBoot(); });
+
   function svgIdOf(h) { const s = String((h.assets && h.assets.svg_id) || h.id || "").trim().toLowerCase(); return /^h\d{1,2}$/.test(s) ? s : ""; }
   function heroSvgH(h) {
     const id = svgIdOf(h); if (!id || !window.HX_ART) return "";
-    const ov = {}, p = String((h.theme && h.theme.primary) || ""), q = String((h.theme && h.theme.secondary) || "");
-    if (/^#[0-9a-f]{6}$/i.test(p)) ov.c1 = p;
-    if (/^#[0-9a-f]{6}$/i.test(q)) ov.c2 = q;
-    return `<div class="hsvg" aria-hidden="true">${window.HX_ART(HSTY, "l", "atk", 0, id, ov)}</div>`;
+    const t = h.theme || {}, hx = v => /^#[0-9a-f]{6}$/i.test(String(v || "")), ov = {};
+    if (hx(t.primary)) ov.c1 = t.primary;
+    if (hx(t.secondary)) ov.c2 = t.secondary;
+    if (hx(t.hair)) ov.hair = t.hair;
+    if (hx(t.cape)) ov.cape = t.cape;
+    if (hx(t.em)) ov.em = t.em;
+    if (t.acc) ov.acc = t.acc;
+    ["long", "skirt", "nocape", "tail"].forEach(k => { ov[k] = !!t[k]; });
+    if (hx(t.sk0) && hx(t.sk1)) ov.sk = [t.sk0, t.sk1];
+    return `<div class="hsvg" aria-hidden="true">${window.HX_ART(HSTY, "l", "atk", !!t.bot, id, ov)}</div>`;
   }
+
+  /* ===== 雲端同步（Supabase public.hero_studio，只有管理員可讀寫） ===== */
+  function cs(msg, bad) { const e = document.getElementById("cloudStatus"); if (e) { e.textContent = msg; e.style.color = bad ? "#ff8a80" : ""; } }
+  function toastErr(e) {
+    const m = String((e && (e.message || e.code)) || e || "未知錯誤");
+    return /does not exist|schema cache|42P01|permission|row-level|42501/i.test(m) ? "請先在 Supabase SQL Editor 執行 supabase-hero-studio.sql，並確認你的帳號在 public.admins" : m;
+  }
+  async function uid() {
+    if (cloudUid) return cloudUid;
+    const sb = window.HS_SB; if (!sb) return null;
+    const { data: s } = await sb.auth.getSession(); const u = s && s.session && s.session.user;
+    cloudUid = u ? u.id : null; return cloudUid;
+  }
+  function cloudSchedule() {
+    if (cloudSuppress || !window.HS_SB) return;
+    clearTimeout(cloudTimer);
+    cloudTimer = setTimeout(() => cloudSave(true), 1500);
+  }
+  async function cloudSave(silent) {
+    const sb = window.HS_SB; if (!sb) { if (!silent) toast("雲端未連線"); return; }
+    clearTimeout(cloudTimer);
+    try {
+      cs("雲端：儲存中…");
+      const u = await uid();
+      const row = { id: CLOUD_ID, data: data, updated_at: data.updated_at, updated_by: u };
+      const { error } = await sb.from(CLOUD_TABLE).upsert(row, { onConflict: "id" });
+      if (error) throw error;
+      cloudLast = data.updated_at;
+      cs("雲端：已同步 " + new Date().toTimeString().slice(0, 5));
+      if (!silent) toast("已存到雲端（" + data.heroes.length + " 隻角色）");
+    } catch (e) {
+      cs("雲端：儲存失敗", 1);
+      if (!silent) alert("雲端儲存失敗：" + toastErr(e)); else console.warn("雲端儲存失敗", e);
+    }
+  }
+  async function cloudFetch() {
+    const sb = window.HS_SB; if (!sb) return null;
+    const { data: rows, error } = await sb.from(CLOUD_TABLE).select("id,data,updated_at").eq("id", CLOUD_ID).maybeSingle();
+    if (error) throw error;
+    return rows || null;
+  }
+  function applyCloud(row) {
+    const list = row && row.data && Array.isArray(row.data.heroes) ? row.data.heroes : null;
+    if (!list || !list.length) { alert("雲端還沒有角色資料。"); return; }
+    if (!confirm(`要用雲端的 ${list.length} 隻角色取代目前畫面上的資料嗎？（更新時間 ${new Date(row.updated_at).toLocaleString("zh-TW")}）\n本機暫存會被蓋掉，請先確認不需要本機版本。`)) return;
+    cloudSuppress = true;
+    data = { v: row.data.v || 1, updated_at: row.updated_at, heroes: list.map(normalizeHero) };
+    sortHeroes(); selectedId = data.heroes[0].id; cloudLast = row.updated_at;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+    cloudSuppress = false;
+    renderSidebar(); renderEditor(); cs("雲端：已載入 " + new Date(row.updated_at).toTimeString().slice(0, 5));
+  }
+  async function cloudLoad(silent) {
+    const sb = window.HS_SB; if (!sb) { if (!silent) toast("雲端未連線"); return; }
+    try {
+      cs("雲端：讀取中…");
+      const row = await cloudFetch();
+      if (!row) { cs("雲端：尚無存檔"); if (!silent) toast("雲端還沒有存檔，按「存到雲端」就會建立。"); return; }
+      if (silent) {
+        const newer = !data.updated_at || new Date(row.updated_at) > new Date(data.updated_at) + 1000;
+        cs(newer ? "雲端：有較新版本（" + new Date(row.updated_at).toTimeString().slice(0, 5) + "）" : "雲端：已同步 " + new Date(row.updated_at).toTimeString().slice(0, 5));
+        if (newer && confirm("雲端有比這台裝置新的存檔，要載入嗎？\n（按「取消」會保留本機版本，下次按「存到雲端」會蓋掉雲端）")) applyCloud(row);
+        return;
+      }
+      applyCloud(row);
+    } catch (e) {
+      cs("雲端：讀取失敗", 1);
+      if (!silent) alert("雲端讀取失敗：" + toastErr(e));
+    }
+  }
+  function cloudBoot() { if (hadCloudCheck || !window.HS_SB) return; hadCloudCheck = true; cloudLoad(true); }
+
+  /* 匯出遊戲用 heroes.json（遊戲只讀 name／price／desc／style） */
+  function exportGame() {
+    const bad = data.heroes.filter(h => !/^h\d{1,2}$/.test(h.id)).map(h => h.id);
+    if (bad.length) { alert("以下角色 ID 不是 h＋數字（例如 h12），遊戲讀不到，請先修正：\n" + bad.join("、")); return; }
+    const out = {};
+    data.heroes.forEach(h => {
+      const t = h.theme || {}, st = {}, hx = v => /^#[0-9a-f]{6}$/i.test(String(v || ""));
+      if (hx(t.primary)) st.c1 = t.primary; if (hx(t.secondary)) st.c2 = t.secondary;
+      if (hx(t.hair)) st.hair = t.hair; if (hx(t.cape)) st.cape = t.cape; if (hx(t.em)) st.em = t.em;
+      if (t.acc) st.acc = t.acc;
+      if (t.long) st.long = 1; if (t.skirt) st.skirt = 1; if (t.nocape) st.nocape = 1; if (t.tail) st.tail = 1; if (t.bot) st.bot = 1;
+      if (hx(t.sk0) && hx(t.sk1)) st.sk = [t.sk0, t.sk1];
+      out[h.id] = { name: h.name, price: Number(h.price_diamonds) || 0, desc: h.desc || "", style: st };
+    });
+    const blob = new Blob([JSON.stringify(out, null, 2)], { type: "application/json;charset=utf-8" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "heroes.json";
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    toast("已匯出遊戲用 heroes.json（" + data.heroes.length + " 隻），請放到 data/heroes.json 後推送");
+  }
+  document.getElementById("btnCloudSave").addEventListener("click", () => cloudSave(false));
+  document.getElementById("btnCloudLoad").addEventListener("click", () => cloudLoad(false));
+  document.getElementById("btnExportGame").addEventListener("click", exportGame);
 
   function getFilteredHeroes() {
     const q = searchQuery.trim().toLowerCase();
@@ -951,6 +1090,46 @@ window.HS_MAIN=function () {
                   </div>
                 </div>
               </div>
+              <div class="grid-3">
+                <div class="field">
+                  <label>髮色（hair）</label>
+                  <div class="color-row">
+                    <input type="color" data-bind="theme.hair" value="${esc(h.theme.hair || "#000000")}" />
+                    <input type="text" data-bind="theme.hair" value="${esc(h.theme.hair)}" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label>披風色（cape）</label>
+                  <div class="color-row">
+                    <input type="color" data-bind="theme.cape" value="${esc(h.theme.cape || "#000000")}" />
+                    <input type="text" data-bind="theme.cape" value="${esc(h.theme.cape)}" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label>點綴色（em）</label>
+                  <div class="color-row">
+                    <input type="color" data-bind="theme.em" value="${esc(h.theme.em || "#000000")}" />
+                    <input type="text" data-bind="theme.em" value="${esc(h.theme.em)}" />
+                  </div>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label>頭飾／配件（acc）</label>
+                  <select data-bind="theme.acc"><option value=""${h.theme.acc === "" ? " selected" : ""}>無</option><option value="helm"${h.theme.acc === "helm" ? " selected" : ""}>helm</option><option value="hood"${h.theme.acc === "hood" ? " selected" : ""}>hood</option><option value="wizard"${h.theme.acc === "wizard" ? " selected" : ""}>wizard</option><option value="cat"${h.theme.acc === "cat" ? " selected" : ""}>cat</option><option value="band"${h.theme.acc === "band" ? " selected" : ""}>band</option><option value="tiara"${h.theme.acc === "tiara" ? " selected" : ""}>tiara</option><option value="school"${h.theme.acc === "school" ? " selected" : ""}>school</option><option value="shell"${h.theme.acc === "shell" ? " selected" : ""}>shell</option><option value="crown"${h.theme.acc === "crown" ? " selected" : ""}>crown</option><option value="clock"${h.theme.acc === "clock" ? " selected" : ""}>clock</option><option value="flame"${h.theme.acc === "flame" ? " selected" : ""}>flame</option></select>
+                </div>
+                <div class="field">
+                  <label>皮膚色（sk，兩個都填才生效）</label>
+                  <div class="color-row">
+                    <input type="color" data-bind="theme.sk0" value="${esc(h.theme.sk0 || "#ffe3c4")}" />
+                    <input type="color" data-bind="theme.sk1" value="${esc(h.theme.sk1 || "#f6c39a")}" />
+                  </div>
+                </div>
+              </div>
+              <div class="field" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+                <span style="font-size:12px;color:var(--muted);font-weight:600">外型開關：</span><label class="toggle" style="width:fit-content"><input type="checkbox" data-bind="theme.long" data-type="bool" ${h.theme.long ? "checked" : ""} /> 長髮</label><label class="toggle" style="width:fit-content"><input type="checkbox" data-bind="theme.skirt" data-type="bool" ${h.theme.skirt ? "checked" : ""} /> 裙子</label><label class="toggle" style="width:fit-content"><input type="checkbox" data-bind="theme.nocape" data-type="bool" ${h.theme.nocape ? "checked" : ""} /> 不畫披風</label><label class="toggle" style="width:fit-content"><input type="checkbox" data-bind="theme.tail" data-type="bool" ${h.theme.tail ? "checked" : ""} /> 尾巴</label><label class="toggle" style="width:fit-content"><input type="checkbox" data-bind="theme.bot" data-type="bool" ${h.theme.bot ? "checked" : ""} /> 機器人造型</label>
+              </div>
+              <p style="font-size:11px;color:var(--muted);margin:6px 0 0">遊戲目前只讀取 name／price／desc／style（以上配色與外型開關）；下方 stats、skill、lines 是編輯器擴充欄位，遊戲尚未使用。改完按「匯出遊戲用 heroes.json」放到 data/heroes.json 並推送，玩家端才會看到。</p>
               <div class="grid-2">
                 <div class="field">
                   <label>舊版 SVG 代號（assets.svg_id）</label>
@@ -1114,6 +1293,9 @@ window.HS_MAIN=function () {
               other.value = val;
             }
           });
+        }
+        if (path.indexOf("theme.") === 0) {
+          main.querySelectorAll(".hsvg").forEach(el => { const t = document.createElement("div"); t.innerHTML = heroSvgH(h); const n = t.firstChild; if (n) el.innerHTML = n.innerHTML; });
         }
         saveData();
         updateSingleJsonAndHeader(h);
