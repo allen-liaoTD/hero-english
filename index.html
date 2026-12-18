@@ -343,7 +343,7 @@ html.testmode header::after{content:'🧪';margin-left:6px}
   </nav>
 </header>
 <main id="main"></main>
-<div class="toast" id="toast"></div><div id="pops" aria-live="polite"></div><div id="tutHole" hidden></div><div id="tut" role="dialog" aria-modal="false" aria-labelledby="tutT" hidden></div><span id="buildTag" title="頁面版本">v2.14</span>
+<div class="toast" id="toast"></div><div id="pops" aria-live="polite"></div><div id="tutHole" hidden></div><div id="tut" role="dialog" aria-modal="false" aria-labelledby="tutT" hidden></div><span id="buildTag" title="頁面版本">v2.15</span>
 <script src="hero-art.js"></script>
 <script>
 {
@@ -852,8 +852,8 @@ function voiceH(mine){const cur=curV(),L0=voiceList(),L=mine?L0.filter(x=>x.free
    :mine&&L0.length?`<p class="note">還沒有聲音，到商店挑一個。</p>`:`<p class="note">這個畫面讀不到手機內建的英文聲音${tts?'':'，AI 語音服務目前未設定'}。按上面的「🔊 聲音檢查」看怎麼修。</p>`}
   <p class="note">聲音是手機或電腦內建的，每台裝置不一樣：iPhone 通常有 Samantha（女）、Daniel（男）；Android 和電腦版 Chrome 有 Google 的聲音；Windows 有 Zira（女）、David（男）。換裝置時，免費聲音會自動換成那台的。</p>`}
 function card(w){return st.cards[w]||(st.cards[w]={b:0,due:today(),r:0,w:0,t:today()})}
-function markWrong(w){const c=card(w);if(!c.b)day().new=(day().new||0)+1;c.b=1;c.ok=0;c.due=today();c.w=(c.w||0)+1;const o=st.wrong[w]||{n:0,ok:0,t:today()};st.wrong[w]={...o,n:o.n+1,ok:0}}
-function markRight(w){const o=st.wrong[w];if(!o)return false;if(o.ok+1>=2){delete st.wrong[w];st.wfixed=(st.wfixed||0)+1;return true}st.wrong[w]={...o,ok:o.ok+1};return false}
+function markWrong(w){const c=card(w);if(!c.b)day().new=(day().new||0)+1;c.b=1;c.ok=0;c.due=today();c.w=(c.w||0)+1;const o=st.wrong[w]||{n:0,ok:0,t:today()};st.wrong[w]={...o,n:o.n+1,ok:0,u:Date.now()}}
+function markRight(w){const o=st.wrong[w];if(!o)return false;const now=Date.now();if(o.ok+1>=2){delete st.wrong[w];st.wfixed=(st.wfixed||0)+1;/* 克服墓碑：雲端合併時避免舊資料把這題加回 */const L=Object.assign({},st.wfixLog||{},{[w]:now}),ks=Object.keys(L).sort((a,b)=>(L[a]||0)-(L[b]||0));while(ks.length>300)delete L[ks.shift()];st.wfixLog=L;return true}st.wrong[w]={...o,ok:o.ok+1,u:now};return false}
 
 /* ---------- header & quests ---------- */
 let qC=null;const qClear=()=>{qC=null};
@@ -1978,6 +1978,11 @@ function cloudMergeState(remote,local,options={}){
   const r=norm(remote&&remote.cards?remote:{}),l=norm(local&&local.cards?local:{}),m=norm(cloudMergeValue(r,l,'state'));
   if(r.uid)m.uid=r.uid;else if(l.uid)m.uid=l.uid;
   if(options.preferRemoteProfile&&r.nick)m.nick=r.nick;else m.nick=l.nick||r.nick||'';
+  /* v2.15 錯題本：以「最後操作時間 u」為準合併，已克服的字用 wfixLog 墓碑刪除，避免被雲端舊資料復活 */
+  const tomb={};for(const src of [r.wfixLog,l.wfixLog])if(src&&typeof src==='object')for(const w in src)tomb[w]=Math.max(tomb[w]||0,Number(src[w])||0);
+  const uw={};for(const src of [r.wrong,l.wrong])for(const w in src){const o=src[w];if(!o)continue;const p=uw[w];uw[w]=!p?o:(Number(o.u||0)>Number(p.u||0)?{...p,...o}:p)}
+  for(const w in uw){const t=tomb[w]||0;if(t&&t>=Number((uw[w]||{}).u||0))delete uw[w]}
+  m.wrong=uw;if(Object.keys(tomb).length)m.wfixLog=Object.assign({},r.wfixLog||{},l.wfixLog||{});
   m.xp=Math.max(Number(r.xp)||0,Number(l.xp)||0);
   if(!l.av)m.av=r.av||'';
   return m
@@ -2055,26 +2060,33 @@ const CID=(()=>{let c='';try{c=sessionStorage.getItem('hxcid')||'';if(!c){c=Math
 const battleChannelName=id=>'hero-english:room:'+String(id||'').replace(/[^a-f0-9-]/gi,'').slice(0,36);
 function battleWaitSubscribed(ch,onStatus){return new Promise((resolve,reject)=>{let done=false;const timer=setTimeout(()=>{if(!done){done=true;reject(new Error('Realtime 連線逾時'))}},15000);ch.subscribe(status=>{try{if(onStatus)onStatus(status)}catch(e){}if(status==='SUBSCRIBED'){done=true;clearTimeout(timer);resolve(ch)}else if(['CHANNEL_ERROR','TIMED_OUT','CLOSED'].includes(status)&&!done){done=true;clearTimeout(timer);reject(new Error('Realtime '+status))}})})}
 const KREV=20,KINV=3000,KRVW=10000,BMAX=100,BATK=10,BMISS=5,BHEAL=15,BDEF=.6,BHN=3,BCD=3000,BEXE=.1,BLOW=30,BLS=5000,BANC=5000,BURN=5;
+/* 🧪 測試模式：讀取角色編輯器草稿中的 skill／desc（只影響 ?stage=1 且載入的草稿角色；正式角色不受影響） */
+let HKSK=null;const SKMAP={burn:'h11',rewind:'h10',silence:'h3',easy_swap:'h7',shield:'h1',heal:'h0'};
+function PH(h){if(!TEST||!HKSK||!Object.prototype.hasOwnProperty.call(HKSK,h))return h;return SKMAP[String(((HKSK[h]||{}).type)||'')]||h}
+function PSV(h,k,def){const s=TEST&&HKSK&&HKSK[h];const v=s?Number(s[k]):NaN;return Number.isFinite(v)&&v>0?v:def}
+function hkSkillH(){if(!TEST||!HKSK)return '';const h=myH(),sk=HKSK[h];if(!sk)return '';const tp=(sk.type&&sk.type!=='none')?'・'+esc(SKMAP[sk.type]?'已生效':'自訂（不觸發內建被動）'):'・無特殊技能';
+  return `<div class="note" id="hkSkill" style="margin:6px 0 0;padding:6px 8px;border:1px dashed #f59e0b;border-radius:8px">🧪 測試技能：<b>${esc(sk.name||'（未命名）')}</b>（${esc(sk.type||'none')}${tp}）${sk.note?`<br>${esc(sk.note)}`:''}<br>角色說明：${esc((HEROES[h]||[])[2]||'')}</div>`}
 /* 角色被動：最大血量、藥水量、攻擊加成、防禦、免死 */
-const hnum=h=>h==='h0'?4:BHN,hmx=h=>h==='h1'?120:BMAX,hheal=h=>h==='h0'?20:BHEAL,myH=()=>heroOK(st.eq.h),oppH=()=>{const o=BT&&BT.opp;return o&&o.h?o.h:(BT&&BT.bot&&!(o&&o.ai)?'h7':'h0')};
-function atkMul(A,h){let m=1;if(h==='h2'&&A.arcP>0){m*=1.5;A.arcP=0}if(h==='h2'&&Math.random()<.2){m*=1.5;BT.log.unshift('🏹 暴擊！傷害 ×1.5')}if(A.ls>Date.now())m*=2;return m}
-function defend(D,h,d){if(D.inv>Date.now())return [0,'👑 無敵中，不受傷害'];if(D.ls>Date.now())return [0,'🧜‍♀️ 免死中，不受傷害'];if(h==='h4'){if(D.nimm>0){D.nimm=0;return [0,'🥷 忍術擋下了這次攻擊']}if(Math.random()<.15)return [0,'🥷 閃避！']}return [h==='h1'?Math.round(d*.8):d,'']}
-function hurt(D,h,d,who){if(D.ls>Date.now()||D.inv>Date.now())return 0;if(D.anc>Date.now()){D.hp=Math.max(1,D.hp-d);return d}D.hp=Math.max(0,D.hp-d);if(D.hp<=0&&h==='h8'&&D.rv>Date.now()){D.rv=0;D.hp=KREV;D.inv=Date.now()+KINV;BT.log.unshift(who==='me'?`👑 國王復活！血量 ${KREV}，無敵 ${KINV/1000} 秒`:`👑 ${BT.opp.n} 復活了！無敵 ${KINV/1000} 秒`);return d}if(D.hp<=0&&h==='h9'&&!D.lsU){D.hp=1;D.lsU=1;D.ls=Date.now()+BLS;BT.log.unshift(who==='me'?'🧜‍♀️ 人魚免死！5 秒內傷害翻倍，快打！':`🧜‍♀️ ${BT.opp.n} 免死 5 秒，傷害翻倍！`)}return d}
+const hnum=h=>PH(h)==='h0'?Math.min(9,PSV(h,'value',4)):BHN,hmx=h=>PH(h)==='h1'?120:BMAX,hheal=h=>PH(h)==='h0'?20:BHEAL,myH=()=>heroOK(st.eq.h),oppH=()=>{const o=BT&&BT.opp;return o&&o.h?o.h:(BT&&BT.bot&&!(o&&o.ai)?'h7':'h0')};
+function atkMul(A,h){let m=1;if(PH(h)==='h2'&&A.arcP>0){m*=1.5;A.arcP=0}if(PH(h)==='h2'&&Math.random()<.2){m*=1.5;BT.log.unshift('🏹 暴擊！傷害 ×1.5')}if(A.ls>Date.now())m*=2;return m}
+function defend(D,h,d){if(D.inv>Date.now())return [0,'👑 無敵中，不受傷害'];if(D.ls>Date.now())return [0,'🧜‍♀️ 免死中，不受傷害'];if(PH(h)==='h4'){if(D.nimm>0){D.nimm=0;return [0,'🥷 忍術擋下了這次攻擊']}if(Math.random()<.15)return [0,'🥷 閃避！']}return [PH(h)==='h1'?Math.round(d*(1-Math.min(90,PSV(h,'value',20))/100)):d,'']}
+function hurt(D,h,d,who){if(D.ls>Date.now()||D.inv>Date.now())return 0;if(D.anc>Date.now()){D.hp=Math.max(1,D.hp-d);return d}D.hp=Math.max(0,D.hp-d);if(D.hp<=0&&PH(h)==='h8'&&D.rv>Date.now()){D.rv=0;D.hp=KREV;D.inv=Date.now()+KINV;BT.log.unshift(who==='me'?`👑 國王復活！血量 ${KREV}，無敵 ${KINV/1000} 秒`:`👑 ${BT.opp.n} 復活了！無敵 ${KINV/1000} 秒`);return d}if(D.hp<=0&&PH(h)==='h9'&&!D.lsU){D.hp=1;D.lsU=1;D.ls=Date.now()+BLS;BT.log.unshift(who==='me'?'🧜‍♀️ 人魚免死！5 秒內傷害翻倍，快打！':`🧜‍♀️ ${BT.opp.n} 免死 5 秒，傷害翻倍！`)}return d}
 function btElim(){if(!BT||!BT.q)return;const w=shuffle(BT.q.opts.map((_,i)=>i).filter(i=>i!==BT.q.ans));BT.q.elim=w.slice(0,2)}
 /* 我喝藥水 → 對手吃到效果（機器人在本機算；真人透過 Broadcast 傳送效果） */
-function fxTo(k){if(!BT)return;if(BT.bot){const E=BT.opp.ef||(BT.opp.ef={});if(k==='hell')E.hell=1;if(k==='cov')E.cov=Date.now()+3000;if(k==='frz')E.frz=1;if(k==='burn')E.burn=3;if(k==='sil')BT.opp.sil=Date.now()+5000}else{BT.fxn=(BT.fxn||0)+1;BT.fxo=[...(BT.fxo||[]),[BT.fxn,k]].slice(-4)}}
-function fxMe(k,from){const E=BT.ef;if(k==='hell'){E.hell=1;BT.log.unshift(`🤖 ${from} 讓你下一題變成地獄題`)}if(k==='cov'){E.cov=Date.now()+3000;BT.log.unshift(`🌸 ${from} 用櫻花遮住你的單字 3 秒`)}if(k==='frz'){E.frz=1;BT.log.unshift(`❄️ ${from} 冰凍了你：下一題答了也不算`)}if(k==='burn'){E.burn=3;BT.log.unshift(`🔥 ${from} 點燃了你：接下來 3 次答題各 −5`)}if(k==='sil'){BT.sil=Date.now()+5000;BT.log.unshift(`🔮 ${from} 封印了你 5 秒：不能喝藥水、不能放技能`)}}
-function potPass(h,who){const me=who==='me',nm=me?'':BT.opp.n,S=me?BT:BT.opp;
-  if(h==='h2'){S.arcP=1;BT.log.unshift(me?'🏹 技能發動：下一次攻擊傷害 ×1.5':`🏹 ${nm} 技能發動：下一次攻擊 ×1.5`)}
-  if(h==='h4')S.nimm=3;
-  if(h==='h3'){if(me){fxTo('sil');BT.log.unshift('🔮 封印對手 5 秒：他不能喝藥水、不能放技能')}else fxMe('sil',nm)}
-  if(h==='h7'){if(me){BT.easyN=1;if(BT.q&&BT.picked==null)btNextQ()}else{BT.opp.ef=BT.opp.ef||{};BT.opp.ef.easy=1}}
-  if(h==='h11'){if(me){fxTo('burn');BT.log.unshift('🔥 點燃對手：他接下來 3 次答題各 −5')}else fxMe('burn',nm)}
-  if(h==='h10'){S.ancH=S.hp;S.anc=Date.now()+BANC;BT.log.unshift(me?`⏳ 時間錨點：血量鎖在 ${S.hp}，${BANC/1000} 秒後回到這裡`:`⏳ ${nm} 鎖定了時間錨點（${BANC/1000} 秒）`)}
-  if(h==='h3'){if(me){const had=BT.ef.hell||BT.ef.frz||BT.ef.burn>0||BT.ef.cov>Date.now()||(BT.q&&BT.q.hell&&BT.picked==null);BT.ef={};if(BT.q&&BT.q.hell&&BT.picked==null)btNextQ();BT.log.unshift(had?'✨ 解除了所有負面效果':'✨ 淨化（目前沒有負面效果）')}else{BT.opp.ef={};BT.log.unshift(`✨ ${nm} 解除了負面效果`)}}
-  if(h==='h7'){if(me){fxTo('hell');BT.log.unshift('🤖 對手下一題會變成地獄題')}else fxMe('hell',nm)}
-  if(h==='h5'){if(me){if(BT.q&&BT.picked==null)btElim();else BT.elimNext=1;fxTo('cov');BT.log.unshift('🌸 排除兩個錯誤選項，櫻花遮住對手的單字 3 秒')}else{BT.opp.ef=BT.opp.ef||{};BT.opp.ef.elim=1;fxMe('cov',nm)}}
-  if(h==='h6'){if(me){fxTo('frz');BT.log.unshift('❄️ 冰凍對手：他下一題答了也不算')}else fxMe('frz',nm)}}
+function fxTo(k,a,b){if(!BT)return;if(BT.bot){const E=BT.opp.ef||(BT.opp.ef={});if(k==='hell')E.hell=1;if(k==='cov')E.cov=Date.now()+3000;if(k==='frz')E.frz=1;if(k==='burn'){E.burn=Number(a)||3;E.burnV=Number(b)||BURN}if(k==='sil')BT.opp.sil=Date.now()+(Number(a)||5)*1000}else{BT.fxn=(BT.fxn||0)+1;BT.fxo=[...(BT.fxo||[]),[BT.fxn,k]].slice(-4)}}
+function fxMe(k,from,a,b){const E=BT.ef;if(k==='hell'){E.hell=1;BT.log.unshift(`🤖 ${from} 讓你下一題變成地獄題`)}if(k==='cov'){E.cov=Date.now()+3000;BT.log.unshift(`🌸 ${from} 用櫻花遮住你的單字 3 秒`)}if(k==='frz'){E.frz=1;BT.log.unshift(`❄️ ${from} 冰凍了你：下一題答了也不算`)}if(k==='burn'){E.burn=Number(a)||3;E.burnV=Number(b)||BURN;BT.log.unshift(`🔥 ${from} 點燃了你：接下來 ${E.burn} 次答題各 −${E.burnV}`)}if(k==='sil'){BT.sil=Date.now()+(Number(a)||5)*1000;BT.log.unshift(`🔮 ${from} 封印了你 ${Number(a)||5} 秒：不能喝藥水、不能放技能`)}}
+function potPass(h,who){const me=who==='me',nm=me?'':BT.opp.n,S=me?BT:BT.opp,p=PH(h);
+  const DUR=Math.max(1,Math.min(60,PSV(h,'duration_sec',5))),TICK=Math.max(1,Math.min(10,PSV(h,'ticks',3))),BV=PSV(h,'value',5);
+  if(p==='h2'){S.arcP=1;BT.log.unshift(me?'🏹 技能發動：下一次攻擊傷害 ×1.5':`🏹 ${nm} 技能發動：下一次攻擊 ×1.5`)}
+  if(p==='h4')S.nimm=3;
+  if(p==='h3'){if(me){fxTo('sil',DUR);BT.log.unshift(`🔮 封印對手 ${DUR} 秒：他不能喝藥水、不能放技能`)}else fxMe('sil',nm,DUR)}
+  if(p==='h7'){if(me){BT.easyN=1;if(BT.q&&BT.picked==null)btNextQ()}else{BT.opp.ef=BT.opp.ef||{};BT.opp.ef.easy=1}}
+  if(p==='h11'){if(me){fxTo('burn',TICK,BV);BT.log.unshift(`🔥 點燃對手：他接下來 ${TICK} 次答題各 −${BV}`)}else fxMe('burn',nm,TICK,BV)}
+  if(p==='h10'){S.ancH=S.hp;S.anc=Date.now()+DUR*1000;BT.log.unshift(me?`⏳ 時間錨點：血量鎖在 ${S.hp}，${DUR} 秒後回到這裡`:`⏳ ${nm} 鎖定了時間錨點（${DUR} 秒）`)}
+  if(p==='h3'){if(me){const had=BT.ef.hell||BT.ef.frz||BT.ef.burn>0||BT.ef.cov>Date.now()||(BT.q&&BT.q.hell&&BT.picked==null);BT.ef={};if(BT.q&&BT.q.hell&&BT.picked==null)btNextQ();BT.log.unshift(had?'✨ 解除了所有負面效果':'✨ 淨化（目前沒有負面效果）')}else{BT.opp.ef={};BT.log.unshift(`✨ ${nm} 解除了負面效果`)}}
+  if(p==='h7'){if(me){fxTo('hell');BT.log.unshift('🤖 對手下一題會變成地獄題')}else fxMe('hell',nm)}
+  if(p==='h5'){if(me){if(BT.q&&BT.picked==null)btElim();else BT.elimNext=1;fxTo('cov');BT.log.unshift('🌸 排除兩個錯誤選項，櫻花遮住對手的單字 3 秒')}else{BT.opp.ef=BT.opp.ef||{};BT.opp.ef.elim=1;fxMe('cov',nm)}}
+  if(p==='h6'){if(me){fxTo('frz');BT.log.unshift('❄️ 冰凍對手：他下一題答了也不算')}else fxMe('frz',nm)}}
 function btNew(code){return {sa:0,code,cid:CID,resend:0,pollT:null,r:null,hp:hmx(heroOK(st.eq.h)),ef:{},mode:'atk',dmg:0,seen:0,opp:null,q:null,picked:null,over:'',log:[],combo:0,started:false,rew:0,peerSeen:false,peerDisconnected:false,peerGapTimer:null,mmFallbackTimer:null}}
 /* 房間輪詢：真人房每 2.5 秒用 RPC 再確認一次房間狀態（RPC 會回傳自己房間的 status）。
    1. 等待中的房主：確認同學已加入（status=playing）就重新廣播自己的狀態；
@@ -2129,7 +2141,7 @@ function botAct(){if(!BT||!BT.bot||BT.over||!BT.q)return;const o=BT.opp,oh=oppH(
       const [d2,msg]=defend(BT,myH(),d);btFx('atk','opp');
       if(d2>0){hurt(BT,myH(),d2,'me');BT.log.unshift(exe?`👑 ${o.n} 斬殺！你的血量低於 10%，直接被擊倒`:`💥 ${o.n} 打中你 −${d2}`);if(exe)btExe('opp')}else BT.log.unshift(msg)}
     else{o.combo=0;hurt(o,oh,BMISS,'opp');BT.log.unshift(`😵 ${o.n} 答錯，自己 −${BMISS}`)}}
-  const E2=o.ef||{};if(!drank&&E2.burn>0&&o.hp>0&&BT.hp>0){E2.burn--;if(oh==='h4'&&o.nimm>0){o.nimm=0;BT.log.unshift(`🥷 ${o.n} 用忍術擋下了灼燒`)}else if(hurt(o,oh,BURN,'opp'))BT.log.unshift(`🔥 ${o.n} 被灼燒 −${BURN}（還剩 ${E2.burn} 次）`)}
+  const E2=o.ef||{};if(!drank&&E2.burn>0&&o.hp>0&&BT.hp>0){E2.burn--;if(oh==='h4'&&o.nimm>0){o.nimm=0;BT.log.unshift(`🥷 ${o.n} 用忍術擋下了灼燒`)}else if(hurt(o,oh,Number(E2.burnV)||BURN,'opp'))BT.log.unshift(`🔥 ${o.n} 被灼燒 −${BURN}（還剩 ${E2.burn} 次）`)}
   o.mode=o.hp<=BLOW?'def':'atk';
   BT.log=BT.log.slice(0,6);if(BT.hp<=0)btEnd('lose');else if(o.hp<=0)btEnd('win');if(view==='battle')render()}
 function btSend(){if(!BT||!BT.r||!BT.r.ch||!BT.connected)return;const game=BT;btAuto();const qk=game.q&&game.q.w?mmHash(String(game.q.w).toLowerCase()):'',state={sa:game.sa||0,v:1,ready:true,role:game.role||'',roomStarted:!!game.roomStarted,qk,question:game.q?{w:game.q.w,pos:game.q.pos}:null,diff:(game.diff??(game.diff=rng()[1])),n:nick(),f:st.eq.f,h:heroOK(st.eq.h),b:BGS[st.eq.b]?st.eq.b:'b0',lv:level(st.xp),hp:game.hp,mx:hmx(myH()),mode:game.mode,dmg:game.dmg,ex:game.exn||0,ls:game.ls>Date.now()?1:0,fz:game.ef&&game.ef.frz?1:0,fx:game.fxo||[],over:game.over,rs:game.resend||0};const payload={v:1,role:game.role,cid:game.cid,state},signature=JSON.stringify(payload);if(signature===game.sent&&!game.force)return;game.force=0;game.sent=signature;game.r.ch.send({type:'broadcast',event:'state',payload}).catch(()=>{})}
@@ -2161,7 +2173,7 @@ function btPick(i){if(!BT||!BT.q||BT.picked!=null||BT.over||!BT.opp||BT.peerDisc
     else{BT.dmg+=d;if(exe){BT.exn=(BT.exn||0)+1;btExe('me')}BT.log.unshift(exe?`👑 斬殺！${o.n} 血量低於 10%，直接擊倒`:`⚔️ ${BT.q.w} 答對，打 ${o.n} −${d}`)}}
   else{BT.combo=0;hurt(BT,mh,BMISS,'me');BT.log.unshift(`😵 ${BT.q.w} 答錯，自己 −${BMISS}`);btShake('me')}
   if(!ok)markWrong&&markWrong(BT.q.w);
-  if(BT.ef.burn>0&&BT.hp>0&&!(BT.bot&&o.hp<=0)){BT.ef.burn--;if(mh==='h4'&&BT.nimm>0){BT.nimm=0;BT.log.unshift('🥷 忍術擋下了灼燒')}else if(hurt(BT,mh,BURN,'me'))BT.log.unshift(`🔥 灼燒 −${BURN}（還剩 ${BT.ef.burn} 次）`)}
+  if(BT.ef.burn>0&&BT.hp>0&&!(BT.bot&&o.hp<=0)){BT.ef.burn--;if(mh==='h4'&&BT.nimm>0){BT.nimm=0;BT.log.unshift('🥷 忍術擋下了灼燒')}else if(hurt(BT,mh,Number(BT.ef.burnV)||BURN,'me'))BT.log.unshift(`🔥 灼燒 −${BURN}（還剩 ${BT.ef.burn} 次）`)}
   BT.log=BT.log.slice(0,6);if(BT.hp<=0)btEnd('lose');else if(BT.bot&&o.hp<=0)btEnd('win');btSend();render();setTimeout(()=>{if(BT!==game||game.over||game.q!==question||game.picked!==i)return;game.qid=(game.qid||0)+1;btNextQ();btSend();render()},ok?700:2000)}
 /* 計時效果：人魚免死倒數、櫻花遮眼、藥水冷卻 */
 setInterval(()=>{if(!BT||BT.over)return;const now=Date.now(),o=BT.opp;let r=false;
@@ -2193,10 +2205,10 @@ function btHistH(){const L=(st.btHist||[]).slice(0,10);if(!L.length)return '';co
 /* 回血藥水：每場 3 瓶，每瓶 +15，用完冷卻 3 秒 */
 function btStH(){const c=[],n=Date.now();if(BT.ef.frz)c.push('❄️ 你被冰凍：這題答了也不算');if(BT.ls>n)c.push(`🧜‍♀️ 免死 ${Math.ceil((BT.ls-n)/1000)} 秒・傷害 ×2`);if(BT.arcP>0)c.push('🏹 下一擊 ×1.5');if(BT.rv>n)c.push(`👑 復活待命 ${Math.ceil((BT.rv-n)/1000)} 秒`);if(BT.inv>n)c.push(`👑 無敵 ${Math.ceil((BT.inv-n)/1000)} 秒`);if(BT.bot&&BT.opp&&BT.opp.inv>n)c.push('👑 對手無敵中');if(BT.opp&&BT.opp.ls>n)c.push(`🧜‍♀️ 對手免死 ${Math.ceil((BT.opp.ls-n)/1000)} 秒`);if(BT.sil>n)c.push(`🔮 被封印 ${Math.ceil((BT.sil-n)/1000)} 秒`);if(BT.bot&&BT.opp&&BT.opp.sil>n)c.push('🔮 對手被封印');if(BT.anc>n)c.push(`⏳ 錨點 ${Math.ceil((BT.anc-n)/1000)} 秒・會回到 ${BT.ancH} 血`);if(BT.bot&&BT.opp&&BT.opp.anc>n)c.push('⏳ 對手時間錨點中');if(BT.ef.burn>0)c.push(`🔥 你被灼燒：還剩 ${BT.ef.burn} 次`);if(BT.bot&&BT.opp&&BT.opp.ef&&BT.opp.ef.burn>0)c.push(`🔥 對手灼燒中：還剩 ${BT.opp.ef.burn} 次`);return c.length?`<div class="bst">${c.map(x=>`<span>${x}</span>`).join('')}</div>`:''}
 function btPotH(){if(!BT||BT.over||!BT.opp)return '';const n=hnum(myH())-(BT.heals||0),cd=Math.max(0,BCD-(Date.now()-(BT.pcd||0))),mh=myH();
-  if(mh==='h8'){const on=BT.rv>Date.now();return `<button type="button" id="btPot" class="pri" style="flex:none;min-height:48px;padding:0 14px"${n<=0||cd>0||on?' disabled':''}>👑 ${n<=0?'用完了':on?`復活待命 ${Math.ceil((BT.rv-Date.now())/1000)} 秒`:cd>0?`冷卻 ${Math.ceil(cd/1000)} 秒`:'復活'}（${Math.max(0,n)}）</button>`}
+  if(PH(mh)==='h8'){const on=BT.rv>Date.now();return `<button type="button" id="btPot" class="pri" style="flex:none;min-height:48px;padding:0 14px"${n<=0||cd>0||on?' disabled':''}>👑 ${n<=0?'用完了':on?`復活待命 ${Math.ceil((BT.rv-Date.now())/1000)} 秒`:cd>0?`冷卻 ${Math.ceil(cd/1000)} 秒`:'復活'}（${Math.max(0,n)}）</button>`}
   return `<button type="button" id="btPot" class="pri" style="flex:none;min-height:48px;padding:0 14px;display:flex;align-items:center;gap:6px"${n<=0||cd>0||BT.hp>=hmx(mh)||BT.sil>Date.now()?' disabled':''}><b class="potI">＋</b>${n<=0?'用完了':cd>0?`冷卻 ${Math.ceil(cd/1000)} 秒`:`回血 +${hheal(mh)}`}（${Math.max(0,n)}）</button>`}
 function btPotion(){if(!BT||BT.over||!BT.opp)return;if(BT.sil>Date.now()){toast('🔮 被封印中，'+Math.ceil((BT.sil-Date.now())/1000)+' 秒內不能喝藥水');return}const n=hnum(myH())-(BT.heals||0),mh=myH(),mx=hmx(mh);
-  if(mh==='h8'){if(n<=0||Date.now()-(BT.pcd||0)<BCD||BT.rv>Date.now())return;BT.rv=Date.now()+KRVW;BT.heals=(BT.heals||0)+1;BT.pcd=Date.now();BT.log.unshift(`👑 復活待命：${KRVW/1000} 秒內倒下會用 ${KREV} 血復活（對手看不到時間）`);BT.log=BT.log.slice(0,6);btSend();render();return}if(n<=0||Date.now()-(BT.pcd||0)<BCD||BT.hp>=mx)return;
+  if(PH(mh)==='h8'){if(n<=0||Date.now()-(BT.pcd||0)<BCD||BT.rv>Date.now())return;BT.rv=Date.now()+KRVW;BT.heals=(BT.heals||0)+1;BT.pcd=Date.now();BT.log.unshift(`👑 復活待命：${KRVW/1000} 秒內倒下會用 ${KREV} 血復活（對手看不到時間）`);BT.log=BT.log.slice(0,6);btSend();render();return}if(n<=0||Date.now()-(BT.pcd||0)<BCD||BT.hp>=mx)return;
   const h=Math.min(hheal(mh),mx-BT.hp);BT.hp+=h;BT.heals=(BT.heals||0)+1;BT.pcd=Date.now();BT.log.unshift(`喝了回血藥水 +${h}（還剩 ${hnum(mh)-BT.heals} 瓶）`);potPass(mh,'me');BT.log=BT.log.slice(0,6);btAuto();btFx('heal','me');btSend();render();
   const tick=()=>{if(!BT||BT.over)return;render();if(Date.now()-(BT.pcd||0)<BCD)setTimeout(tick,1000)};setTimeout(tick,1000)}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#btPot'))btPotion()});
@@ -2215,6 +2227,7 @@ function vBattle(){btAuto();if(!BT&&!MM&&wFull())return `<h2>⚔️ 單字對戰
   <div class="row">${Object.entries(BOT).map(([k,[nm,ms,x]])=>`<button type="button" data-bot="${k}"${k==='hell'?' class="pri"':''}>${nm}（約 ${(ms/1000).toFixed(ms<2000?1:0)} 秒答一題・勝 +${x} XP）</button>`).join('')}</div>`;
   const o=BT.opp,q=BT.q;
   return `<h2>⚔️ 單字對戰 <span class="note">${BT.bot?(BT.opp&&BT.opp.ai?'隨機配對':'練習模式'):BT.mm?'隨機配對':'房間 '+esc(BT.code)}</span></h2>
+  ${hkSkillH()}
   <div class="arena">${btBg()}${fighter('ftMe',nick()+'（我）',st.eq.f,BT.hp,BT.mode,'l',false,heroOK(st.eq.h),{mx:hmx(myH()),frz:BT.ef.frz,ls:BT.ls,diff:rng()[1]})}<div class="vs">VS</div>${o?fighter('ftOpp',o.n,o.f,o.hp,o.mode,'r',!!BT.bot&&!o.h,o.h||'',{mx:hmx(oppH()),frz:BT.bot?o.ef&&o.ef.frz:o.fz,ls:o.ls,diff:o.diff}):`<div class="ft r wait"><div class="fn">${BT.mm?'正在配對同學…':'等對手進來…'}</div><div class="note">${BT.mm?'已在配對大廳等待（最多 45 秒）':'把代碼 <b>'+esc(BT.code)+'</b> 傳給同學'}</div></div>`}</div>
   ${BT.over?`<div class="empty"><div class="big">${BT.over==='win'?'🏆 勝利！':'💀 戰敗'}</div><p class="note">對手：<b>${esc(BT.opp?BT.opp.n:'')}</b>${btKind()==='真人'?'（真人）':`（${btKind()}）`}</p><p>+${BT.rew} XP</p><div class="row" style="justify-content:center"><button type="button" class="pri" id="btAgain">再來一場</button><button type="button" id="btQuit">離開房間</button></div></div>`
   :`<div class="row" style="justify-content:space-between;align-items:center;margin:2px 0;flex-wrap:nowrap"><span class="note">${BT.mode==='def'?'🛡️ 血量 30 以下：受到的傷害減少 40%':'⚔️ 答對就攻擊・血量 30 以下自動減傷 40%'}</span>${btPotH()}</div>
@@ -2257,7 +2270,7 @@ async function restoreSheet(){if(!STAGE)return;if(db&&!cloudOK){toast('雲端資
   try{const C=gVals(await gmcp.callTool(GSRV,'get_values',{spreadsheetId:GROW_SHEET,range:'英文單字進度!A2:K3000'})),X=gVals(await gmcp.callTool(GSRV,'get_values',{spreadsheetId:GROW_SHEET,range:'英文經驗值!A2:B3000'}));let nw=0,nd=0,nr=0;
     for(const r of C){const w=String(r[0]||'').trim(),b=Number(r[4])||0,wn=Number(r[9])||0;if(!w)continue;if(r[8]&&!all().some(x=>x.w===w)&&r[2])st.custom.push([w,String(r[1]||''),String(r[2]),Math.max(0,LV.indexOf(String(r[10]||'普通')))]);
       const c=st.cards[w];if(b&&(!c||(c.b||0)<b)){st.cards[w]={...(c||{}),b,due:/^\d{4}-\d\d-\d\d$/.test(r[5]||'')?r[5]:today(),r:Number(r[6])||0,w:Number(r[7])||0,t:(c&&c.t)||today()};nw++}
-      if(wn&&!st.wrong[w]){st.wrong[w]={n:wn,ok:0,t:today()};nr++}}
+      if(wn&&!st.wrong[w]){st.wrong[w]={n:wn,ok:0,t:today(),u:Date.now()};nr++}}
     for(const r of X){const d=String(r[0]||''),v=Number(r[1])||0;if(/^\d{4}-\d\d-\d\d$/.test(d)&&v>((st.days[d]||{}).xp||0)){const old=(st.days[d]||{}).xp||0;st.days[d]={...(st.days[d]||{new:0,rev:0,quiz:0}),xp:v};st.xp+=v-old;nd++}}
     save();syncMsg=nw||nd||nr?`已從試算表補回 ${nw} 個單字進度、${nr} 個錯題、${nd} 天經驗值。`:'試算表的進度這裡都有，不需要還原。'}
   catch(e){syncMsg=gErr(e)}render()}
@@ -2490,6 +2503,7 @@ function testEnable(){if(TEST)return;let list=[];try{const j=JSON.parse(localSto
   const pick=list.filter(h=>h&&/^h\d{1,2}$/.test(h.id)&&h.enabled!==false&&(h.stage_only||h.id===TESTHEROQ));
   if(!pick.length){toast('找不到測試角色草稿：請在角色編輯器設定「測試版」或指定 ?hero=');return}
   for(const h of pick)HEROES[h.id]=draftToHero(h);
+  HKSK={};for(const h of pick)HKSK[h.id]=(h.skill&&typeof h.skill==='object')?Object.assign({},h.skill):null;
   TEST=true;try{document.documentElement.classList.add('testmode')}catch(e){}
   if(!document.getElementById('testBadge')){const b=document.createElement('div');b.id='testBadge';b.textContent='🧪 測試模式（不計入正式排行）';document.body.appendChild(b)}
   if(TESTHEROQ&&HEROES[TESTHEROQ])st.eq.h=TESTHEROQ;

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""v2.14 煙霧測試：本機啟動靜態伺服器，用 Chromium 打開公開版與測試版，檢查主控台錯誤與關鍵資料。"""
+"""v2.15 煙霧測試：本機啟動靜態伺服器，用 Chromium 打開公開版與測試版，檢查主控台錯誤與關鍵資料。"""
 import subprocess, sys, time, json, threading, http.server, socketserver, functools, os
 from playwright.sync_api import sync_playwright
 
@@ -57,7 +57,7 @@ def main():
 
         page_test(H, "公開版", [
             ("標題", ev("document.title")),
-            ("版本 v2.14", ev("document.getElementById('buildTag').textContent==='v2.14'")),
+            ("版本 v2.15", ev("document.getElementById('buildTag').textContent==='v2.15'")),
             ("角色 12 位（含 h10/h11）", ev("Object.keys(HEROES).length===12&&HEROES.h10[0]==='時間大師'&&HEROES.h11[0]==='火焰老爺'")),
             ("heroes.json 載入", ev("HEROES.h0[2].includes('4 瓶')")),
             ("單字 6183（basic 2099＋exam 2042＋adv 2042）", ev("all().length===6183")),
@@ -101,7 +101,7 @@ def main():
             ("含角色編輯器分頁", lambda pg: pg.evaluate("document.documentElement.innerHTML.includes('hero-studio.html')&&document.documentElement.innerHTML.includes('角色編輯器')")),
         ])
         page_test(f"http://127.0.0.1:{PORT}/hero-studio.html", "角色編輯器", [
-            ("JSON 可編輯套用：保留自訂欄位、錯誤 JSON 不覆蓋", lambda pg: pg.evaluate("(()=>{document.getElementById('hsGate').style.display='none';window.HS_MAIN();return new Promise(r=>{setTimeout(()=>{try{const ta=()=>document.getElementById('singleJsonView');document.querySelector('.hero-card').click();const o=JSON.parse(ta().value);o.__smoke=1;o.skill=Object.assign({},o.skill,{custom_x:5});delete o.theme.hair;ta().value=JSON.stringify(o);document.getElementById('btnApplyJson').click();const saved=JSON.parse(ta().value);const ok1=ta().tagName==='TEXTAREA'&&saved.__smoke===1&&saved.skill.custom_x===5&&saved.theme&&typeof saved.theme.hair==='string';const before=ta().value;setTimeout(()=>{ta().value='{bad';document.getElementById('btnApplyJson').click();const ok2=document.getElementById('jsonErr').style.display==='block';const st2=JSON.parse(localStorage.getItem('hero_studio_data_v1')).heroes.find(x=>x.id===saved.id);const ok3=!!st2&&st2.__smoke===1&&st2.skill.custom_x===5;r(ok1&&ok2&&ok3&&before.length>0)},400)}catch(e){console.log('SMOKE',e.message);r(false)}},1500)})})()")),
+            ("JSON 只編輯 desc/skill、套用保留自訂欄位、錯誤 JSON 不覆蓋、復原按鈕救回", lambda pg: pg.evaluate("(()=>{document.getElementById('hsGate').style.display='none';window.HS_MAIN();return new Promise(r=>{setTimeout(()=>{try{const ta=()=>document.getElementById('singleJsonView');document.querySelector('.hero-card').click();const o=JSON.parse(ta().value);const keys=Object.keys(o).join(',');const before=ta().value;o.skill.type='burn';o.skill.custom_x=5;o.desc='煙霧測試';ta().value=JSON.stringify(o);document.getElementById('btnApplyJson').click();const ok1=keys==='desc,skill'&&ta().tagName==='TEXTAREA';setTimeout(()=>{const cur=JSON.parse(ta().value);const ok2=cur.desc==='煙霧測試'&&cur.skill.custom_x===5&&cur.skill.type==='burn';ta().value='{bad';document.getElementById('btnApplyJson').click();const ok3=document.getElementById('jsonErr').style.display==='block'&&JSON.parse(before).desc!=='煙霧測試';document.getElementById('btnUndoJson').click();setTimeout(()=>{const u=JSON.parse(ta().value);const ok4=u.desc!=='煙霧測試'&&u.skill.type!=='burn';r(ok1&&ok2&&ok3&&ok4)},400)},400)}catch(e){console.log('SMOKE',e.message);r(false)}},1500)})})()")),
             ("標題", lambda pg: pg.evaluate("document.title")),
             ("未登入顯示管理員登入閘門、不啟動編輯器", lambda pg: pg.evaluate("!!document.getElementById('gEm')&&!window.__hsOk&&document.getElementById('gBody').textContent.includes('管理員')")),
             ("編輯器主程式存在", lambda pg: pg.evaluate("typeof window.HS_MAIN==='function'")),
@@ -111,7 +111,7 @@ def main():
         page_test(f"http://127.0.0.1:{PORT}/index.html?stage=1&hero=h12", "測試模式", [
             ("存檔改用獨立 key、不寫正式存檔", ev("LSKEY==='engtest'&&!localStorage.getItem('engpub1')")),
             ("非管理員不顯示測試標記、不載入草稿角色", ev("!TEST&&!document.getElementById('testBadge')&&!HEROES.h12")),
-            ("管理員（模擬）啟用後：草稿角色＋測試標記＋預設測試角色＋機器人對戰＋不寫對戰紀錄", ev("new Promise(r=>{try{localStorage.setItem('hero_studio_data_v1',JSON.stringify({heroes:[{id:'h12',name:'測試角',enabled:true,stage_only:true,price_diamonds:10,desc:'d',theme:{primary:'#22c55e',secondary:'#bbf7d0'}}]}));testEnable();const a=TEST&&!!HEROES.h12&&st.eq.h==='h12'&&(document.getElementById('testBadge')||{}).textContent==='🧪 測試模式（不計入正式排行）';const b1=(st.btHist||[]).length;mmStart();setTimeout(()=>{const c=!!BT&&!!BT.bot&&view==='battle';if(BT)btEnd('win');const d=(st.btHist||[]).length===b1;r(a&&c&&d)},900)}catch(e){console.log('SMOKE',e.message);r(false)}})")),
+            ("草稿 h9 skill 生效（burn 取代被動、數值參數）＋錯題本答對兩次即移除、雲端合併不復活", ev("new Promise(r=>{try{const H12={id:'h12',name:'測試角',enabled:true,stage_only:true,price_diamonds:10,desc:'d',theme:{primary:'#22c55e',secondary:'#bbf7d0'}};const H9={id:'h9',name:'海之人魚',enabled:true,stage_only:true,desc:'草稿說明',theme:{},assets:{},skill:{type:'burn',name:'測試灼燒',value:7,ticks:2,note:'測試專用'}};localStorage.setItem('hero_studio_data_v1',JSON.stringify({heroes:[H12,H9]}));st.nick='煙霧測試';testEnable();const a=TEST&&!!HEROES.h12&&st.eq.h==='h12'&&(document.getElementById('testBadge')||{}).textContent==='🧪 測試模式（不計入正式排行）';const b1=(st.btHist||[]).length;mmStart();setTimeout(()=>{const c=!!BT&&!!BT.bot&&view==='battle';if(BT)btEnd('win');const d=(st.btHist||[]).length===b1;st.eq.h='h9';const p1=PH('h9')==='h11'&&hnum('h9')===3;mmStart();setTimeout(()=>{BT.hp=50;btPotion();const p2=BT.opp&&BT.opp.ef&&BT.opp.ef.burn===2&&BT.opp.ef.burnV===7;render();const hud=(document.getElementById('hkSkill')||{}).textContent||'';if(BT)btEnd('win');st.wrong={};st.wrong.cash={n:2,ok:1,t:'2026-12-17'};const x=markRight('cash'),y=markRight('cash');const wn=wCnt()===0&&!st.wrong.cash&&!!(st.wfixLog||{}).cash;const now=Date.now();const mm=cloudMergeState({cards:{},wrong:{deposit:{n:6,ok:1,t:'2026-12-17'}},xp:1},{cards:{},wrong:{},wfixLog:{deposit:now},xp:1});const mg=!mm.wrong.deposit;r(a&&c&&d&&p1&&p2&&hud.includes('測試灼燒')&&x===true&&y===false&&wn&&mg)},1000)},900)}catch(e){console.log('SMOKE',e.message);r(false)}})")),
         ])
         b.close()
     srv.shutdown()

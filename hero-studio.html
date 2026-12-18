@@ -379,7 +379,8 @@
   .file-label input { display: none; }
 
   /* JSON preview */
-  textarea.json-edit { width:100%; box-sizing:border-box; min-height:300px; resize:vertical; white-space:pre; overflow:auto; font:12px/1.5 ui-monospace,Menlo,Consolas,monospace; tab-size:2; border-radius:8px; }
+  textarea.json-edit { width:100%; box-sizing:border-box; min-height:260px; resize:vertical; white-space:pre; overflow:auto; font:13px/1.55 ui-monospace,Menlo,Consolas,monospace; tab-size:2; border-radius:8px; background:#0c0e14 !important; color:#c7d2fe !important; border:1px solid #2b3658 !important; caret-color:#c7d2fe; -webkit-text-fill-color:#c7d2fe; opacity:1; }
+  textarea.json-edit::placeholder { color:#6b78a8; -webkit-text-fill-color:#6b78a8; }
   pre.json-view {
     margin: 0;
     padding: 12px;
@@ -1232,14 +1233,16 @@ window.HS_MAIN=function () {
         <!-- 6. 單筆 JSON 預覽 -->
         <section class="card">
           <div class="card-title">
-            6. 目前角色 JSON（可直接修改）
-            <span style="display:flex;gap:6px;flex-wrap:wrap">
-              <button class="btn btn-sm btn-primary" id="btnApplyJson">套用 JSON 修改</button>
-              <button class="btn btn-sm" id="btnCopyOneBottom">一鍵複製此角色 JSON</button>
-            </span>
+            6. 技能機制與說明（skill／desc）
           </div>
-          <p style="font-size:11px;color:var(--muted);margin:0 0 6px">可以直接改下面的 JSON，按「套用 JSON 修改」生效；沒寫到的欄位會保留原值（自訂欄位不會被洗掉）。</p>
-          <textarea class="json-view json-edit" id="singleJsonView" spellcheck="false" autocapitalize="off" autocomplete="off">${esc(JSON.stringify(h, null, 2))}</textarea>
+          <p style="font-size:11px;color:var(--muted);margin:0 0 8px">這裡只編輯這個角色的 <b>desc（角色說明）</b> 與 <b>skill（技能機制）</b>。基本資料、配色、圖片路徑、價格、台詞請用上方表單設定。沒寫到的 skill 欄位會保留原值（自訂欄位不會被洗掉）。</p>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+            <button class="btn btn-sm btn-primary" id="btnApplyJson">套用 JSON 修改</button>
+            <button class="btn btn-sm" id="btnUndoJson" title="復原上一次套用的修改">↩︎ 復原（Undo）</button>
+            <button class="btn btn-sm" id="btnResetSkill" title="把 desc 與 skill 還原成遊戲原廠設定">還原預設</button>
+            <button class="btn btn-sm" id="btnCopyOneBottom">一鍵複製此角色 JSON</button>
+          </div>
+          <textarea class="json-view json-edit" id="singleJsonView" spellcheck="false" autocapitalize="off" autocomplete="off">${esc(skillJsonOf(h))}</textarea>
           <p id="jsonErr" style="display:none;color:#ff8a80;font-weight:600;font-size:12px;margin:6px 0 0;white-space:pre-wrap"></p>
         </section>
       </div>`;
@@ -1256,31 +1259,53 @@ window.HS_MAIN=function () {
     }
     return b === undefined ? a : b;
   }
+  const JUNDO = [];
+  function skillJsonOf(h) { return JSON.stringify({ desc: h.desc || "", skill: h.skill || {} }, null, 2); }
+  function snapOf(h) { return { id: h.id, desc: h.desc || "", skill: JSON.parse(JSON.stringify(h.skill || {})) }; }
+  function curHero() { return data.heroes.find(x => x.id === selectedId); }
   function applyJsonEdit() {
     const ta = document.getElementById("singleJsonView"), err = document.getElementById("jsonErr");
     const fail = m => { if (err) { err.textContent = m; err.style.display = "block"; } };
     if (err) err.style.display = "none";
-    const h = data.heroes.find(x => x.id === selectedId);
+    const h = curHero();
     if (!h || !ta) return;
-    let parsed;
-    try { parsed = JSON.parse(ta.value); }
+    let p;
+    try { p = JSON.parse(ta.value); }
     catch (e) { fail("✗ JSON 語法錯誤：" + (e && e.message ? e.message : e) + "\n（原本資料沒有被改動）"); return; }
-    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) { fail("✗ JSON 必須是單一角色的物件 { ... }（原本資料沒有被改動）"); return; }
-    if (parsed.id !== undefined && (typeof parsed.id !== "string" || !parsed.id.trim())) { fail("✗ id 必須是非空白文字（原本資料沒有被改動）"); return; }
-    if (parsed.assets !== undefined && (typeof parsed.assets !== "object" || Array.isArray(parsed.assets))) { fail("✗ assets 必須是物件 { ... }（原本資料沒有被改動）"); return; }
-    const oldId = h.id, merged = deepMerge(h, parsed), newId = String(merged.id || oldId).trim();
-    if (newId !== oldId) {
-      if (data.heroes.some(x => x !== h && x.id === newId)) { fail("✗ 角色 ID「" + newId + "」已經有別的角色在用（原本資料沒有被改動）"); return; }
-      Object.keys(tempPreviews).forEach(k => { if (k.startsWith(oldId + "::")) { tempPreviews[newId + "::" + k.slice(oldId.length + 2)] = tempPreviews[k]; delete tempPreviews[k]; } });
-    }
-    merged.id = newId;
-    for (const k of Object.keys(h)) if (!(k in merged)) delete h[k];
-    Object.assign(h, merged);
-    selectedId = h.id;
+    let desc, skill, warn = "";
+    if (typeof p === "string") { desc = p; }
+    else if (p && typeof p === "object" && !Array.isArray(p)) {
+      if ("desc" in p) { if (typeof p.desc !== "string") { fail("✗ desc 必須是文字（原本資料沒有被改動）"); return; } desc = p.desc; }
+      if ("skill" in p) { if (!p.skill || typeof p.skill !== "object" || Array.isArray(p.skill)) { fail("✗ skill 必須是物件 { ... }（原本資料沒有被改動）"); return; } skill = p.skill; }
+      const extra = Object.keys(p).filter(k => k !== "desc" && k !== "skill");
+      if (extra.length) warn = "（已忽略 " + extra.join("、") + "，其他欄位請用上方表單修改）";
+    } else { fail("✗ JSON 必須是 { \"desc\": ..., \"skill\": {...} } 或一段文字（原本資料沒有被改動）"); return; }
+    if (desc === undefined && skill === undefined) { fail("✗ 沒有可套用的欄位：請放 desc 或 skill（原本資料沒有被改動）"); return; }
+    if (skill !== undefined && skill.type !== undefined && !SKILL_TYPES.some(x => x.v === skill.type)) { fail("✗ skill.type「" + String(skill.type) + "」不是可用的技能類型：none／burn／rewind／silence／easy_swap／heal／shield／custom（原本資料沒有被改動）"); return; }
+    JUNDO.push(snapOf(h)); if (JUNDO.length > 30) JUNDO.shift();
+    if (desc !== undefined) h.desc = String(desc).slice(0, 300);
+    if (skill !== undefined) h.skill = deepMerge(h.skill || {}, skill);
     saveData(true);
     renderSidebar();
     renderEditor();
-    toast("已套用修改");
+    toast("已套用修改" + warn);
+  }
+  function undoJson() {
+    const snap = JUNDO.pop();
+    if (!snap) { toast("沒有可復原的修改"); return; }
+    const h = data.heroes.find(x => x.id === snap.id);
+    if (!h) { toast("找不到原本的角色，無法復原"); return; }
+    h.desc = snap.desc; h.skill = snap.skill;
+    saveData(true); renderSidebar(); renderEditor();
+    toast("已復原上一步的修改");
+  }
+  function resetSkill() {
+    const h = curHero(); if (!h) return;
+    const g = HSTY[h.id] ? gameHero(h.id, HSTY[h.id]) : normalizeHero({ id: h.id });
+    JUNDO.push(snapOf(h)); if (JUNDO.length > 30) JUNDO.shift();
+    h.desc = g.desc || ""; h.skill = JSON.parse(JSON.stringify(g.skill || {}));
+    saveData(true); renderSidebar(); renderEditor();
+    toast("已還原預設技能與說明");
   }
   function openTestHero() {
     saveData(true);
@@ -1300,7 +1325,7 @@ window.HS_MAIN=function () {
 
   function updateSingleJsonAndHeader(h) {
     const jv = document.getElementById("singleJsonView");
-    if (jv && jv.value !== undefined) jv.value = JSON.stringify(h, null, 2); else if (jv) jv.textContent = JSON.stringify(h, null, 2);
+    if (jv && document.activeElement !== jv) jv.value = skillJsonOf(h);
     const hn = document.getElementById("hdrName");
     if (hn) hn.textContent = h.name;
     const hi = document.getElementById("hdrId");
@@ -1443,10 +1468,10 @@ window.HS_MAIN=function () {
 
     // Copy single JSON
     const copyFn = async () => {
-      const txt = JSON.stringify(h, null, 2);
+      const txt = skillJsonOf(h);
       try {
         await navigator.clipboard.writeText(txt);
-        toast("已複製單筆角色 JSON");
+        toast("已複製此角色的技能 JSON");
       } catch (e) {
         prompt("請手動複製以下 JSON：", txt);
       }
@@ -1456,6 +1481,8 @@ window.HS_MAIN=function () {
     document.getElementById("btnTestTop").addEventListener("click", openTestHero);
     document.getElementById("btnCopyOneBottom").addEventListener("click", copyFn);
     document.getElementById("btnApplyJson").addEventListener("click", applyJsonEdit);
+    document.getElementById("btnUndoJson").addEventListener("click", undoJson);
+    document.getElementById("btnResetSkill").addEventListener("click", resetSkill);
 
     // Open paste modal
     document.getElementById("btnPasteOne").addEventListener("click", () => {
