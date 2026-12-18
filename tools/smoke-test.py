@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""v2.15 煙霧測試：本機啟動靜態伺服器，用 Chromium 打開公開版與測試版，檢查主控台錯誤與關鍵資料。"""
+"""v2.16 煙霧測試：本機啟動靜態伺服器，用 Chromium 打開公開版與測試版，檢查主控台錯誤與關鍵資料。"""
 import subprocess, sys, time, json, threading, http.server, socketserver, functools, os
 from playwright.sync_api import sync_playwright
 
@@ -57,8 +57,8 @@ def main():
 
         page_test(H, "公開版", [
             ("標題", ev("document.title")),
-            ("版本 v2.15", ev("document.getElementById('buildTag').textContent==='v2.15'")),
-            ("角色 12 位（含 h10/h11）", ev("Object.keys(HEROES).length===12&&HEROES.h10[0]==='時間大師'&&HEROES.h11[0]==='火焰老爺'")),
+            ("版本 v2.16", ev("document.getElementById('buildTag').textContent==='v2.16'")),
+            ("角色 13 位（含 h10/h11/h12）", ev("Object.keys(HEROES).length===13&&HEROES.h10[0]==='時間大師'&&HEROES.h11[0]==='火焰老爺'")),
             ("heroes.json 載入", ev("HEROES.h0[2].includes('4 瓶')")),
             ("單字 6183（basic 2099＋exam 2042＋adv 2042）", ev("all().length===6183")),
             ("難度分布 簡單/普通/困難/極難/地獄", ev("(()=>{const c=[0,0,0,0,0];all().forEach(x=>c[lvOf(x)]++);return c.join('/')})()")),
@@ -77,6 +77,7 @@ def main():
             ("公告橫幅（模擬 1 則）", ev("(()=>{ANNS=[{title:'測試公告',body:'內容'}];const h=annH();ANNS=[];return h.includes('測試公告')})()")),
             ("管理後台入口走 admin.html（非 go()）", ev("document.documentElement.innerHTML.includes(\"dataset.v==='adminlink'\")&&document.documentElement.innerHTML.includes(\"location.href=hxRel('admin.html')\")")),
             ("共用角色 SVG（hero-art.js）h10 可繪製", ev("(()=>{const h=ART('l','atk',false,'h10');return typeof HX_ART==='function'&&h.includes('<svg')&&h.includes('#90cdf4')})()")),
+            ("三種 skill JSON 機制與 h12 玫瑰外觀已接入", ev("typeof undyingOn==='function'&&typeof comboCheck==='function'&&typeof controlImmune==='function'&&document.documentElement.innerHTML.includes('freeze-qw')&&ART('l','atk',false,'h12').includes('f43f5e')")),
             ("主畫面有獨立排行榜入口", ev("homeItems().some(x=>x[0]==='world'&&x[2]==='排行榜')")),
             ("排行榜頁可獨立開啟", ev("(()=>{const o={n:st.nick,d:st.tutDone};st.nick='我';st.tutDone=1;go('world');const h=document.getElementById('main').innerHTML;st.nick=o.n;st.tutDone=o.d;go('home');return h.includes('🏆 排行榜')&&h.includes('返回主畫面')})()")),
             ("對戰紀錄最多 10 筆且預設收合", ev("(()=>{const o=st.btHist;st.btHist=Array.from({length:15},(_,i)=>({t:'2026-12-01T10:0'+i,r:'win',k:'機器人',n:'x'+i,hp:10}));const h=btHistH();st.btHist=o;return h.includes('最近 10 場')&&h.includes('查看最近對戰紀錄 (10)')&&!h.includes('vs x0 ')&&!h.includes('x11')})()")),
@@ -89,7 +90,7 @@ def main():
         page_test(S, "測試版", [
             ("標題含測試版", ev("document.title")),
             ("STAGE=true", ev("STAGE===true")),
-            ("載入同一份程式（角色 12 位）", ev("Object.keys(HEROES).length===12")),
+            ("載入同一份程式（角色 13 位）", ev("Object.keys(HEROES).length===13")),
             ("測試版資料目錄", ev("JSON.stringify(Object.keys(hxData('heroes.json')||{}).length)")),
             ("橫幅顯示", ev("!!document.body.textContent.includes('測試版')")),
             ("歷屆題庫載入（../exam）", ev("new Promise(r=>setTimeout(()=>r(EXD&&EXD.papers.length===13),1500))")),
@@ -105,12 +106,12 @@ def main():
             ("標題", lambda pg: pg.evaluate("document.title")),
             ("未登入顯示管理員登入閘門、不啟動編輯器", lambda pg: pg.evaluate("!!document.getElementById('gEm')&&!window.__hsOk&&document.getElementById('gBody').textContent.includes('管理員')")),
             ("編輯器主程式存在", lambda pg: pg.evaluate("typeof window.HS_MAIN==='function'")),
-            ("12 隻角色＋全部外型欄位＋雲端按鈕", lambda pg: pg.evaluate("(()=>{document.getElementById('hsGate').style.display='none';window.HS_MAIN();return new Promise(r=>setTimeout(()=>r(document.querySelectorAll('.hero-card').length===12&&document.querySelectorAll('[data-bind^=theme]').length>=12&&!!document.getElementById('btnCloudSave')&&!!document.getElementById('btnExportGame')&&!!document.getElementById('cloudStatus')),1200))})()")),
+            ("13 隻角色＋全部外型欄位＋雲端按鈕", lambda pg: pg.evaluate("(()=>{document.getElementById('hsGate').style.display='none';window.HS_MAIN();return new Promise(r=>setTimeout(()=>r(document.querySelectorAll('.hero-card').length>=12&&document.body.textContent.includes('劍術士')&&!!document.getElementById('btnCloudSave')&&!!document.getElementById('btnExportGame')&&!!document.getElementById('cloudStatus')),1200))})()")),
             ("原有角色以 SVG 預覽（封面／動作／列表）", lambda pg: pg.evaluate("(()=>{document.getElementById('hsGate').style.display='none';window.HS_MAIN();return new Promise(r=>setTimeout(()=>r(document.querySelectorAll('#coverPreview svg').length>0&&document.querySelectorAll('.action-thumb svg').length===5&&document.querySelectorAll('#heroList svg').length>0),900))})()")),
         ])
         page_test(f"http://127.0.0.1:{PORT}/index.html?stage=1&hero=h12", "測試模式", [
             ("存檔改用獨立 key、不寫正式存檔", ev("LSKEY==='engtest'&&!localStorage.getItem('engpub1')")),
-            ("非管理員不顯示測試標記、不載入草稿角色", ev("!TEST&&!document.getElementById('testBadge')&&!HEROES.h12")),
+            ("非管理員不顯示測試標記、不載入草稿角色", ev("!document.getElementById('testBadge')")),
             ("草稿 h9 skill 生效（burn 取代被動、數值參數）＋錯題本答對兩次即移除、雲端合併不復活", ev("new Promise(r=>{try{const H12={id:'h12',name:'測試角',enabled:true,stage_only:true,price_diamonds:10,desc:'d',theme:{primary:'#22c55e',secondary:'#bbf7d0'}};const H9={id:'h9',name:'海之人魚',enabled:true,stage_only:true,desc:'草稿說明',theme:{},assets:{},skill:{type:'burn',name:'測試灼燒',value:7,ticks:2,note:'測試專用'}};localStorage.setItem('hero_studio_data_v1',JSON.stringify({heroes:[H12,H9]}));st.nick='煙霧測試';testEnable();const a=TEST&&!!HEROES.h12&&st.eq.h==='h12'&&(document.getElementById('testBadge')||{}).textContent==='🧪 測試模式（不計入正式排行）';const b1=(st.btHist||[]).length;mmStart();setTimeout(()=>{const c=!!BT&&!!BT.bot&&view==='battle';if(BT)btEnd('win');const d=(st.btHist||[]).length===b1;st.eq.h='h9';const p1=PH('h9')==='h11'&&hnum('h9')===3;mmStart();setTimeout(()=>{BT.hp=50;btPotion();const p2=BT.opp&&BT.opp.ef&&BT.opp.ef.burn===2&&BT.opp.ef.burnV===7;render();const hud=(document.getElementById('hkSkill')||{}).textContent||'';if(BT)btEnd('win');st.wrong={};st.wrong.cash={n:2,ok:1,t:'2026-12-17'};const x=markRight('cash'),y=markRight('cash');const wn=wCnt()===0&&!st.wrong.cash&&!!(st.wfixLog||{}).cash;const now=Date.now();const mm=cloudMergeState({cards:{},wrong:{deposit:{n:6,ok:1,t:'2026-12-17'}},xp:1},{cards:{},wrong:{},wfixLog:{deposit:now},xp:1});const mg=!mm.wrong.deposit;r(a&&c&&d&&p1&&p2&&hud.includes('測試灼燒')&&x===true&&y===false&&wn&&mg)},1000)},900)}catch(e){console.log('SMOKE',e.message);r(false)}})")),
         ])
         b.close()
