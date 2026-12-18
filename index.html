@@ -307,6 +307,8 @@ body.homev .home .tip{position:absolute;left:0;right:0;bottom:0;padding:8px 12px
 .btCd.go b{font-size:clamp(56px,16vw,110px);color:#fff}
 @keyframes btCdPop{0%{transform:scale(1.6);opacity:.2}100%{transform:scale(1);opacity:1}}
 #btHistTg{width:100%;min-height:44px}
+#testBadge{position:fixed;left:8px;top:calc(env(safe-area-inset-top) + 8px);z-index:9000;background:#d32f2f;color:#fff;font-weight:800;font-size:12px;padding:6px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.35);pointer-events:none}
+html.testmode header::after{content:'🧪';margin-left:6px}
 </style>
 </head>
 <body>
@@ -341,7 +343,7 @@ body.homev .home .tip{position:absolute;left:0;right:0;bottom:0;padding:8px 12px
   </nav>
 </header>
 <main id="main"></main>
-<div class="toast" id="toast"></div><div id="pops" aria-live="polite"></div><div id="tutHole" hidden></div><div id="tut" role="dialog" aria-modal="false" aria-labelledby="tutT" hidden></div><span id="buildTag" title="頁面版本">v2.13</span>
+<div class="toast" id="toast"></div><div id="pops" aria-live="polite"></div><div id="tutHole" hidden></div><div id="tut" role="dialog" aria-modal="false" aria-labelledby="tutT" hidden></div><span id="buildTag" title="頁面版本">v2.14</span>
 <script src="hero-art.js"></script>
 <script>
 {
@@ -349,6 +351,8 @@ body.homev .home .tip{position:absolute;left:0;right:0;bottom:0;padding:8px 12px
 
 /* ---------- v2.8 資料檔載入：data/*.json 為準，index.html 內建的只是備援（沒有 JSON 時使用） ---------- */
 const STAGE=/測試版/.test(document.title),__DATAREL=(STAGE?'../':'');
+const TESTQ=/[?&]stage=1(&|$)/.test(location.search),TESTHEROQ=((location.search.match(/[?&]hero=([\w-]{1,20})/)||[])[1]||'');
+let TEST=false;
 function hxJson(p){try{const x=new XMLHttpRequest();x.open('GET',p,false);x.send(null);if(x.status!==200)return null;return JSON.parse(x.responseText)}catch(e){return null}}
 function hxData(f){return hxJson(__DATAREL+(STAGE?'data/staging/':'data/')+f)||(STAGE?hxJson(__DATAREL+'data/'+f):null)}
 const hxRel=p=>__DATAREL+p;
@@ -695,7 +699,7 @@ worth|adj.|值得的|This museum is worth visiting.|這間博物館很值得去�
 const DIFF_BASE={"absent":0,"accept":0,"active":0,"add":0,"address":0,"adult":0,"advice":0,"afraid":0,"agree":0,"allow":0,"arrive":0,"basic":0,"bill":0,"borrow":0,"burn":0,"business":0,"busy":0,"calm":0,"cash":0,"chance":0,"change":0,"cheap":0,"check":0,"choice":0,"common":0,"company":0,"compare":0,"continue":0,"cost":0,"count":0,"decide":0,"difference":0,"difficult":0,"direction":0,"discuss":0,"download":0,"enjoy":0,"enough":0,"example":0,"exercise":0,"expect":0,"expensive":0,"explain":0,"fail":0,"famous":0,"fill":0,"final":0,"follow":0,"foreign":0,"form":0,"free":0,"goal":0,"guess":0,"healthy":0,"helpful":0,"holiday":0,"honest":0,"huge":0,"imagine":0,"interest":0,"invite":0,"item":0,"language":0,"lend":0,"lose":0,"market":0,"meeting":0,"member":0,"message":0,"mistake":0,"modern":0,"moment":0,"notice":0,"offer":0,"order":0,"own":0,"pack":0,"pay":0,"plan":0,"popular":0,"possible":0,"practice":0,"prepare":0,"present":0,"price":0,"promise":0,"protect":0,"public":0,"reach":0,"reason":0,"receive":0,"relax":0,"repair":0,"reply":0,"report":0,"return":0,"save":0,"serious":0,"service":0,"share":0,"spend":0,"store":0,"surprise":0,"total":0,"tourist":0,"traffic":0,"trouble":0,"useful":0,"waste":0,"achieve":2,"admire":2,"advertisement":2,"ancient":2,"announce":2,"anxious":2,"apologize":2,"appointment":2,"appreciate":2,"apply":2,"approach":2,"argue":2,"arrange":2,"attend":2,"attitude":2,"attract":2,"audience":2,"available":2,"average":2,"aware":2,"balance":2,"benefit":2,"brand":2,"budget":2,"cancel":2,"career":2,"challenge":2,"citizen":2,"comfortable":2,"communicate":2,"competition":2,"complain":2,"concern":2,"confident":2,"confirm":2,"connect":2,"consider":2,"contact":2,"contain":2,"convenient":2,"conversation":2,"courage":2,"crowded":2,"customer":2,"damage":2,"decrease":2,"degree":2,"delay":2,"demand":2,"depend":2,"economy":2,"effort":2,"electricity":2,"employ":2,"encourage":2,"environment":2,"equal":2,"especially":2,"examine":2,"exchange":2,"familiar":2,"finance":2,"flight":2,"focus":2,"frequent":2,"gain":2,"graduate":2,"handle":2,"ignore":2,"immediately":2,"improve":2,"income":2,"independent":2,"influence":2,"injure":2,"instead":2,"interview":2,"invest":2,"knowledge":2,"limit":2,"loan":2,"local":2,"manage":2,"measure":2,"method":2,"opportunity":2,"organize":2,"patient":2,"permit":2,"pollution":2,"positive":2,"prevent":2,"private":2,"profit":2,"provide":2,"purpose":2,"quantity":2,"realize":2,"recently":2,"recommend":2,"reduce":2,"remind":2,"rent":2,"request":2,"require":2,"reserve":2,"responsible":2,"review":2,"risk":2,"sale":2,"satisfy":2,"schedule":2,"staff":2,"stock":2,"suggest":2,"supply":2,"survey":2,"tax":2,"technology":2,"temperature":2,"transfer":2,"upset":2,"valuable":2,"warn":2,"wealth":2,"credit card":2,"anniversary":3,"annual":3,"bargain":3,"deposit":3,"receipt":3,"refund":3,"shipping":3};
 const LV=['簡單','普通','困難','極難','地獄'],lvOf=x=>{const l=x.lv!=null?x.lv:1,n=String(x.w||'').replace(/[^A-Za-z]/g,'').length;return l<=1&&n<=6?0:l>=3&&n>=10?4:l},dlH=(x,btn)=>btn?`<button type="button" class="dl dl${lvOf(x)}" data-dl="${esc(x.w)}" title="點一下換難度" style="min-height:30px;padding:2px 10px">${LV[lvOf(x)]}</button>`:`<span class="dl dl${lvOf(x)}">${LV[lvOf(x)]}</span>`;
 const BASE=WORDS_RAW.split('\n').map(l=>l.split('|')).filter(x=>x[0]).map(x=>({w:x[0].trim(),pos:(x[1]||'').trim(),zh:(x[2]||'').trim(),lv:DIFF_BASE[x[0].trim()]??(x[6]!==''&&x[6]!=null&&isFinite(+x[6])?Math.max(0,Math.min(4,+x[6])):1),ex:(x[3]||'').trim(),exz:(x[4]||'').trim(),tags:(x[5]||'日常高頻').split(',').map(t=>t.trim()).filter(Boolean)}));
-const EXAM='2027-04-24',LSKEY=STAGE?'eng1':'engpub1',GROW_SHEET='1hvRjlR2GXkIcMwxI1jZetG-opW9Py-GuIsxLVNoqTz4',GROW_URL='https://claude.ai/artifact/K6gDYeQSXszNb1NRXUDgWb',N1_URL='https://claude.ai/artifact/9krU8My2DX48fB2Dz2NRB5',GSRV='Google Sheets';
+const EXAM='2027-04-24',LSKEY=TESTQ?(STAGE?'eng1test':'engtest'):(STAGE?'eng1':'engpub1'),GROW_SHEET='1hvRjlR2GXkIcMwxI1jZetG-opW9Py-GuIsxLVNoqTz4',GROW_URL='https://claude.ai/artifact/K6gDYeQSXszNb1NRXUDgWb',N1_URL='https://claude.ai/artifact/9krU8My2DX48fB2Dz2NRB5',GSRV='Google Sheets';
 /* Google 表單：作者建好表單後填入（預先填入連結裡的 entry 編號）。沒填時，回報改成「複製內容」。 */
 const FORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSdelQdDoq9dmEPFIZ00tLlyuVZZuQ1D3brE4MShl3qhYevceA/viewform',e:{type:'251491387',name:'1066204754',word:'292710296',text:'1207957951',stats:'96878133',email:'978560427'}};
 const FORM_PREFILL=()=>Object.values(FORM.e).some(Boolean);
@@ -1560,7 +1564,7 @@ const sugClean=a=>(Array.isArray(a)?a:[]).slice(-30).filter(r=>Array.isArray(r)&
 let LBW=null,lbOn=false,lbErr='',lbUid='',lbLast='',lbT=0,lbNo=false,lbChannel=null;
 async function lbLoad(){if(!cloudClient)return;const {data,error}=await cloudClient.from('hero_leaderboard_public').select('nickname,avatar_key,score').order('score',{ascending:false}).limit(200);if(error)throw error;LBW=(data||[]).map(r=>({id:'',key:'',n:String(r.nickname||'玩家').slice(0,12),xp:Math.max(0,Number(r.score)||0),f:'fr0',t:'auto',avatar_key:String(r.avatar_key||'a0')}));lbErr='';if(view==='world'||view==='friends'&&lbMode==='world')render()}
 function lbWatch(){if(lbOn||!cloudClient)return;lbOn=true;lbLoad().catch(e=>{lbErr='讀不到雲端排行：'+(e.message||'請檢查排行榜 SQL');if(view==='friends')render()})}
-function lbPush(now){clearTimeout(lbT);if(STAGE||!cloudClient||!cloudSession||!lbUid||!nick()||lbNo)return;if(!now){lbT=setTimeout(()=>lbPush(true),4000);return}
+function lbPush(now){clearTimeout(lbT);if(TESTQ)return;if(STAGE||!cloudClient||!cloudSession||!lbUid||!nick()||lbNo)return;if(!now){lbT=setTimeout(()=>lbPush(true),4000);return}
   if(st.lbOff||!st.lbJoin){cloudClient.from('hero_leaderboard').delete().eq('user_id',lbUid).then(({error})=>{if(error)lbErr='退出排行失敗：'+error.message});return}
   const a=st.eq.a||'a0',avatar_key=/^(a0|av\d{1,2}|ahh\d{1,2})$/.test(a)&&a!=='a0'&&ownK('a').includes(a)?a:'a0',c={user_id:lbUid,nickname:String(nick()).slice(0,12),avatar_key,score:Math.max(0,Math.floor(Number(st.xp)||0))},k=JSON.stringify(c);if(k===lbLast)return;lbLast=k;cloudClient.from('hero_leaderboard').upsert(c,{onConflict:'user_id'}).then(({error})=>{if(error){lbLast='';lbNo=true;lbErr='排行榜上傳失敗：'+error.message;if(view==='world'||view==='friends'&&lbMode==='world')render()}})}
 function lbAdd(i){const f=(LBW||[])[i];if(!f||f.id===st.uid)return;return sendReq(f);const had=!!st.friends[f.id];const {key,...c}=f;st.friends={...st.friends,[f.id]:{...c,added:(st.friends[f.id]||{}).added||today()}};save();render();toast(had?`已更新 ${f.n} 的成績`:`已加 ${f.n} 為好友！`)}
@@ -1818,7 +1822,7 @@ async function contribute(words,src){if(STAGE||!words.length)return;
   catch(e){shareSt.err=(e&&e.code)||'error';try{localStorage.setItem('enPend',JSON.stringify(rows))}catch(x){}}
   try{localStorage.setItem('enShare',JSON.stringify(shareSt))}catch(e){}}
 let rkLast='',rkAt=0,rkRow=0,rkT=null;
-function rkPush(){if(STAGE||shNo||!st.uid||!nick()||(st.lbOff||!st.lbJoin))return;const c=myCard(),k=JSON.stringify({...c,at:''});if(k===rkLast)return;
+function rkPush(){if(TESTQ||STAGE||shNo||!st.uid||!nick()||(st.lbOff||!st.lbJoin))return;const c=myCard(),k=JSON.stringify({...c,at:''});if(k===rkLast)return;
   const w=120000-(Date.now()-rkAt);if(w>0){clearTimeout(rkT);rkT=setTimeout(rkPush,w+500);return}rkAt=Date.now();rkLast=k;
   (async()=>{try{const m=await shUse();
     if(!rkRow){const V=getV(await m.callTool(SHEETS,'get_values',{spreadsheetId:SH,range:RKTAB+'!A1:A2000'}));const i=V.findIndex(r=>r&&r[0]==='u'+st.uid);rkRow=i>=0?i+1:0}
@@ -1939,7 +1943,7 @@ const accPath=()=>'data/users/'+lbUid+'/save';
 async function accLoad(){if(STAGE||!db||!lbUid)return;
   try{const s=await db.doc(accPath()).get();if(s&&s.exists){const v=clone(s.data());if(v&&v.st&&v.st.cards){const c=norm(v.st);if((c.xp||0)>(st.xp||0)||!nick()){st=c;saveLocal();render();if(c.xp)toast('已從你的 登入帳號讀回進度')}}}accOK=true;accSave(true)}
   catch(e){accNo=true;accOK=true;if(view==='me')render()}}
-function accSave(now){if(STAGE||!accOK||accNo||!db||!lbUid||!nick())return;clearTimeout(accT);if(!now){accT=setTimeout(()=>accSave(true),2500);return}
+function accSave(now){if(TESTQ||STAGE||!accOK||accNo||!db||!lbUid||!nick())return;clearTimeout(accT);if(!now){accT=setTimeout(()=>accSave(true),2500);return}
   db.doc(accPath()).set({st:clone(st),at:new Date().toISOString()}).then(()=>{accAt=new Date().toLocaleString('zh-TW');if(view==='me')render()}).catch(()=>{accNo=true;if(view==='me')render()})}
 function accSt(){if(STAGE)return '測試版的進度存在這個網頁的雲端和這台裝置。';
   if(!db||!lbUid)return '<b>你的進度</b>目前只存在<b>這台裝置的這個瀏覽器</b>。帳號雲端同步尚未接上；目前資料只保存在這台裝置的瀏覽器。';
@@ -1992,7 +1996,7 @@ async function cloudSendCode(){const e=($('cloudEmail')||{}).value||cloudEmail;c
   cloudBusy=true;cloudRender();try{const {error}=await cloudClient.auth.signInWithOtp({email:cloudEmail,options:{shouldCreateUser:true,emailRedirectTo:location.origin+location.pathname}});if(error)throw error;cloudOtpSent=true;cloudMessage='登入信已寄出';cloudError=''}catch(e){const m=e.message||'';cloudError=/email address not authorized/i.test(m)?'這個專案尚未設定可寄給一般玩家的登入信。請先在 Supabase Auth 設定自訂 SMTP。':/redirect.*not.*allow|not.*allow.*redirect/i.test(m)?'Supabase 尚未允許這個遊戲網址回跳；請在 Auth → URL Configuration 加入 GitHub Pages 網址。':m||'寄送登入信失敗，請稍後再試。'}finally{cloudBusy=false;cloudRender()}}
 async function cloudVerifyCode(){const token=(($('cloudOtp')||{}).value||'').replace(/\s/g,'');cloudError='';if(!token){cloudError='請輸入郵件收到的驗證碼。';cloudRender();return}cloudBusy=true;cloudRender();try{const {error}=await cloudClient.auth.verifyOtp({email:cloudEmail,token,type:'email'});if(error)throw error;cloudOtpSent=false;cloudError=''}catch(e){cloudError=e.message||'驗證碼錯誤或已過期，請重新寄送。'}finally{cloudBusy=false;cloudRender()}}
 async function cloudSignOut(){if(!cloudClient)return;cloudBusy=true;cloudRender();try{const {error}=await cloudClient.auth.signOut();if(error)throw error;cloudMessage='已登出；本機存檔保留。';cloudError=''}catch(e){cloudError=e.message||'登出失敗。'}finally{cloudBusy=false;cloudRender()}}
-async function cloudSaveNow(){if(!cloudClient||!cloudSession||!cloudReady||cloudBusy)return;if(view==='battle'){clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>cloudSaveNow(),2500);return}const startedAtSeq=cloudChangeSeq;cloudBusy=true;cloudError='';cloudMessage='正在和雲端合併存檔…';cloudRender();
+async function cloudSaveNow(){if(TESTQ||!cloudClient||!cloudSession||!cloudReady||cloudBusy)return;if(view==='battle'){clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>cloudSaveNow(),2500);return}const startedAtSeq=cloudChangeSeq;cloudBusy=true;cloudError='';cloudMessage='正在和雲端合併存檔…';cloudRender();
   try{let done=false;for(let attempt=0;attempt<6;attempt++){
     const uid=cloudSession.user.id;let {data:row,error}=await cloudClient.from('game_saves').select('state,revision,updated_at').eq('user_id',uid).maybeSingle();if(error)throw error;if(view==='battle'){cloudTimer=setTimeout(()=>cloudSaveNow(),2500);return}
     if(!row){const payload={user_id:uid,state:cloudData(st),revision:1};const ins=await cloudClient.from('game_saves').insert(payload).select('revision,updated_at').maybeSingle();if(ins.error){if(ins.error.code==='23505')continue;throw ins.error}cloudRevision=Number(ins.data&&ins.data.revision||1);cloudSavedAt=ins.data&&ins.data.updated_at||new Date().toISOString();cloudMessage='已建立並同步雲端存檔。';done=true;break}
@@ -2107,7 +2111,7 @@ const BOT={easy:['簡單',6000,10],hard:['困難',3500,15],xhard:['極難',2500,
 const AIN=['小安','阿哲','Mina','柏宇','子晴','Kevin','品妤','冠廷','Yuki','宥辰','思妤','承恩','Amy','家豪','欣怡','Leo','詠晴','睿哲','Ruby','奕廷','佳穎','Ken','雅筑','宇翔','Nina','俊傑','芷晴','Ian','于婷','昱翔'];
 let MM=null;
 const mmHash=t=>{let h=2166136261;for(const c of t)h=Math.imul(h^c.charCodeAt(0),16777619);return (h>>>0).toString(36).toUpperCase().slice(0,6)};
-async function mmStart(){if(wFull()){toast(`錯題本滿了（${wCnt()} / ${wCap()}），先克服錯題才能對戰`);go('battle');return}if(BT)btLeave();mmStop();if(!cloudClient||!cloudSession){toast('隨機真人配對需要先登入；未登入仍可選機器人。');welcomeAuthOpen=true;go('home');return}MM={t0:Date.now(),sec:0};go('battle');MM.tk=setInterval(()=>{if(!MM)return;MM.sec=Math.floor((Date.now()-MM.t0)/1000);const e=document.getElementById('mmSec');if(e)e.textContent=MM.sec},1000);try{await btJoin('',{matchmaking:true});if(MM&&!(BT&&BT.mm&&!BT.opp&&!BT.over)){mmStop();if(BT)btAiMatch()}}catch(e){if(MM){mmStop();toast('真人配對失敗：'+(e.message||'請稍後再試'))}}}
+async function mmStart(){if(TESTQ){if(BT)btLeave();toast('測試模式不進入真人配對，改為機器人對戰');go('battle');btAiMatch();return}if(wFull()){toast(`錯題本滿了（${wCnt()} / ${wCap()}），先克服錯題才能對戰`);go('battle');return}if(BT)btLeave();mmStop();if(!cloudClient||!cloudSession){toast('隨機真人配對需要先登入；未登入仍可選機器人。');welcomeAuthOpen=true;go('home');return}MM={t0:Date.now(),sec:0};go('battle');MM.tk=setInterval(()=>{if(!MM)return;MM.sec=Math.floor((Date.now()-MM.t0)/1000);const e=document.getElementById('mmSec');if(e)e.textContent=MM.sec},1000);try{await btJoin('',{matchmaking:true});if(MM&&!(BT&&BT.mm&&!BT.opp&&!BT.over)){mmStop();if(BT)btAiMatch()}}catch(e){if(MM){mmStop();toast('真人配對失敗：'+(e.message||'請稍後再試'))}}}
 function mmStop(){if(!MM)return;clearInterval(MM.tk);try{MM.r&&MM.r.ch&&MM.r.ch.untrack()}catch(e){}try{MM.r&&MM.r.leave&&MM.r.leave()}catch(e){}MM=null;lobbyPush()}
 function btAiMatch(){if(MM)mmStop();const ks=['easy','easy','hard','hard','xhard','hell'],k=ks[Math.floor(Math.random()*ks.length)],hs=Object.keys(HEROES).filter(h=>h!=='h7'),h=hs[Math.floor(Math.random()*hs.length)];
   const lv={easy:[2,6],hard:[5,10],xhard:[8,13],hell:[11,16]}[k];btBot(k);if(!BT)return;BT.opp={...BT.opp,n:AIN[Math.floor(Math.random()*AIN.length)],h,ai:1,diff:({easy:0,hard:2,xhard:3,hell:4}[k]??0),lv:lv[0]+Math.floor(Math.random()*(lv[1]-lv[0]+1)),f:['fr0','fr0','fr1','fr2'][Math.floor(Math.random()*4)]};BT.opp.hp=hmx(h);render()}
@@ -2139,7 +2143,7 @@ function btPeers(L){if(!BT)return;const peers=(Array.isArray(L)?L:[]).filter(p=>
     if(Array.isArray(o.fx))for(const f of o.fx.slice(-4)){const id=Array.isArray(f)?+f[0]:0,k=Array.isArray(f)?f[1]:'';if(id>(BT.fxSeen||0)&&['hell','cov','frz','burn','sil'].includes(k)&&!BT.over){BT.fxSeen=id;fxMe(k,on)}}}
   else if(BT.peerSeen){/* Broadcast 是事件式；沒收到新訊息不代表對手離線，不清除對局狀態。 */}else{BT.opp=null;BT.roomStarted=false}
   BT.log=BT.log.slice(0,6);if(!BT.over&&BT.hp<=0)btEnd('lose');else if(!BT.over&&BT.opp&&BT.opp.hp<=0&&BT.started)btEnd('win');btSend();if(view==='battle')render()}
-function btEnd(r){if(BT.over)return;BT.over=r;stopRoomPoll(BT);if(BT.peerGapTimer)clearTimeout(BT.peerGapTimer);if(BT.mmFallbackTimer)clearTimeout(BT.mmFallbackTimer);battleSound(r==='win'?'win':'lose');try{st.btHist=[{t:(()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`})(),n:String(BT.opp?BT.opp.n:'？').slice(0,14),r,k:btKind(),h:BT.opp&&BT.opp.h||(BT.bot?'h7':''),hp:BT.hp},...(st.btHist||[])].slice(0,10)}catch(e){}if(BT.tm)clearTimeout(BT.tm);BT.log.unshift(r==='win'?'🏆 你贏了！':'💀 你輸了…');const x=r==='win'?(BT.bot?BOT[BT.bot][2]:15):5;gain(x,'battle');BT.rew=x;pop(r==='win'?'🏆':'⚔️',r==='win'?`對戰勝利 +${x} XP`:`對戰結束 +${x} XP`,'');btSend()}
+function btEnd(r){if(BT.over)return;BT.over=r;stopRoomPoll(BT);if(BT.peerGapTimer)clearTimeout(BT.peerGapTimer);if(BT.mmFallbackTimer)clearTimeout(BT.mmFallbackTimer);battleSound(r==='win'?'win':'lose');if(!TESTQ)try{st.btHist=[{t:(()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`})(),n:String(BT.opp?BT.opp.n:'？').slice(0,14),r,k:btKind(),h:BT.opp&&BT.opp.h||(BT.bot?'h7':''),hp:BT.hp},...(st.btHist||[])].slice(0,10)}catch(e){}if(BT.tm)clearTimeout(BT.tm);BT.log.unshift(r==='win'?'🏆 你贏了！':'💀 你輸了…');const x=r==='win'?(BT.bot?BOT[BT.bot][2]:15):5;gain(x,'battle');BT.rew=x;pop(r==='win'?'🏆':'⚔️',r==='win'?`對戰勝利 +${x} XP`:`對戰結束 +${x} XP`,'');btSend()}
 function btNextQ(){if(!BT||BT.over)return;const game=BT,[lo,hi]=rng(),words=all();let src=words.filter(x=>{const d=lvOf(x);return d>=lo&&d<=hi}),hell=false;
   if(game.ef&&game.ef.hell){game.ef.hell=0;let h=[];for(const t of [4,3,2]){h=words.filter(x=>{const d=lvOf(x);return d>=Math.max(t,lo)&&d<=hi});if(h.length>=4)break}if(h.length){src=h;hell=true}}
   if(game.easyN){game.easyN=0;const e=words.filter(x=>lvOf(x)===0);if(e.length>=4){src=e;hell=false}}
@@ -2475,8 +2479,23 @@ document.addEventListener('keydown',e=>{if(view!=='exam'&&!(view==='wrong'&&wron
   if(s.heroPrice!=null)VPRICE=Math.max(0,Number(s.heroPrice)||0)}catch(e){}})();
 /* ---------- v2.9 管理員掛接：白名單(admins)／公告／單字覆寫／回報表。全部靜默失敗，不影響單字與對戰 ---------- */
 let ANNS=[],WOV=null,annT=0;
+/* ---------- 🧪 獨立測試模式：網址 ?stage=1&hero=<id>，且登入者必須是 public.admins 管理員 ----------
+   只載入 localStorage 的角色編輯器草稿（stage_only:true 或 ?hero= 指定的那隻）；不寫入正式排行榜／對戰紀錄，不進真人配對。 */
+function draftToHero(h){const t=(h&&h.theme)||{},hex=v=>/^#[0-9a-f]{6}$/i.test(String(v||''))?v:null,sx={};
+  if(hex(t.primary))sx.c1=t.primary;if(hex(t.secondary))sx.c2=t.secondary;if(hex(t.hair))sx.hair=t.hair;if(hex(t.cape))sx.cape=t.cape;if(hex(t.em))sx.em=t.em;
+  if(t.acc)sx.acc=t.acc;if(t.long)sx.long=1;if(t.skirt)sx.skirt=1;if(t.nocape)sx.nocape=1;if(t.tail)sx.tail=1;if(t.bot)sx.bot=1;
+  if(hex(t.sk0)&&hex(t.sk1))sx.sk=[t.sk0,t.sk1];
+  return [String(h.name||h.id).slice(0,12),Math.max(0,Number(h.price_diamonds)||0),String(h.desc||''),sx]}
+function testEnable(){if(TEST)return;let list=[];try{const j=JSON.parse(localStorage.getItem('hero_studio_data_v1')||'null');if(j&&Array.isArray(j.heroes))list=j.heroes}catch(e){}
+  const pick=list.filter(h=>h&&/^h\d{1,2}$/.test(h.id)&&h.enabled!==false&&(h.stage_only||h.id===TESTHEROQ));
+  if(!pick.length){toast('找不到測試角色草稿：請在角色編輯器設定「測試版」或指定 ?hero=');return}
+  for(const h of pick)HEROES[h.id]=draftToHero(h);
+  TEST=true;try{document.documentElement.classList.add('testmode')}catch(e){}
+  if(!document.getElementById('testBadge')){const b=document.createElement('div');b.id='testBadge';b.textContent='🧪 測試模式（不計入正式排行）';document.body.appendChild(b)}
+  if(TESTHEROQ&&HEROES[TESTHEROQ])st.eq.h=TESTHEROQ;
+  header();render();toast('已進入測試模式：草稿角色 '+pick.map(h=>h.id).join('、'));}
 function adminCheck(uid){if(!cloudClient||!uid||adminCheck.on===uid)return;adminCheck.on=uid;
-  cloudClient.from('admins').select('user_id').eq('user_id',uid).maybeSingle().then(({data,error})=>{const v=!error&&!!data;if(v!==isOwner){isOwner=v;header();if(view==='home')render()}},(()=>{}))}
+  cloudClient.from('admins').select('user_id').eq('user_id',uid).maybeSingle().then(({data,error})=>{const v=!error&&!!data;if(v!==isOwner){isOwner=v;header();if(view==='home')render()}if(v&&TESTQ)testEnable()},(()=>{}))}
 async function socialLoad(){if(!cloudClient)return;
   try{const {data,error}=await cloudClient.from('announcements').select('id,title,body,created_at').eq('active',true).order('created_at',{ascending:false}).limit(5);if(!error&&Array.isArray(data)){ANNS=data;if(view==='home'||view==='today')render()}}catch(e){}
   try{const {data,error}=await cloudClient.from('word_overrides').select('w,pos,zh,ex,exz,tags,disabled');if(!error&&Array.isArray(data)){const m={};for(const o of data)if(o&&o.w)m[String(o.w).toLowerCase()]=o;WOV=m;allC=null;render()}}catch(e){}}

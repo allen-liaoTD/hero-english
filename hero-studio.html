@@ -379,6 +379,7 @@
   .file-label input { display: none; }
 
   /* JSON preview */
+  textarea.json-edit { width:100%; box-sizing:border-box; min-height:300px; resize:vertical; white-space:pre; overflow:auto; font:12px/1.5 ui-monospace,Menlo,Consolas,monospace; tab-size:2; border-radius:8px; }
   pre.json-view {
     margin: 0;
     padding: 12px;
@@ -471,6 +472,7 @@
       </label>
       <a class="btn" href="./admin.html">← 返回管理後台</a>
       <button class="btn btn-primary" id="btnCloudSave" title="把所有角色存到 Supabase">☁️ 存到雲端</button>
+      <button class="btn btn-primary" id="btnTestTop" title="以新分頁開啟獨立測試模式（只有管理員可測試）">🧪 獨立測試此角色</button>
       <button class="btn" id="btnCloudLoad" title="從 Supabase 讀回最新存檔">☁️ 從雲端載入</button>
       <button class="btn" id="btnExport">匯出 heroes.json</button>
       <button class="btn" id="btnExportGame" title="只含遊戲需要的 name／price／desc／style">匯出遊戲用 heroes.json</button>
@@ -985,6 +987,7 @@ window.HS_MAIN=function () {
             </div>
           </div>
           <div class="editor-actions">
+            <button class="btn btn-sm btn-primary" id="btnTest">🧪 獨立測試此角色</button>
             <button class="btn btn-sm" id="btnDup">複製角色</button>
             <button class="btn btn-sm" id="btnCopyOne">複製單筆 JSON</button>
             <button class="btn btn-sm" id="btnPasteOne">貼上單筆 JSON</button>
@@ -1229,16 +1232,62 @@ window.HS_MAIN=function () {
         <!-- 6. 單筆 JSON 預覽 -->
         <section class="card">
           <div class="card-title">
-            6. 目前角色 JSON 預覽
-            <button class="btn btn-sm" id="btnCopyOneBottom">一鍵複製此角色 JSON</button>
+            6. 目前角色 JSON（可直接修改）
+            <span style="display:flex;gap:6px;flex-wrap:wrap">
+              <button class="btn btn-sm btn-primary" id="btnApplyJson">套用 JSON 修改</button>
+              <button class="btn btn-sm" id="btnCopyOneBottom">一鍵複製此角色 JSON</button>
+            </span>
           </div>
-          <pre class="json-view" id="singleJsonView">${esc(JSON.stringify(h, null, 2))}</pre>
+          <p style="font-size:11px;color:var(--muted);margin:0 0 6px">可以直接改下面的 JSON，按「套用 JSON 修改」生效；沒寫到的欄位會保留原值（自訂欄位不會被洗掉）。</p>
+          <textarea class="json-view json-edit" id="singleJsonView" spellcheck="false" autocapitalize="off" autocomplete="off">${esc(JSON.stringify(h, null, 2))}</textarea>
+          <p id="jsonErr" style="display:none;color:#ff8a80;font-weight:600;font-size:12px;margin:6px 0 0;white-space:pre-wrap"></p>
         </section>
       </div>`;
 
     bindEditorEvents(h);
   }
 
+  function deepMerge(a, b) {
+    if (Array.isArray(a) || Array.isArray(b)) return b === undefined ? a : b;
+    if (a && b && typeof a === "object" && typeof b === "object") {
+      const o = Object.assign({}, a);
+      for (const k of Object.keys(b)) o[k] = deepMerge(a[k], b[k]);
+      return o;
+    }
+    return b === undefined ? a : b;
+  }
+  function applyJsonEdit() {
+    const ta = document.getElementById("singleJsonView"), err = document.getElementById("jsonErr");
+    const fail = m => { if (err) { err.textContent = m; err.style.display = "block"; } };
+    if (err) err.style.display = "none";
+    const h = data.heroes.find(x => x.id === selectedId);
+    if (!h || !ta) return;
+    let parsed;
+    try { parsed = JSON.parse(ta.value); }
+    catch (e) { fail("✗ JSON 語法錯誤：" + (e && e.message ? e.message : e) + "\n（原本資料沒有被改動）"); return; }
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) { fail("✗ JSON 必須是單一角色的物件 { ... }（原本資料沒有被改動）"); return; }
+    if (parsed.id !== undefined && (typeof parsed.id !== "string" || !parsed.id.trim())) { fail("✗ id 必須是非空白文字（原本資料沒有被改動）"); return; }
+    if (parsed.assets !== undefined && (typeof parsed.assets !== "object" || Array.isArray(parsed.assets))) { fail("✗ assets 必須是物件 { ... }（原本資料沒有被改動）"); return; }
+    const oldId = h.id, merged = deepMerge(h, parsed), newId = String(merged.id || oldId).trim();
+    if (newId !== oldId) {
+      if (data.heroes.some(x => x !== h && x.id === newId)) { fail("✗ 角色 ID「" + newId + "」已經有別的角色在用（原本資料沒有被改動）"); return; }
+      Object.keys(tempPreviews).forEach(k => { if (k.startsWith(oldId + "::")) { tempPreviews[newId + "::" + k.slice(oldId.length + 2)] = tempPreviews[k]; delete tempPreviews[k]; } });
+    }
+    merged.id = newId;
+    for (const k of Object.keys(h)) if (!(k in merged)) delete h[k];
+    Object.assign(h, merged);
+    selectedId = h.id;
+    saveData(true);
+    renderSidebar();
+    renderEditor();
+    toast("已套用修改");
+  }
+  function openTestHero() {
+    saveData(true);
+    const h = data.heroes.find(x => x.id === selectedId);
+    if (!h || !h.id) { toast("請先選擇角色"); return; }
+    window.open("./index.html?stage=1&hero=" + encodeURIComponent(h.id), "_blank", "noopener");
+  }
   function setByPath(obj, path, val) {
     const keys = path.split(".");
     let cur = obj;
@@ -1251,7 +1300,7 @@ window.HS_MAIN=function () {
 
   function updateSingleJsonAndHeader(h) {
     const jv = document.getElementById("singleJsonView");
-    if (jv) jv.textContent = JSON.stringify(h, null, 2);
+    if (jv && jv.value !== undefined) jv.value = JSON.stringify(h, null, 2); else if (jv) jv.textContent = JSON.stringify(h, null, 2);
     const hn = document.getElementById("hdrName");
     if (hn) hn.textContent = h.name;
     const hi = document.getElementById("hdrId");
@@ -1403,7 +1452,10 @@ window.HS_MAIN=function () {
       }
     };
     document.getElementById("btnCopyOne").addEventListener("click", copyFn);
+    const t1 = document.getElementById("btnTest"); if (t1) t1.addEventListener("click", openTestHero);
+    document.getElementById("btnTestTop").addEventListener("click", openTestHero);
     document.getElementById("btnCopyOneBottom").addEventListener("click", copyFn);
+    document.getElementById("btnApplyJson").addEventListener("click", applyJsonEdit);
 
     // Open paste modal
     document.getElementById("btnPasteOne").addEventListener("click", () => {
