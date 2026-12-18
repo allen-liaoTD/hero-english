@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""v2.17 煙霧測試：本機啟動靜態伺服器，用 Chromium 打開公開版與測試版，檢查主控台錯誤與關鍵資料。"""
+"""v2.18 煙霧測試：本機啟動靜態伺服器，用 Chromium 打開公開版與測試版，檢查主控台錯誤與關鍵資料。"""
 import subprocess, sys, time, json, threading, http.server, socketserver, functools, os
 from playwright.sync_api import sync_playwright
 
@@ -23,8 +23,9 @@ def main():
     fails = []
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path="/usr/bin/chromium", args=["--no-sandbox"])
-        def page_test(url, label, checks):
+        def page_test(url, label, checks, init=None):
             ctx = b.new_context(viewport={"width": 390, "height": 844}, user_agent="Mozilla/5.0 (Linux; Android 13) Chrome/120 Mobile Safari/537.36")
+            if init: ctx.add_init_script(init)
             ctx.route("**/fonts.googleapis.com/**", lambda r: r.abort())
             ctx.route("**/fonts.gstatic.com/**", lambda r: r.abort())
             pg = ctx.new_page()
@@ -57,7 +58,7 @@ def main():
 
         page_test(H, "公開版", [
             ("標題", ev("document.title")),
-            ("版本 v2.17", ev("document.getElementById('buildTag').textContent==='v2.17'")),
+            ("版本 v2.18", ev("document.getElementById('buildTag').textContent==='v2.18'")),
             ("角色 13 位（含 h10/h11/h12）", ev("Object.keys(HEROES).length===13&&HEROES.h10[0]==='時間大師'&&HEROES.h11[0]==='火焰老爺'")),
             ("heroes.json 載入", ev("HEROES.h0[2].includes('4 瓶')")),
             ("單字 6183（basic 2099＋exam 2042＋adv 2042）", ev("all().length===6183")),
@@ -110,6 +111,9 @@ def main():
             ("13 隻角色＋全部外型欄位＋雲端按鈕", lambda pg: pg.evaluate("(()=>{document.getElementById('hsGate').style.display='none';window.HS_MAIN();return new Promise(r=>setTimeout(()=>r(document.querySelectorAll('.hero-card').length>=12&&document.body.textContent.includes('劍術士')&&!!document.getElementById('btnCloudSave')&&!!document.getElementById('btnExportGame')&&!!document.getElementById('cloudStatus')),1200))})()")),
             ("原有角色以 SVG 預覽（封面／動作／列表）", lambda pg: pg.evaluate("(()=>{document.getElementById('hsGate').style.display='none';window.HS_MAIN();return new Promise(r=>setTimeout(()=>r(document.querySelectorAll('#coverPreview svg').length>0&&document.querySelectorAll('.action-thumb svg').length===5&&document.querySelectorAll('#heroList svg').length>0),900))})()")),
         ])
+        page_test(f"http://127.0.0.1:{PORT}/hero-studio.html", "編輯器舊草稿", [
+            ("舊草稿缺少 h12 時自動補上、人魚自訂資料保留、連擊覺醒參數面板可存", lambda pg: pg.evaluate("(()=>{document.getElementById('hsGate').style.display='none';window.HS_MAIN();return new Promise(r=>setTimeout(()=>{const d=JSON.parse(localStorage.getItem('hero_studio_data_v1')||'{}');const c=[...document.querySelectorAll('.hero-card')].find(x=>x.dataset.id==='h12');if(c)c.click();setTimeout(()=>{const a=!!(d.heroes||[]).find(x=>x.id==='h12');const b=(d.heroes.find(x=>x.id==='h9')||{}).desc==='草稿說明';const el=document.querySelector('[data-bind=\"skill.awaken_combo\"]');const panel=!!el;if(el){el.value='3';el.dispatchEvent(new Event('input'))}setTimeout(()=>{const e=JSON.parse(localStorage.getItem('hero_studio_data_v1')).heroes.find(x=>x.id==='h12');r(a&&b&&panel&&e&&e.skill.type==='combo_awaken'&&e.skill.awaken_combo===3)},600)},700)},1500))})()")),
+        ], init='localStorage.setItem("hero_studio_data_v1",JSON.stringify({v:1,heroes:[{id:"h9",name:"海之人魚",enabled:true,stage_only:true,desc:"草稿說明",theme:{},assets:{},skill:{type:"undying_extend"}}]}))')
         page_test(f"http://127.0.0.1:{PORT}/index.html?stage=1&hero=h12", "測試模式", [
             ("存檔改用獨立 key、不寫正式存檔", ev("LSKEY==='engtest'&&!localStorage.getItem('engpub1')")),
             ("非管理員不顯示測試標記、不載入草稿角色", ev("!document.getElementById('testBadge')")),

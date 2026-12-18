@@ -697,14 +697,25 @@ window.HS_MAIN=function () {
     return out;
   }
 
+  /* 本機／雲端草稿若缺少新版預設角色（例如 h12 劍術士），自動補上，不覆蓋既有修改 */
+  function ensureDefaultHeroes() {
+    let added = [];
+    for (const d of defaultData().heroes) {
+      if (!data.heroes.some(x => x.id === d.id)) { data.heroes.push(JSON.parse(JSON.stringify(d))); added.push(d.id); }
+    }
+    if (added.length) { try { sortHeroes(); saveData(true); } catch (e) { console.warn("ensureDefaultHeroes save:", e); } }
+    return added;
+  }
+    let HSTY = {}, hadCloudCheck = false, cloudSuppress = false, cloudTimer = null, cloudUid = null, cloudLast = null;
+  let hadLocal = false;
   let data = loadData();
+  ensureDefaultHeroes();
   let selectedId = data.heroes[0] ? data.heroes[0].id : null;
   let currentFilter = "all";
   let searchQuery = "";
   // Temporary in-memory preview URLs (not saved to localStorage so storage stays tiny)
   const tempPreviews = {};
 
-  let hadLocal = false;
   function loadData() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -765,7 +776,6 @@ window.HS_MAIN=function () {
   }
 
   /* ===== 遊戲角色（data/heroes.json）→ 編輯器格式 ===== */
-  let HSTY = {}, hadCloudCheck = false, cloudSuppress = false, cloudTimer = null, cloudUid = null, cloudLast = null;
   const CLOUD_TABLE = "hero_studio", CLOUD_ID = "main";
 
   function gameHero(id, g) {
@@ -797,6 +807,7 @@ window.HS_MAIN=function () {
         }
         if (added) { sortHeroes(); saveData(true); }
       }
+      ensureDefaultHeroes(); renderSidebar(); renderEditor();
     } catch (e) { console.warn("載入遊戲角色失敗", e); }
     renderSidebar(); renderEditor(); cloudBoot();
   }).catch(() => { cloudBoot(); });
@@ -862,6 +873,8 @@ window.HS_MAIN=function () {
     if (!confirm(`要用雲端的 ${list.length} 隻角色取代目前畫面上的資料嗎？（更新時間 ${new Date(row.updated_at).toLocaleString("zh-TW")}）\n本機暫存會被蓋掉，請先確認不需要本機版本。`)) return;
     cloudSuppress = true;
     data = { v: row.data.v || 1, updated_at: row.updated_at, heroes: list.map(normalizeHero) };
+    const miss = ensureDefaultHeroes();
+    if (miss.length) setTimeout(() => toast("雲端草稿缺少 " + miss.join("、") + "，已補上預設資料"), 50);
     sortHeroes(); selectedId = data.heroes[0].id; cloudLast = row.updated_at;
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
     cloudSuppress = false;
@@ -1225,6 +1238,21 @@ window.HS_MAIN=function () {
             <div class="field"><label>觸發次數（ticks）</label><input type="number" min="0" data-bind="skill.ticks" data-type="num" value="${esc(h.skill.ticks)}" /></div>
             <div class="field"><label>持續秒數（duration_sec）</label><input type="number" min="0" data-bind="skill.duration_sec" data-type="num" value="${esc(h.skill.duration_sec)}" /></div>
           </div>
+          ${h.skill.type === "combo_awaken" ? (() => {
+            const sv = (k, d) => Number(h.skill[k]) > 0 ? Number(h.skill[k]) : d;
+            const b = sv("value", 2), cap = sv("max_atk", 16), curve = [1, 2, 3, 4].map(n => Math.min(cap, b * Math.pow(2, n - 1)));
+            return `<div class="card" style="margin-top:12px;background:#2a0f18;border:1px solid #be123c">
+              <div class="card-title" style="color:#fde68a">🌹 連擊覺醒專屬參數（combo_awaken）</div>
+              <div class="grid">
+                <div class="field"><label>初始傷害（value）</label><input type="number" min="1" step="1" data-bind="skill.value" data-type="num" value="${esc(h.skill.value)}" /></div>
+                <div class="field"><label>傷害上限（max_atk）</label><input type="number" min="1" step="1" data-bind="skill.max_atk" data-type="num" value="${esc(sv("max_atk", 16))}" /></div>
+                <div class="field"><label>覺醒所需連對（awaken_combo）</label><input type="number" min="1" step="1" data-bind="skill.awaken_combo" data-type="num" value="${esc(sv("awaken_combo", 4))}" /></div>
+                <div class="field"><label>答錯暫停秒數（wrong_self_stun_sec）</label><input type="number" min="1" step="1" data-bind="skill.wrong_self_stun_sec" data-type="num" value="${esc(sv("wrong_self_stun_sec", 5))}" /></div>
+              </div>
+              <p style="font-size:12px;color:#fde68a;margin:8px 0 0">傷害預覽（連對 1→4）：<b>${curve.join(" → ")}</b>；第 ${sv("awaken_combo", 4)} 連對覺醒：免疫冰凍／封印／櫻花遮眼，金色玫瑰外框。喝水回血＝解除控制並直接覺醒。</p>
+              <p style="font-size:12px;color:var(--muted);margin:6px 0 0">改完按「🧪 獨立測試此角色」，在 <code>?stage=1</code> 測試模式驗證；正式版不受影響。</p>
+            </div>`;
+          })() : ""}
           <div class="field" style="margin-top:12px;">
             <label>給程式／自己的技能說明（note）</label>
             <input type="text" data-bind="skill.note" placeholder="例如：對戰喝藥水時灼燒對手 3 次各扣 5 血" value="${esc(h.skill.note)}" />
@@ -1295,7 +1323,7 @@ window.HS_MAIN=function () {
       if (extra.length) warn = "（已忽略 " + extra.join("、") + "，其他欄位請用上方表單修改）";
     } else { fail("✗ JSON 必須是 { \"desc\": ..., \"skill\": {...} } 或一段文字（原本資料沒有被改動）"); return; }
     if (desc === undefined && skill === undefined) { fail("✗ 沒有可套用的欄位：請放 desc 或 skill（原本資料沒有被改動）"); return; }
-    if (skill !== undefined && skill.type !== undefined && !SKILL_TYPES.some(x => x.v === skill.type)) { fail("✗ skill.type「" + String(skill.type) + "」不是可用的技能類型：none／burn／rewind／silence／easy_swap／heal／shield／custom（原本資料沒有被改動）"); return; }
+    if (skill !== undefined && skill.type !== undefined && !SKILL_TYPES.some(x => x.v === skill.type)) { fail("✗ skill.type「" + String(skill.type) + "」不是可用的技能類型：none／burn／rewind／silence／easy_swap／heal／shield／custom／undying_extend／freeze／combo_awaken（原本資料沒有被改動）"); return; }
     JUNDO.push(snapOf(h)); if (JUNDO.length > 30) JUNDO.shift();
     if (desc !== undefined) h.desc = String(desc).slice(0, 300);
     if (skill !== undefined) h.skill = deepMerge(h.skill || {}, skill);
@@ -1388,6 +1416,7 @@ window.HS_MAIN=function () {
         saveData();
         updateSingleJsonAndHeader(h);
         renderSidebar();
+        if (path === "skill.type") renderEditor();
       });
     });
 
