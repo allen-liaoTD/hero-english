@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""v2.16 煙霧測試：本機啟動靜態伺服器，用 Chromium 打開公開版與測試版，檢查主控台錯誤與關鍵資料。"""
+"""v2.17 煙霧測試：本機啟動靜態伺服器，用 Chromium 打開公開版與測試版，檢查主控台錯誤與關鍵資料。"""
 import subprocess, sys, time, json, threading, http.server, socketserver, functools, os
 from playwright.sync_api import sync_playwright
 
@@ -57,7 +57,7 @@ def main():
 
         page_test(H, "公開版", [
             ("標題", ev("document.title")),
-            ("版本 v2.16", ev("document.getElementById('buildTag').textContent==='v2.16'")),
+            ("版本 v2.17", ev("document.getElementById('buildTag').textContent==='v2.17'")),
             ("角色 13 位（含 h10/h11/h12）", ev("Object.keys(HEROES).length===13&&HEROES.h10[0]==='時間大師'&&HEROES.h11[0]==='火焰老爺'")),
             ("heroes.json 載入", ev("HEROES.h0[2].includes('4 瓶')")),
             ("單字 6183（basic 2099＋exam 2042＋adv 2042）", ev("all().length===6183")),
@@ -78,6 +78,7 @@ def main():
             ("管理後台入口走 admin.html（非 go()）", ev("document.documentElement.innerHTML.includes(\"dataset.v==='adminlink'\")&&document.documentElement.innerHTML.includes(\"location.href=hxRel('admin.html')\")")),
             ("共用角色 SVG（hero-art.js）h10 可繪製", ev("(()=>{const h=ART('l','atk',false,'h10');return typeof HX_ART==='function'&&h.includes('<svg')&&h.includes('#90cdf4')})()")),
             ("三種 skill JSON 機制與 h12 玫瑰外觀已接入", ev("typeof undyingOn==='function'&&typeof comboCheck==='function'&&typeof controlImmune==='function'&&document.documentElement.innerHTML.includes('freeze-qw')&&ART('l','atk',false,'h12').includes('f43f5e')")),
+            ("h12 連擊倍增／覺醒免控／答錯暫停／喝水覺醒邏輯", ev("typeof comboDmg==='function'&&typeof comboHeal==='function'&&typeof comboStunned==='function'&&document.documentElement.innerHTML.includes('.fig.awk')&&document.documentElement.innerHTML.includes('wrong_self_stun_sec')")),
             ("主畫面有獨立排行榜入口", ev("homeItems().some(x=>x[0]==='world'&&x[2]==='排行榜')")),
             ("排行榜頁可獨立開啟", ev("(()=>{const o={n:st.nick,d:st.tutDone};st.nick='我';st.tutDone=1;go('world');const h=document.getElementById('main').innerHTML;st.nick=o.n;st.tutDone=o.d;go('home');return h.includes('🏆 排行榜')&&h.includes('返回主畫面')})()")),
             ("對戰紀錄最多 10 筆且預設收合", ev("(()=>{const o=st.btHist;st.btHist=Array.from({length:15},(_,i)=>({t:'2026-12-01T10:0'+i,r:'win',k:'機器人',n:'x'+i,hp:10}));const h=btHistH();st.btHist=o;return h.includes('最近 10 場')&&h.includes('查看最近對戰紀錄 (10)')&&!h.includes('vs x0 ')&&!h.includes('x11')})()")),

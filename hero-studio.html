@@ -666,7 +666,7 @@ window.HS_MAIN=function () {
           theme: { primary: "#be123c", secondary: "#fde68a", hair: "#2b1a2f", cape: "#7f1d1d", em: "#fbbf24", acc: "rose" },
           assets: { cover: "", avatar: "", svg_id: "h12", actions: { idle: "", attack: "", hurt: "", win: "", lose: "" } },
           stats: { hp: 100, base_atk: 16, potions: 3, dmg_reduce_pct: 0, crit_chance_pct: 0, crit_mult: 1.5, bonus_time_sec: 0, easy_swap_count: 0 },
-          skill: { type: "combo_awaken", name: "玫瑰覺醒", trigger: "on_correct", value: 3, ticks: 3, duration_sec: 8, note: "連續答對後覺醒，免疫冰凍、封印、櫻花遮眼。" },
+          skill: { type: "combo_awaken", name: "玫瑰覺醒", trigger: "on_correct", value: 2, max_atk: 16, awaken_combo: 4, wrong_self_stun_sec: 5, note: "連對傷害 2→4→8→16；第 4 連對覺醒免控，答錯暫停 5 秒，喝水立即覺醒。" },
           lines: { intro: "玫瑰與劍，準備好了。", win: "覺醒吧，玫瑰之劍！", lose: "劍尖……還不夠快。" },
           voice: { intro: "", win: "", lose: "" }
         }
