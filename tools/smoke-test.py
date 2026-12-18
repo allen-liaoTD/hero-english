@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""v2.10 煙霧測試：本機啟動靜態伺服器，用 Chromium 打開公開版與測試版，檢查主控台錯誤與關鍵資料。"""
+"""v2.11 煙霧測試：本機啟動靜態伺服器，用 Chromium 打開公開版與測試版，檢查主控台錯誤與關鍵資料。"""
 import subprocess, sys, time, json, threading, http.server, socketserver, functools, os
 from playwright.sync_api import sync_playwright
 
@@ -57,7 +57,7 @@ def main():
 
         page_test(H, "公開版", [
             ("標題", ev("document.title")),
-            ("版本 v2.10", ev("document.getElementById('buildTag').textContent==='v2.10'")),
+            ("版本 v2.11", ev("document.getElementById('buildTag').textContent==='v2.11'")),
             ("角色 12 位（含 h10/h11）", ev("Object.keys(HEROES).length===12&&HEROES.h10[0]==='時間大師'&&HEROES.h11[0]==='火焰老爺'")),
             ("heroes.json 載入", ev("HEROES.h0[2].includes('4 瓶')")),
             ("單字 6183（basic 2099＋exam 2042＋adv 2042）", ev("all().length===6183")),
@@ -92,6 +92,12 @@ def main():
             ("標題", lambda pg: pg.evaluate("document.title")),
             ("未登入顯示登入閘門", lambda pg: pg.evaluate("!!document.getElementById('em')&&document.body.textContent.includes('管理後台')")),
             ("沒有寫死密碼／管理員名單", lambda pg: pg.evaluate("!/password|pwd|adminPass/i.test(document.documentElement.innerHTML)")),
+            ("含角色編輯器分頁", lambda pg: pg.evaluate("document.documentElement.innerHTML.includes('hero-studio.html')&&document.documentElement.innerHTML.includes('角色編輯器')")),
+        ])
+        page_test(f"http://127.0.0.1:{PORT}/hero-studio.html", "角色編輯器", [
+            ("標題", lambda pg: pg.evaluate("document.title")),
+            ("未登入顯示管理員登入閘門、不啟動編輯器", lambda pg: pg.evaluate("!!document.getElementById('gEm')&&!window.__hsOk&&document.getElementById('gBody').textContent.includes('管理員')")),
+            ("編輯器主程式存在", lambda pg: pg.evaluate("typeof window.HS_MAIN==='function'")),
         ])
         b.close()
     srv.shutdown()

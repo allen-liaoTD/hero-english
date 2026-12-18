@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>角色編輯器｜勇士學英文 管理後台</title>
+<style>
+  :root {
+    --bg: #0c0e14;
+    --panel: #151822;
+    --panel-2: #1c202d;
+    --panel-3: #24293a;
+    --border: #2a3044;
+    --border-hi: #3f4866;
+    --text: #eef1f7;
+    --muted: #939db5;
+    --accent: #f59e0b;
+    --accent-soft: rgba(245, 158, 11, 0.16);
+    --blue: #60a5fa;
+    --green: #34d399;
+    --red: #f87171;
+    --purple: #c084fc;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+    height: 100%;
+  }
+  button, input, select, textarea {
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--text);
+  }
+  .app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+  }
+  /* Topbar */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 18px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-logo {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    color: #0c0e14;
+    font-size: 15px;
+  }
+  .brand-title { font-weight: 700; font-size: 15px; letter-spacing: 0.3px; }
+  .brand-sub { font-size: 11px; color: var(--muted); }
+  .save-pill {
+    font-size: 12px;
+    color: var(--green);
+    background: rgba(52, 211, 153, 0.12);
+    border: 1px solid rgba(52, 211, 153, 0.28);
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    color: var(--text);
+    padding: 7px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .btn:hover { background: var(--panel-3); border-color: var(--border-hi); }
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #111318;
+  }
+  .btn-primary:hover { background: #fbbf24; border-color: #fbbf24; }
+  .btn-danger { color: var(--red); border-color: rgba(248, 113, 113, 0.35); background: rgba(248, 113, 113, 0.08); }
+  .btn-danger:hover { background: rgba(248, 113, 113, 0.18); }
+  .btn-sm { padding: 5px 9px; font-size: 12px; border-radius: 7px; }
+
+  /* Workspace */
+  .workspace {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+  /* Left sidebar */
+  .sidebar {
+    width: 300px;
+    flex-shrink: 0;
+    background: var(--panel);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .side-head {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .search-input {
+    width: 100%;
+    padding: 8px 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--accent); }
+  .filter-row { display: flex; gap: 6px; }
+  .filter-chip {
+    flex: 1;
+    text-align: center;
+    padding: 4px 6px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    color: var(--muted);
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .filter-chip.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: #fbbf24;
+    font-weight: 600;
+  }
+  .hero-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .hero-card {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .hero-card:hover { border-color: var(--border-hi); background: var(--panel-3); }
+  .hero-card.active {
+    border-color: var(--accent);
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.13), var(--panel-2));
+    box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.25);
+  }
+  .hero-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 15px;
+    color: #fff;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: var(--panel-3);
+  }
+  .hero-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-meta { flex: 1; min-width: 0; }
+  .hero-row-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .hero-name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hero-id { font-size: 11px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, monospace; }
+  .hero-sub { font-size: 11px; color: var(--muted); margin-top: 2px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .pill {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 600;
+    border: 1px solid transparent;
+  }
+  .pill-stage { background: rgba(192, 132, 252, 0.15); color: #d8b4fe; border-color: rgba(192, 132, 252, 0.35); }
+  .pill-off { background: rgba(248, 113, 113, 0.14); color: #fca5a5; border-color: rgba(248, 113, 113, 0.35); }
+  .pill-on { background: rgba(52, 211, 153, 0.12); color: #6ee7b7; border-color: rgba(52, 211, 153, 0.3); }
+  .mini-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+  .mini-tag {
+    font-size: 10px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: var(--bg);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .mini-tag.ok { color: #93c5fd; border-color: rgba(96, 165, 250, 0.38); background: rgba(96, 165, 250, 0.1); }
+  .side-foot {
+    padding: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .side-foot .btn { width: 100%; justify-content: center; }
+
+  /* Main editor panel */
+  .editor {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px 60px;
+    min-width: 0;
+  }
+  .editor-inner { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+  .editor-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .editor-title-wrap { display: flex; align-items: center; gap: 12px; }
+  .editor-badge {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: grid; place-items: center; font-weight: 800; font-size: 17px;
+    color: #fff; border: 1px solid rgba(255,255,255,0.16);
+    overflow: hidden;
+  }
+  .editor-badge img { width: 100%; height: 100%; object-fit: cover; }
+  .editor-title { font-size: 20px; font-weight: 800; margin: 0; }
+  .editor-subtitle { font-size: 12px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, monospace; }
+  .editor-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+  .card-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #fbbf24;
+    letter-spacing: 0.3px;
+    margin: 0 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .card-hint { font-size: 11px; color: var(--muted); font-weight: 400; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .span-2 { grid-column: span 2; }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .field input[type="text"],
+  .field input[type="number"],
+  .field select,
+  .field textarea {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    outline: none;
+    transition: border-color 0.14s ease;
+  }
+  .field textarea { resize: vertical; min-height: 60px; }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
+  .color-row { display: flex; gap: 8px; align-items: center; }
+  .color-row input[type="color"] {
+    width: 40px; height: 34px; padding: 2px; border-radius: 7px;
+    background: var(--bg); border: 1px solid var(--border); cursor: pointer;
+  }
+
+  .toggle-row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
+  .toggle {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 7px 11px; border-radius: 8px;
+    background: var(--bg); border: 1px solid var(--border);
+    cursor: pointer; user-select: none; font-size: 12px; font-weight: 600;
+  }
+  .toggle input { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; }
+
+  /* Tag editor */
+  .tags-box { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag-item {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 8px; border-radius: 6px;
+    background: var(--accent-soft); border: 1px solid rgba(245, 158, 11, 0.35);
+    color: #fcd34d; font-size: 12px; font-weight: 600;
+  }
+  .tag-item button {
+    border: none; background: transparent; color: #fcd34d; cursor: pointer;
+    padding: 0 2px; font-size: 13px; line-height: 1;
+  }
+  .tag-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .tag-preset {
+    padding: 3px 8px; border-radius: 6px; font-size: 11px; cursor: pointer;
+    background: var(--panel-2); border: 1px solid var(--border); color: var(--muted);
+  }
+  .tag-preset:hover { color: var(--text); border-color: var(--border-hi); }
+
+  /* Media previews */
+  .cover-layout { display: grid; grid-template-columns: 190px 1fr; gap: 16px; align-items: start; }
+  .preview-box {
+    width: 190px; aspect-ratio: 3 / 4; border-radius: 12px;
+    background: radial-gradient(circle at 50% 35%, #232a3d, #0d1017);
+    border: 1px dashed var(--border-hi);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    overflow: hidden; position: relative; text-align: center; padding: 10px;
+    color: var(--muted); font-size: 11px;
+  }
+  .preview-box img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+  .preview-box.square { width: 84px; aspect-ratio: 1 / 1; }
+  .actions-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  .action-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .action-head { display: flex; justify-content: space-between; align-items: center; }
+  .action-name { font-weight: 700; font-size: 12px; }
+  .action-key { font-size: 10px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, monospace; }
+  .action-thumb {
+    width: 100%; aspect-ratio: 1 / 1; border-radius: 8px;
+    background: var(--panel); border: 1px dashed var(--border);
+    display: grid; place-items: center; overflow: hidden;
+    font-size: 11px; color: var(--muted); position: relative;
+  }
+  .action-thumb img { width: 100%; height: 100%; object-fit: contain; }
+  .action-card input[type="text"] {
+    width: 100%; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 6px; padding: 5px 7px; font-size: 11px; outline: none;
+  }
+  .action-card input[type="text"]:focus { border-color: var(--accent); }
+  .file-label {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 600;
+    background: var(--panel-2); border: 1px solid var(--border); color: var(--blue);
+    cursor: pointer; text-align: center;
+  }
+  .file-label:hover { background: var(--panel-3); border-color: var(--blue); }
+  .file-label input { display: none; }
+
+  /* JSON preview */
+  pre.json-view {
+    margin: 0;
+    padding: 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 12px;
+    color: #c7d2fe;
+    overflow-x: auto;
+    max-height: 280px;
+  }
+
+  /* Empty state */
+  .empty {
+    text-align: center;
+    padding: 80px 20px;
+    color: var(--muted);
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72);
+    display: none; align-items: center; justify-content: center;
+    padding: 16px; z-index: 100;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    width: 100%; max-width: 620px;
+    background: var(--panel); border: 1px solid var(--border-hi);
+    border-radius: 14px; padding: 18px;
+    display: flex; flex-direction: column; gap: 12px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  }
+  .modal h3 { margin: 0; font-size: 16px; }
+  .modal textarea {
+    width: 100%; min-height: 260px;
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 12px; color: var(--text); outline: none;
+  }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(16px);
+    background: #1f2937; color: #f9fafb; border: 1px solid var(--accent);
+    padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    opacity: 0; pointer-events: none; transition: all 0.2s ease; z-index: 200;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Responsive */
+  @media (max-width: 980px) {
+    .actions-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 760px) {
+    .app { height: auto; min-height: 100vh; overflow: visible; }
+    .workspace { flex-direction: column; overflow: visible; }
+    .sidebar { width: 100%; max-height: 300px; border-right: none; border-bottom: 1px solid var(--border); }
+    .editor { padding: 14px; overflow: visible; }
+    .cover-layout { grid-template-columns: 1fr; }
+    .preview-box { width: 100%; max-width: 240px; margin: 0 auto; }
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .span-2 { grid-column: span 1; }
+  }
+</style>
+<style id="hsGateCss">#hsGate{position:fixed;inset:0;z-index:9999;background:#fffaf0;color:#2b2118;display:flex;align-items:flex-start;justify-content:center;padding:12vh 16px;font:16px/1.5 system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow:auto}#hsGate .c{background:#fff;border:1px solid #e8dcc8;border-radius:14px;padding:20px;max-width:420px;width:100%}#hsGate h3{margin:0 0 8px}#hsGate label{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}#hsGate input{width:100%;min-height:44px;padding:8px 10px;font:inherit;font-size:16px;border:1px solid #e8dcc8;border-radius:10px;box-sizing:border-box}#hsGate button,#hsGate a.b{min-height:44px;padding:8px 14px;border:1px solid #e8dcc8;border-radius:10px;background:#fff;font:inherit;cursor:pointer;display:inline-block;color:#2b2118;text-decoration:none;box-sizing:border-box}#hsGate .p{background:#e8590c;border-color:#e8590c;color:#fff;font-weight:700}#hsGate .r{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;justify-content:center}#hsGate .n{color:#7a6a58;font-size:13px;margin:6px 0 0}#hsGate .e{color:#c53030;font-weight:700}</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">HS</div>
+      <div>
+        <div class="brand-title">HERO STUDIO · 角色視覺化編輯器</div>
+        <div class="brand-sub">勇士學英文管理後台 · 僅管理員可用 · 自動暫存本機 localStorage · 匯出 heroes.json</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="save-pill" id="saveStatus">已就緒</span>
+      <label class="btn" style="cursor:pointer;">
+        匯入 JSON
+        <input type="file" id="importFile" accept=".json,application/json" style="display:none;" />
+      </label>
+      <a class="btn" href="./admin.html">← 返回管理後台</a>
+      <button class="btn" id="btnExport">匯出 heroes.json</button>
+      <button class="btn btn-sm" id="btnReset" title="還原為預設範例資料">重設範例</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="sidebar">
+      <div class="side-head">
+        <input type="text" class="search-input" id="searchInput" placeholder="搜尋角色名稱、ID、標籤..." />
+        <div class="filter-row">
+          <div class="filter-chip active" data-filter="all">全部 (<span id="cntAll">0</span>)</div>
+          <div class="filter-chip" data-filter="on">已上架 (<span id="cntOn">0</span>)</div>
+          <div class="filter-chip" data-filter="stage">測試版 (<span id="cntStage">0</span>)</div>
+        </div>
+      </div>
+      <div class="hero-list" id="heroList"></div>
+      <div class="side-foot">
+        <button class="btn btn-primary" id="btnAddHero">＋ 新增角色</button>
+      </div>
+    </aside>
+
+    <main class="editor" id="editorMain"></main>
+  </div>
+</div>
+
+<!-- Single hero JSON paste modal -->
+<div class="modal-backdrop" id="pasteModal">
+  <div class="modal">
+    <h3>貼上單一角色 JSON（局部匯入／更新）</h3>
+    <div style="font-size:12px;color:var(--muted);">
+      可貼上單隻角色的 JSON 物件：若勾選「覆蓋目前選取角色」會直接更新它；未勾選則新增為新角色。
+    </div>
+    <textarea id="pasteTextarea" placeholder='{ "id": "h12", "name": "冰霜法師", ... }'></textarea>
+    <label class="toggle" style="width:fit-content;">
+      <input type="checkbox" id="pasteOverwrite" checked />
+      覆蓋目前選取的角色
+    </label>
+    <div class="modal-actions">
+      <button class="btn" id="pasteCancel">取消</button>
+      <button class="btn btn-primary" id="pasteConfirm">確認套用</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div id="hsGate"><div class="c"><h3>🎨 角色編輯器</h3><p class="n" id="gMsg">驗證中…</p><div id="gBody"></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){'use strict';
+const sb=window.supabase.createClient('https://rhlgufsaeymadzdczmns.supabase.co','sb_publishable_WEitiM-WiYmw72wULbiUjA_dnVGbsXN',{auth:{persistSession:true,autoRefreshToken:true}});
+const G=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let otp=false,email='',busy=false,msg='';
+function paint(){
+  if(window.__hsOk){G('hsGate').style.display='none';return}
+  G('gMsg').textContent='';G('hsGate').style.display='';
+  G('gBody').innerHTML=(otp?`<label for="gOtp">驗證碼</label><input id="gOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="8 位數驗證碼"><div class="r"><button class="p" id="gV"${busy?' disabled':''}>登入</button><button id="gA">重寄</button></div>`:`<p class="n">請用管理員帳號的 Email 登入（會收到 8 位數驗證碼）。</p><label for="gEm">Email</label><input id="gEm" type="email" autocomplete="email" value="${esc(email)}"><div class="r"><button class="p" id="gS"${busy?' disabled':''}>寄送驗證碼</button></div>`)+(msg?`<p class="${/✗/.test(msg)?'e':'n'}">${esc(msg)}</p>`:'')+`<div class="r"><a class="b" href="./admin.html">← 返回管理後台</a><a class="b" href="./">返回遊戲</a></div>`;
+  const on=(id,f)=>{const e=G(id);if(e)e.onclick=f};on('gS',send);on('gA',send);on('gV',verify);
+}
+async function send(){email=(G('gEm')||{value:email}).value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg='✗ 請輸入正確的 Email';paint();return}
+  busy=true;msg='';paint();try{const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false}});if(error)throw error;otp=true;msg='✓ 已寄出驗證碼，請看信箱（8 位數）'}catch(e){msg='✗ '+(e.message||'寄送失敗')}busy=false;paint()}
+async function verify(){const token=(G('gOtp')||{value:''}).value.replace(/\s/g,'');if(!token){msg='✗ 請輸入驗證碼';paint();return}
+  busy=true;msg='';paint();try{const {error}=await sb.auth.verifyOtp({email,token,type:'email'});if(error)throw error;if(await isAdmin()){ok()}else{await sb.auth.signOut();msg='✗ 這個帳號沒有管理員權限'} }catch(e){msg='✗ '+(e.message||'登入失敗')}busy=false;paint()}
+async function isAdmin(){const {data:s}=await sb.auth.getSession();const u=s&&s.session&&s.session.user;if(!u)return false;const {data:r,error}=await sb.from('admins').select('user_id').eq('user_id',u.id).maybeSingle();return !error&&!!r}
+function ok(){window.__hsOk=true;G('hsGate').style.display='none';window.HS_MAIN()}
+(async()=>{try{if(await isAdmin())ok();else paint()}catch(e){G('gMsg').textContent='載入失敗：'+(e.message||e)}})();
+})();
+</script>
+<script>
+window.HS_MAIN=function () {
+  const STORAGE_KEY = "hero_studio_data_v1";
+  const ACTION_DEFS = [
+    { key: "idle", label: "待機" },
+    { key: "attack", label: "攻擊" },
+    { key: "hurt", label: "受擊" },
+    { key: "win", label: "勝利" },
+    { key: "lose", label: "失敗" }
+  ];
+  const TAG_PRESETS = ["預設角色", "對戰", "攻擊型", "防禦型", "控場型", "輔助型", "暴擊流", "限定造型", "測試中"];
+  const SKILL_TYPES = [
+    { v: "none", l: "無特殊技能" },
+    { v: "burn", l: "灼燒（burn）" },
+    { v: "rewind", l: "時間回溯（rewind）" },
+    { v: "silence", l: "封印對手（silence）" },
+    { v: "easy_swap", l: "換簡單題（easy_swap）" },
+    { v: "heal", l: "額外回血（heal）" },
+    { v: "shield", l: "護盾減傷（shield）" },
+    { v: "custom", l: "自訂（custom）" }
+  ];
+  const TRIGGERS = [
+    { v: "on_potion", l: "喝藥水時" },
+    { v: "on_correct", l: "答對時" },
+    { v: "on_start", l: "開局時" },
+    { v: "on_low_hp", l: "低血量時" },
+    { v: "passive", l: "常駐被動" }
+  ];
+
+  function defaultData() {
+    return {
+      v: 1,
+      updated_at: new Date().toISOString().slice(0, 10),
+      heroes: [
+        {
+          id: "h0", name: "橘色勇者", enabled: true, stage_only: false, rarity: "common", price_diamonds: 0,
+          desc: "均衡的新手勇者，藥水比別人多一瓶。",
+          tags: ["預設角色", "對戰"],
+          theme: { primary: "#f97316", secondary: "#fde68a", weapon_key: "WSWORD" },
+          assets: { cover: "", avatar: "", svg_id: "h0", actions: { idle: "", attack: "", hurt: "", win: "", lose: "" } },
+          stats: { hp: 100, base_atk: 15, potions: 4, dmg_reduce_pct: 0, crit_chance_pct: 0, crit_mult: 1.5, bonus_time_sec: 0, easy_swap_count: 0 },
+          skill: { type: "none", name: "補給充裕", trigger: "passive", value: 4, ticks: 0, duration_sec: 0, note: "藥水數固定 4 瓶" },
+          lines: { intro: "今天也要把單字全部斬斷！", win: "贏啦！繼續背下去。", lose: "可惡，再複習一次就好！" },
+          voice: { intro: "", win: "", lose: "" }
+        },
+        {
+          id: "h1", name: "藍色騎士", enabled: true, stage_only: false, rarity: "common", price_diamonds: 100,
+          desc: "堅固的盾牌常駐減傷 20%，非常穩健。",
+          tags: ["對戰", "防禦型"],
+          theme: { primary: "#2563eb", secondary: "#93c5fd", weapon_key: "WSHIELD" },
+          assets: { cover: "", avatar: "", svg_id: "h1", actions: { idle: "", attack: "", hurt: "", win: "", lose: "" } },
+          stats: { hp: 100, base_atk: 15, potions: 3, dmg_reduce_pct: 20, crit_chance_pct: 0, crit_mult: 1.5, bonus_time_sec: 0, easy_swap_count: 0 },
+          skill: { type: "shield", name: "堅守陣地", trigger: "passive", value: 20, ticks: 0, duration_sec: 0, note: "受到傷害常駐減少 20%" },
+          lines: { intro: "防禦交給我，你負責答題！", win: "完美防守。", lose: "盾牌出現裂痕了……" },
+          voice: { intro: "", win: "", lose: "" }
+        },
+        {
+          id: "h2", name: "森林弓手", enabled: true, stage_only: false, rarity: "rare", price_diamonds: 140,
+          desc: "精準射擊，擁有 20% 機率打出 1.5 倍暴擊。",
+          tags: ["對戰", "暴擊流", "攻擊型"],
+          theme: { primary: "#16a34a", secondary: "#bbf7d0", weapon_key: "WBOW" },
+          assets: { cover: "", avatar: "", svg_id: "h2", actions: { idle: "", attack: "", hurt: "", win: "", lose: "" } },
+          stats: { hp: 100, base_atk: 15, potions: 3, dmg_reduce_pct: 0, crit_chance_pct: 20, crit_mult: 1.5, bonus_time_sec: 0, easy_swap_count: 0 },
+          skill: { type: "none", name: "狙擊之眼", trigger: "on_correct", value: 20, ticks: 0, duration_sec: 0, note: "20% 暴擊 ×1.5" },
+          lines: { intro: "瞄準目標，一發命中！", win: "正中紅心。", lose: "風向偏了……" },
+          voice: { intro: "", win: "", lose: "" }
+        },
+        {
+          id: "h3", name: "星光魔法師", enabled: true, stage_only: false, rarity: "rare", price_diamonds: 180,
+          desc: "施放星光封印對手 5 秒，打亂節奏。",
+          tags: ["對戰", "控場型"],
+          theme: { primary: "#7c3aed", secondary: "#ddd6fe", weapon_key: "WSTAFF" },
+          assets: { cover: "", avatar: "", svg_id: "h3", actions: { idle: "", attack: "", hurt: "", win: "", lose: "" } },
+          stats: { hp: 100, base_atk: 15, potions: 3, dmg_reduce_pct: 0, crit_chance_pct: 0, crit_mult: 1.5, bonus_time_sec: 0, easy_swap_count: 0 },
+          skill: { type: "silence", name: "星光封印", trigger: "on_potion", value: 0, ticks: 0, duration_sec: 5, note: "封印對手 5 秒" },
+          lines: { intro: "星辰會替我封鎖你的動作。", win: "封印生效！", lose: "魔力耗盡了……" },
+          voice: { intro: "", win: "", lose: "" }
+        },
+        {
+          id: "h7", name: "單字機器人", enabled: true, stage_only: false, rarity: "rare", price_diamonds: 160,
+          desc: "喝藥水時會把自己的題目換成簡單題。",
+          tags: ["對戰", "輔助型"],
+          theme: { primary: "#0ea5e9", secondary: "#bae6fd", weapon_key: "WBOT" },
+          assets: { cover: "", avatar: "", svg_id: "h7", actions: { idle: "", attack: "", hurt: "", win: "", lose: "" } },
+          stats: { hp: 100, base_atk: 15, potions: 3, dmg_reduce_pct: 0, crit_chance_pct: 0, crit_mult: 1.5, bonus_time_sec: 0, easy_swap_count: 3 },
+          skill: { type: "easy_swap", name: "題庫降維", trigger: "on_potion", value: 1, ticks: 0, duration_sec: 0, note: "喝藥水換成簡單題" },
+          lines: { intro: "嗶嗶，啟動最佳化答題模式。", win: "運算正確率 100%。", lose: "系統需要重新開機……" },
+          voice: { intro: "", win: "", lose: "" }
+        },
+        {
+          id: "h10", name: "時間大師", enabled: true, stage_only: true, rarity: "epic", price_diamonds: 200,
+          desc: "時間錨點鎖血，5 秒後回溯狀態。",
+          tags: ["對戰", "控場型", "測試中"],
+          theme: { primary: "#eab308", secondary: "#fef08a", weapon_key: "WCLK" },
+          assets: { cover: "", avatar: "", svg_id: "h10", actions: { idle: "", attack: "", hurt: "", win: "", lose: "" } },
+          stats: { hp: 100, base_atk: 15, potions: 3, dmg_reduce_pct: 0, crit_chance_pct: 0, crit_mult: 1.5, bonus_time_sec: 2, easy_swap_count: 0 },
+          skill: { type: "rewind", name: "時間錨點", trigger: "on_potion", value: 0, ticks: 0, duration_sec: 5, note: "鎖血回溯 5 秒" },
+          lines: { intro: "時間站在我這邊。", win: "一切都在預料之中。", lose: "指針……停下來了。" },
+          voice: { intro: "", win: "", lose: "" }
+        },
+        {
+          id: "h11", name: "火焰老爺", enabled: true, stage_only: true, rarity: "epic", price_diamonds: 220,
+          desc: "喝藥水灼燒對手 3 次，每次 -5 血。",
+          tags: ["對戰", "攻擊型", "測試中"],
+          theme: { primary: "#dc2626", secondary: "#fdba74", weapon_key: "WFIRE" },
+          assets: { cover: "", avatar: "", svg_id: "h11", actions: { idle: "", attack: "", hurt: "", win: "", lose: "" } },
+          stats: { hp: 100, base_atk: 16, potions: 3, dmg_reduce_pct: 0, crit_chance_pct: 0, crit_mult: 1.5, bonus_time_sec: 0, easy_swap_count: 0 },
+          skill: { type: "burn", name: "烈焰藥水", trigger: "on_potion", value: 5, ticks: 3, duration_sec: 0, note: "灼燒對手 3 次，每次 -5 HP" },
+          lines: { intro: "準備接受火焰的考驗了嗎？", win: "火候剛剛好！", lose: "熄火了……下次再戰。" },
+          voice: { intro: "", win: "", lose: "" }
+        }
+      ]
+    };
+  }
+
+  function normalizeHero(h) {
+    const def = {
+      id: "h_new", name: "未命名角色", enabled: true, stage_only: false, rarity: "common", price_diamonds: 100,
+      desc: "", tags: [],
+      theme: { primary: "#f59e0b", secondary: "#fde68a", weapon_key: "" },
+      assets: { cover: "", avatar: "", svg_id: "", actions: { idle: "", attack: "", hurt: "", win: "", lose: "" } },
+      stats: { hp: 100, base_atk: 15, potions: 3, dmg_reduce_pct: 0, crit_chance_pct: 0, crit_mult: 1.5, bonus_time_sec: 0, easy_swap_count: 0 },
+      skill: { type: "none", name: "", trigger: "on_potion", value: 0, ticks: 0, duration_sec: 0, note: "" },
+      lines: { intro: "", win: "", lose: "" },
+      voice: { intro: "", win: "", lose: "" }
+    };
+    const out = Object.assign({}, def, h || {});
+    out.theme = Object.assign({}, def.theme, (h && h.theme) || {});
+    out.assets = Object.assign({}, def.assets, (h && h.assets) || {});
+    out.assets.actions = Object.assign({}, def.assets.actions, (h && h.assets && h.assets.actions) || {});
+    out.stats = Object.assign({}, def.stats, (h && h.stats) || {});
+    out.skill = Object.assign({}, def.skill, (h && h.skill) || {});
+    out.lines = Object.assign({}, def.lines, (h && h.lines) || {});
+    out.voice = Object.assign({}, def.voice, (h && h.voice) || {});
+    out.tags = Array.isArray(out.tags) ? out.tags.filter(Boolean).map(String) : [];
+    return out;
+  }
+
+  let data = loadData();
+  let selectedId = data.heroes[0] ? data.heroes[0].id : null;
+  let currentFilter = "all";
+  let searchQuery = "";
+  // Temporary in-memory preview URLs (not saved to localStorage so storage stays tiny)
+  const tempPreviews = {};
+
+  function loadData() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.heroes)) {
+          return {
+            v: parsed.v || 1,
+            updated_at: parsed.updated_at || new Date().toISOString().slice(0, 10),
+            heroes: parsed.heroes.map(normalizeHero)
+          };
+        }
+      }
+    } catch (e) {
+      console.warn("loadData fallback:", e);
+    }
+    return defaultData();
+  }
+
+  let saveTimer = null;
+  function saveData(immediate) {
+    data.updated_at = new Date().toISOString().slice(0, 10);
+    const run = () => {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        const t = new Date().toTimeString().slice(0, 8);
+        document.getElementById("saveStatus").textContent = "已自動暫存 · " + t;
+      } catch (e) {
+        document.getElementById("saveStatus").textContent = "暫存失敗（空間不足）";
+      }
+    };
+    if (immediate) { clearTimeout(saveTimer); run(); return; }
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(run, 220);
+  }
+
+  let toastTimer = null;
+  function toast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function getPreviewSrc(heroId, slot, pathVal) {
+    const k = heroId + "::" + slot;
+    if (tempPreviews[k]) return tempPreviews[k];
+    if (pathVal && /^(https?:|data:|blob:|\.?\.?\/|assets\/)/.test(pathVal.trim())) return pathVal.trim();
+    return "";
+  }
+
+  function getFilteredHeroes() {
+    const q = searchQuery.trim().toLowerCase();
+    return data.heroes.filter(h => {
+      if (currentFilter === "on" && !h.enabled) return false;
+      if (currentFilter === "stage" && !h.stage_only) return false;
+      if (!q) return true;
+      return (
+        h.name.toLowerCase().includes(q) ||
+        h.id.toLowerCase().includes(q) ||
+        (h.desc || "").toLowerCase().includes(q) ||
+        (h.tags || []).some(t => t.toLowerCase().includes(q))
+      );
+    });
+  }
+
+  function renderSidebar() {
+    document.getElementById("cntAll").textContent = data.heroes.length;
+    document.getElementById("cntOn").textContent = data.heroes.filter(h => h.enabled).length;
+    document.getElementById("cntStage").textContent = data.heroes.filter(h => h.stage_only).length;
+
+    const listEl = document.getElementById("heroList");
+    const list = getFilteredHeroes();
+    if (!list.length) {
+      listEl.innerHTML = `<div style="padding:24px 12px;text-align:center;color:var(--muted);font-size:12px;">找不到符合條件的角色</div>`;
+      return;
+    }
+
+    listEl.innerHTML = list.map(h => {
+      const avSrc = getPreviewSrc(h.id, "avatar", h.assets.avatar) || getPreviewSrc(h.id, "cover", h.assets.cover);
+      const grad = `linear-gradient(135deg, ${esc(h.theme.primary)}, ${esc(h.theme.secondary)})`;
+      const actionBadges = ACTION_DEFS.map(a => {
+        const filled = Boolean((h.assets.actions && h.assets.actions[a.key]) || tempPreviews[h.id + "::" + a.key]);
+        return `<span class="mini-tag ${filled ? "ok" : ""}">${a.key}</span>`;
+      }).join("");
+      const coverFilled = Boolean(h.assets.cover || tempPreviews[h.id + "::cover"]);
+      return `
+        <div class="hero-card ${h.id === selectedId ? "active" : ""}" data-id="${esc(h.id)}">
+          <div class="hero-avatar" style="background:${avSrc ? "var(--panel-3)" : grad}">
+            ${avSrc ? `<img src="${esc(avSrc)}" alt="" onerror="this.remove()" />` : esc((h.name || "?").slice(0, 1))}
+          </div>
+          <div class="hero-meta">
+            <div class="hero-row-top">
+              <div class="hero-name">${esc(h.name)}</div>
+              <div class="hero-id">${esc(h.id)}</div>
+            </div>
+            <div class="hero-sub">
+              <span>${h.price_diamonds} 鑽</span>
+              ${h.enabled ? `<span class="pill pill-on">上架</span>` : `<span class="pill pill-off">下架</span>`}
+              ${h.stage_only ? `<span class="pill pill-stage">測試版</span>` : ""}
+            </div>
+            <div class="mini-tags">
+              <span class="mini-tag ${coverFilled ? "ok" : ""}">立體封面</span>
+              ${actionBadges}
+            </div>
+          </div>
+        </div>`;
+    }).join("");
+
+    listEl.querySelectorAll(".hero-card").forEach(el => {
+      el.addEventListener("click", () => {
+        selectedId = el.getAttribute("data-id");
+        renderSidebar();
+        renderEditor();
+      });
+    });
+  }
+
+  function renderEditor() {
+    const main = document.getElementById("editorMain");
+    const h = data.heroes.find(x => x.id === selectedId);
+    if (!h) {
+      main.innerHTML = `<div class="empty"><h3>尚未選擇角色</h3><p>請從左側點選角色，或按左下角「＋ 新增角色」。</p></div>`;
+      return;
+    }
+
+    const coverSrc = getPreviewSrc(h.id, "cover", h.assets.cover);
+    const avSrc = getPreviewSrc(h.id, "avatar", h.assets.avatar);
+    const grad = `linear-gradient(135deg, ${esc(h.theme.primary)}, ${esc(h.theme.secondary)})`;
+
+    main.innerHTML = `
+      <div class="editor-inner">
+        <div class="editor-header">
+          <div class="editor-title-wrap">
+            <div class="editor-badge" style="background:${avSrc || coverSrc ? "var(--panel-3)" : grad}">
+              ${(avSrc || coverSrc) ? `<img src="${esc(avSrc || coverSrc)}" alt="" />` : esc((h.name || "?").slice(0, 1))}
+            </div>
+            <div>
+              <h2 class="editor-title" id="hdrName">${esc(h.name)}</h2>
+              <div class="editor-subtitle" id="hdrId">${esc(h.id)} · ${h.rarity} · ${h.price_diamonds} 鑽</div>
+            </div>
+          </div>
+          <div class="editor-actions">
+            <button class="btn btn-sm" id="btnDup">複製角色</button>
+            <button class="btn btn-sm" id="btnCopyOne">複製單筆 JSON</button>
+            <button class="btn btn-sm" id="btnPasteOne">貼上單筆 JSON</button>
+            <button class="btn btn-sm btn-danger" id="btnDel">刪除</button>
+          </div>
+        </div>
+
+        <!-- 1. 基本資訊 -->
+        <section class="card">
+          <div class="card-title">1. 基本資訊與標籤 <span class="card-hint">修改會即時寫入瀏覽器暫存</span></div>
+          <div class="grid-4">
+            <div class="field">
+              <label>角色 ID（英文唯一碼）</label>
+              <input type="text" data-bind="id" value="${esc(h.id)}" />
+            </div>
+            <div class="field">
+              <label>角色名稱</label>
+              <input type="text" data-bind="name" value="${esc(h.name)}" />
+            </div>
+            <div class="field">
+              <label>稀有度</label>
+              <select data-bind="rarity">
+                <option value="common" ${h.rarity === "common" ? "selected" : ""}>common（一般）</option>
+                <option value="rare" ${h.rarity === "rare" ? "selected" : ""}>rare（稀有）</option>
+                <option value="epic" ${h.rarity === "epic" ? "selected" : ""}>epic（史詩）</option>
+                <option value="legend" ${h.rarity === "legend" ? "selected" : ""}>legend（傳說）</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>商店價格（鑽石）</label>
+              <input type="number" min="0" step="10" data-bind="price_diamonds" data-type="num" value="${esc(h.price_diamonds)}" />
+            </div>
+          </div>
+          <div class="field" style="margin-top:12px;">
+            <label>角色介紹</label>
+            <textarea data-bind="desc" placeholder="簡短說明角色特色與技能玩法...">${esc(h.desc)}</textarea>
+          </div>
+          <div class="toggle-row">
+            <label class="toggle">
+              <input type="checkbox" data-bind="enabled" data-type="bool" ${h.enabled ? "checked" : ""} />
+              正式版上架（enabled）
+            </label>
+            <label class="toggle">
+              <input type="checkbox" data-bind="stage_only" data-type="bool" ${h.stage_only ? "checked" : ""} />
+              測試版專用標記（stage_only）
+            </label>
+          </div>
+          <div class="field" style="margin-top:12px;">
+            <label>標籤（tags）</label>
+            <div class="tags-box" id="tagsBox">
+              ${h.tags.map((t, idx) => `<span class="tag-item">${esc(t)}<button data-del-tag="${idx}" title="移除">×</button></span>`).join("")}
+              <input type="text" id="tagInput" placeholder="輸入標籤後按 Enter" style="width:150px;padding:5px 8px;background:var(--bg);border:1px solid var(--border);border-radius:6px;" />
+            </div>
+            <div class="tag-presets">
+              ${TAG_PRESETS.map(p => `<button type="button" class="tag-preset" data-add-tag="${esc(p)}">＋ ${esc(p)}</button>`).join("")}
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. 美術素材與預覽 -->
+        <section class="card">
+          <div class="card-title">2. 美術素材與預覽 <span class="card-hint">支援原本 SVG 代號 ＋ 未來立體封面／PNG／WebP 圖片路徑</span></div>
+          <div class="cover-layout">
+            <div style="display:flex;flex-direction:column;gap:8px;align-items:center;">
+              <div class="preview-box" id="coverPreview">
+                ${coverSrc ? `<img src="${esc(coverSrc)}" alt="cover" />` : `<div>角色庫立體封面預覽<br>(assets.cover)<br><br>建議 3:4 直式 WebP / PNG</div>`}
+              </div>
+              <label class="file-label">
+                選本機圖檔預覽封面
+                <input type="file" accept="image/*" data-preview-slot="cover" />
+              </label>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div class="grid-2">
+                <div class="field">
+                  <label>角色庫立體封面路徑（assets.cover）</label>
+                  <input type="text" data-bind="assets.cover" placeholder="assets/heroes/${esc(h.id)}/cover.webp" value="${esc(h.assets.cover)}" />
+                </div>
+                <div class="field">
+                  <label>列表小頭像路徑（assets.avatar）</label>
+                  <div style="display:flex;gap:8px;align-items:center;">
+                    <input type="text" data-bind="assets.avatar" placeholder="assets/heroes/${esc(h.id)}/avatar.webp" value="${esc(h.assets.avatar)}" />
+                    <label class="file-label" style="flex-shrink:0;">
+                      預覽
+                      <input type="file" accept="image/*" data-preview-slot="avatar" />
+                    </label>
+                  </div>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label>主色（theme.primary）</label>
+                  <div class="color-row">
+                    <input type="color" data-bind="theme.primary" value="${esc(h.theme.primary)}" />
+                    <input type="text" data-bind="theme.primary" value="${esc(h.theme.primary)}" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label>副色（theme.secondary）</label>
+                  <div class="color-row">
+                    <input type="color" data-bind="theme.secondary" value="${esc(h.theme.secondary)}" />
+                    <input type="text" data-bind="theme.secondary" value="${esc(h.theme.secondary)}" />
+                  </div>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label>舊版 SVG 代號（assets.svg_id）</label>
+                  <input type="text" data-bind="assets.svg_id" placeholder="例如 h11" value="${esc(h.assets.svg_id)}" />
+                </div>
+                <div class="field">
+                  <label>武器配件代號（theme.weapon_key）</label>
+                  <input type="text" data-bind="theme.weapon_key" placeholder="例如 WFIRE / WCLK" value="${esc(h.theme.weapon_key)}" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:16px;">
+            <div style="font-size:12px;color:var(--muted);font-weight:600;margin-bottom:8px;">戰鬥動作素材（簡化版 5 狀態）</div>
+            <div class="actions-grid">
+              ${ACTION_DEFS.map(a => {
+                const src = getPreviewSrc(h.id, a.key, h.assets.actions[a.key]);
+                return `
+                  <div class="action-card">
+                    <div class="action-head">
+                      <span class="action-name">${a.label}</span>
+                      <span class="action-key">${a.key}</span>
+                    </div>
+                    <div class="action-thumb" id="thumb_${a.key}">
+                      ${src ? `<img src="${esc(src)}" alt="${a.key}" />` : `<span>尚無圖片</span>`}
+                    </div>
+                    <input type="text" data-bind="assets.actions.${a.key}" placeholder="assets/heroes/${esc(h.id)}/${a.key}.webp" value="${esc(h.assets.actions[a.key])}" />
+                    <label class="file-label">
+                      本機預覽
+                      <input type="file" accept="image/*" data-preview-slot="${a.key}" />
+                    </label>
+                  </div>`;
+              }).join("")}
+            </div>
+          </div>
+          <div style="margin-top:8px;font-size:11px;color:var(--muted);">
+            提示：「本機預覽」只會暫時在畫面顯示圖片，不會把大圖塞進 JSON 或爆掉瀏覽器暫存；正式檔請填入相對於遊戲資料夾的路徑（如 <code>assets/heroes/${esc(h.id)}/cover.webp</code>）。
+          </div>
+        </section>
+
+        <!-- 3. 戰鬥數值 -->
+        <section class="card">
+          <div class="card-title">3. 基礎戰鬥數值（stats）</div>
+          <div class="grid-4">
+            <div class="field"><label>最大血量（hp）</label><input type="number" data-bind="stats.hp" data-type="num" value="${esc(h.stats.hp)}" /></div>
+            <div class="field"><label>基礎攻擊力（base_atk）</label><input type="number" data-bind="stats.base_atk" data-type="num" value="${esc(h.stats.base_atk)}" /></div>
+            <div class="field"><label>藥水數量（potions）</label><input type="number" min="0" data-bind="stats.potions" data-type="num" value="${esc(h.stats.potions)}" /></div>
+            <div class="field"><label>常駐減傷 %（dmg_reduce_pct）</label><input type="number" min="0" max="100" data-bind="stats.dmg_reduce_pct" data-type="num" value="${esc(h.stats.dmg_reduce_pct)}" /></div>
+            <div class="field"><label>暴擊率 %（crit_chance_pct）</label><input type="number" min="0" max="100" data-bind="stats.crit_chance_pct" data-type="num" value="${esc(h.stats.crit_chance_pct)}" /></div>
+            <div class="field"><label>暴擊倍率（crit_mult）</label><input type="number" step="0.1" min="1" data-bind="stats.crit_mult" data-type="num" value="${esc(h.stats.crit_mult)}" /></div>
+            <div class="field"><label>答題加秒（bonus_time_sec）</label><input type="number" min="0" data-bind="stats.bonus_time_sec" data-type="num" value="${esc(h.stats.bonus_time_sec)}" /></div>
+            <div class="field"><label>換簡單題次數（easy_swap_count）</label><input type="number" min="0" data-bind="stats.easy_swap_count" data-type="num" value="${esc(h.stats.easy_swap_count)}" /></div>
+          </div>
+        </section>
+
+        <!-- 4. 主動技能 -->
+        <section class="card">
+          <div class="card-title">4. 主動／特色技能（skill）</div>
+          <div class="grid-3">
+            <div class="field">
+              <label>技能類型（type）</label>
+              <select data-bind="skill.type">
+                ${SKILL_TYPES.map(s => `<option value="${s.v}" ${h.skill.type === s.v ? "selected" : ""}>${s.l}</option>`).join("")}
+              </select>
+            </div>
+            <div class="field"><label>技能名稱（name）</label><input type="text" data-bind="skill.name" value="${esc(h.skill.name)}" /></div>
+            <div class="field">
+              <label>觸發時機（trigger）</label>
+              <select data-bind="skill.trigger">
+                ${TRIGGERS.map(t => `<option value="${t.v}" ${h.skill.trigger === t.v ? "selected" : ""}>${t.l}</option>`).join("")}
+              </select>
+            </div>
+            <div class="field"><label>數值（value）</label><input type="number" step="0.5" data-bind="skill.value" data-type="num" value="${esc(h.skill.value)}" /></div>
+            <div class="field"><label>觸發次數（ticks）</label><input type="number" min="0" data-bind="skill.ticks" data-type="num" value="${esc(h.skill.ticks)}" /></div>
+            <div class="field"><label>持續秒數（duration_sec）</label><input type="number" min="0" data-bind="skill.duration_sec" data-type="num" value="${esc(h.skill.duration_sec)}" /></div>
+          </div>
+          <div class="field" style="margin-top:12px;">
+            <label>給程式／自己的技能說明（note）</label>
+            <input type="text" data-bind="skill.note" placeholder="例如：對戰喝藥水時灼燒對手 3 次各扣 5 血" value="${esc(h.skill.note)}" />
+          </div>
+        </section>
+
+        <!-- 5. 台詞與語音 -->
+        <section class="card">
+          <div class="card-title">5. 台詞與語音路徑（lines / voice）</div>
+          <div class="grid-3">
+            <div class="field"><label>登場台詞</label><input type="text" data-bind="lines.intro" value="${esc(h.lines.intro)}" /></div>
+            <div class="field"><label>勝利台詞</label><input type="text" data-bind="lines.win" value="${esc(h.lines.win)}" /></div>
+            <div class="field"><label>失敗台詞</label><input type="text" data-bind="lines.lose" value="${esc(h.lines.lose)}" /></div>
+            <div class="field"><label>登場語音路徑</label><input type="text" data-bind="voice.intro" placeholder="assets/audio/${esc(h.id)}_intro.mp3" value="${esc(h.voice.intro)}" /></div>
+            <div class="field"><label>勝利語音路徑</label><input type="text" data-bind="voice.win" placeholder="assets/audio/${esc(h.id)}_win.mp3" value="${esc(h.voice.win)}" /></div>
+            <div class="field"><label>失敗語音路徑</label><input type="text" data-bind="voice.lose" placeholder="assets/audio/${esc(h.id)}_lose.mp3" value="${esc(h.voice.lose)}" /></div>
+          </div>
+        </section>
+
+        <!-- 6. 單筆 JSON 預覽 -->
+        <section class="card">
+          <div class="card-title">
+            6. 目前角色 JSON 預覽
+            <button class="btn btn-sm" id="btnCopyOneBottom">一鍵複製此角色 JSON</button>
+          </div>
+          <pre class="json-view" id="singleJsonView">${esc(JSON.stringify(h, null, 2))}</pre>
+        </section>
+      </div>`;
+
+    bindEditorEvents(h);
+  }
+
+  function setByPath(obj, path, val) {
+    const keys = path.split(".");
+    let cur = obj;
+    for (let i = 0; i < keys.length - 1; i++) {
+      if (!cur[keys[i]] || typeof cur[keys[i]] !== "object") cur[keys[i]] = {};
+      cur = cur[keys[i]];
+    }
+    cur[keys[keys.length - 1]] = val;
+  }
+
+  function updateSingleJsonAndHeader(h) {
+    const jv = document.getElementById("singleJsonView");
+    if (jv) jv.textContent = JSON.stringify(h, null, 2);
+    const hn = document.getElementById("hdrName");
+    if (hn) hn.textContent = h.name;
+    const hi = document.getElementById("hdrId");
+    if (hi) hi.textContent = `${h.id} · ${h.rarity} · ${h.price_diamonds} 鑽`;
+  }
+
+  function bindEditorEvents(h) {
+    const main = document.getElementById("editorMain");
+
+    // Standard bound inputs
+    main.querySelectorAll("[data-bind]").forEach(el => {
+      const path = el.getAttribute("data-bind");
+      const dtype = el.getAttribute("data-type");
+      const evt = el.tagName === "SELECT" || el.type === "checkbox" || el.type === "color" ? "input" : "input";
+      el.addEventListener(evt, () => {
+        let val;
+        if (dtype === "bool") val = el.checked;
+        else if (dtype === "num") val = el.value === "" ? 0 : Number(el.value);
+        else val = el.value;
+
+        // If ID changed, keep selectedId synced
+        const oldId = h.id;
+        setByPath(h, path, val);
+        if (path === "id") {
+          selectedId = val;
+          // Migrate temp previews
+          Object.keys(tempPreviews).forEach(k => {
+            if (k.startsWith(oldId + "::")) {
+              const slot = k.slice(oldId.length + 2);
+              tempPreviews[val + "::" + slot] = tempPreviews[k];
+              delete tempPreviews[k];
+            }
+          });
+        }
+        // Sync paired color picker & text input
+        if (path === "theme.primary" || path === "theme.secondary") {
+          main.querySelectorAll(`[data-bind="${path}"]`).forEach(other => {
+            if (other !== el && (other.type !== "color" || /^#[0-9a-fA-F]{6}$/.test(val))) {
+              other.value = val;
+            }
+          });
+        }
+        saveData();
+        updateSingleJsonAndHeader(h);
+        renderSidebar();
+      });
+    });
+
+    // Local image preview pickers (no localStorage bloat)
+    main.querySelectorAll("input[data-preview-slot]").forEach(inp => {
+      inp.addEventListener("change", () => {
+        const file = inp.files && inp.files[0];
+        if (!file) return;
+        const slot = inp.getAttribute("data-preview-slot");
+        const url = URL.createObjectURL(file);
+        tempPreviews[h.id + "::" + slot] = url;
+        // Suggest clean relative path if empty
+        const suggested = `assets/heroes/${h.id}/${file.name}`;
+        if (slot === "cover" && !h.assets.cover) h.assets.cover = suggested;
+        else if (slot === "avatar" && !h.assets.avatar) h.assets.avatar = suggested;
+        else if (ACTION_DEFS.some(a => a.key === slot) && !h.assets.actions[slot]) {
+          h.assets.actions[slot] = suggested;
+        }
+        saveData();
+        renderSidebar();
+        renderEditor();
+        toast("已載入預覽（請確認相對路徑名稱）");
+      });
+    });
+
+    // Tags remove
+    main.querySelectorAll("[data-del-tag]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.getAttribute("data-del-tag"));
+        h.tags.splice(idx, 1);
+        saveData();
+        renderEditor();
+        renderSidebar();
+      });
+    });
+
+    // Tag presets add
+    main.querySelectorAll("[data-add-tag]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const tag = btn.getAttribute("data-add-tag");
+        if (!h.tags.includes(tag)) {
+          h.tags.push(tag);
+          saveData();
+          renderEditor();
+          renderSidebar();
+        }
+      });
+    });
+
+    // Tag custom input
+    const tagInput = document.getElementById("tagInput");
+    if (tagInput) {
+      tagInput.addEventListener("keydown", e => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          const v = tagInput.value.trim();
+          if (v && !h.tags.includes(v)) {
+            h.tags.push(v);
+            saveData();
+            renderEditor();
+            renderSidebar();
+          }
+        }
+      });
+    }
+
+    // Duplicate hero
+    document.getElementById("btnDup").addEventListener("click", () => {
+      const copy = JSON.parse(JSON.stringify(h));
+      copy.id = generateUniqueId(h.id + "_copy");
+      copy.name = h.name + "（複製）";
+      copy.stage_only = true;
+      data.heroes.push(copy);
+      selectedId = copy.id;
+      saveData(true);
+      renderSidebar();
+      renderEditor();
+      toast("已複製角色：" + copy.id);
+    });
+
+    // Delete hero
+    document.getElementById("btnDel").addEventListener("click", () => {
+      if (!confirm(`確定要刪除角色「${h.name} (${h.id})」嗎？`)) return;
+      const idx = data.heroes.findIndex(x => x.id === h.id);
+      if (idx >= 0) data.heroes.splice(idx, 1);
+      selectedId = data.heroes[Math.max(0, idx - 1)] ? data.heroes[Math.max(0, idx - 1)].id : null;
+      saveData(true);
+      renderSidebar();
+      renderEditor();
+      toast("已刪除角色");
+    });
+
+    // Copy single JSON
+    const copyFn = async () => {
+      const txt = JSON.stringify(h, null, 2);
+      try {
+        await navigator.clipboard.writeText(txt);
+        toast("已複製單筆角色 JSON");
+      } catch (e) {
+        prompt("請手動複製以下 JSON：", txt);
+      }
+    };
+    document.getElementById("btnCopyOne").addEventListener("click", copyFn);
+    document.getElementById("btnCopyOneBottom").addEventListener("click", copyFn);
+
+    // Open paste modal
+    document.getElementById("btnPasteOne").addEventListener("click", () => {
+      document.getElementById("pasteTextarea").value = "";
+      document.getElementById("pasteOverwrite").checked = true;
+      document.getElementById("pasteModal").classList.add("open");
+    });
+  }
+
+  function generateUniqueId(base) {
+    let id = base;
+    let i = 1;
+    while (data.heroes.some(h => h.id === id)) {
+      id = base + "_" + i++;
+    }
+    return id;
+  }
+
+  function generateNextHeroId() {
+    let maxN = 0;
+    data.heroes.forEach(h => {
+      const m = /^h(\d+)$/.exec(h.id);
+      if (m) maxN = Math.max(maxN, Number(m[1]));
+    });
+    return generateUniqueId("h" + (maxN + 1));
+  }
+
+  // Global buttons
+  document.getElementById("btnAddHero").addEventListener("click", () => {
+    const id = generateNextHeroId();
+    const hero = normalizeHero({
+      id,
+      name: "新角色 " + id,
+      stage_only: true,
+      enabled: false,
+      price_diamonds: 150,
+      tags: ["對戰", "測試中"]
+    });
+    data.heroes.push(hero);
+    selectedId = id;
+    saveData(true);
+    renderSidebar();
+    renderEditor();
+    toast("已新增角色：" + id);
+  });
+
+  document.getElementById("btnExport").addEventListener("click", () => {
+    data.updated_at = new Date().toISOString().slice(0, 10);
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "heroes.json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    toast("已匯出 heroes.json（共 " + data.heroes.length + " 隻角色）");
+  });
+
+  document.getElementById("importFile").addEventListener("change", e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result));
+        const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.heroes) ? parsed.heroes : null);
+        if (!list) throw new Error("找不到 heroes 陣列");
+        data = {
+          v: (parsed && parsed.v) || 1,
+          updated_at: new Date().toISOString().slice(0, 10),
+          heroes: list.map(normalizeHero)
+        };
+        selectedId = data.heroes[0] ? data.heroes[0].id : null;
+        saveData(true);
+        renderSidebar();
+        renderEditor();
+        toast("匯入成功！共 " + data.heroes.length + " 隻角色");
+      } catch (err) {
+        alert("JSON 匯入失敗：" + err.message);
+      }
+      e.target.value = "";
+    };
+    reader.readAsText(file, "utf-8");
+  });
+
+  document.getElementById("btnReset").addEventListener("click", () => {
+    if (!confirm("確定要重設為內建預設範例（h0～h11）嗎？未匯出的暫存修改會被清除。")) return;
+    data = defaultData();
+    selectedId = data.heroes[0].id;
+    saveData(true);
+    renderSidebar();
+    renderEditor();
+    toast("已還原預設範例");
+  });
+
+  // Search & filter
+  document.getElementById("searchInput").addEventListener("input", e => {
+    searchQuery = e.target.value;
+    renderSidebar();
+  });
+  document.querySelectorAll(".filter-chip").forEach(ch => {
+    ch.addEventListener("click", () => {
+      document.querySelectorAll(".filter-chip").forEach(c => c.classList.remove("active"));
+      ch.classList.add("active");
+      currentFilter = ch.getAttribute("data-filter");
+      renderSidebar();
+    });
+  });
+
+  // Paste modal handlers
+  document.getElementById("pasteCancel").addEventListener("click", () => {
+    document.getElementById("pasteModal").classList.remove("open");
+  });
+  document.getElementById("pasteConfirm").addEventListener("click", () => {
+    const raw = document.getElementById("pasteTextarea").value.trim();
+    if (!raw) return;
+    try {
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+        throw new Error("請貼上單一角色的 JSON 物件 { ... }");
+      }
+      const norm = normalizeHero(parsed);
+      const overwrite = document.getElementById("pasteOverwrite").checked;
+      const curIdx = data.heroes.findIndex(x => x.id === selectedId);
+      if (overwrite && curIdx >= 0) {
+        data.heroes[curIdx] = norm;
+        selectedId = norm.id;
+        toast("已覆蓋角色：" + norm.id);
+      } else {
+        norm.id = generateUniqueId(norm.id);
+        data.heroes.push(norm);
+        selectedId = norm.id;
+        toast("已新增角色：" + norm.id);
+      }
+      document.getElementById("pasteModal").classList.remove("open");
+      saveData(true);
+      renderSidebar();
+      renderEditor();
+    } catch (err) {
+      alert("JSON 格式有誤：" + err.message);
+    }
+  });
+
+  // Init
+  saveData(true);
+  renderSidebar();
+  renderEditor();
+};</script>
+</body>
+</html>
