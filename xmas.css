@@ -1,0 +1,25 @@
+/* 勇士學英文・聖誕節樣式（搭配 xmas-art.js）。全部裝飾 pointer-events:none，不擋按鈕。 */
+/* ---- 雪夜城堡背景＋飄雪＋燈泡閃爍＋聖誕老人雪橇 ---- */
+.bg-xmas{position:relative;overflow:hidden;isolation:isolate;background:#151a45}
+.bg-xmas>*{position:relative;z-index:1}
+.bg-xmas>.xbg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.bg-xmas::before,.bg-xmas::after{content:"";position:absolute;left:0;right:0;top:-100%;height:200%;z-index:0;pointer-events:none;will-change:transform;
+ background-image:radial-gradient(2px 2px at 20% 30%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 70% 10%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 45% 70%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 85% 55%,#fff 50%,transparent 51%);
+ background-size:180px 180px;animation:snowF 14s linear infinite;opacity:.85}
+.bg-xmas::after{background-size:110px 110px;animation-duration:22s;opacity:.5}
+@keyframes snowF{to{transform:translateY(50%)}}
+.xbg .xl{animation:xlT 1.4s ease-in-out infinite alternate}.xbg .b{animation-delay:-.7s}
+.xbg .st{animation:xlT 3s ease-in-out infinite alternate}
+@keyframes xlT{from{opacity:.4}to{opacity:1}}
+.xbg .sl{opacity:0;animation:slF 30s linear infinite 4s}
+@keyframes slF{0%{transform:translate(-80px,120px);opacity:0}2%{opacity:.95}30%{transform:translate(480px,40px);opacity:.95}31%,100%{transform:translate(480px,40px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.bg-xmas::before,.bg-xmas::after,.xbg *{animation:none!important}}
+
+/* ---- 稱號三階外框：銅 t1／銀 t2／金 t3 ---- */
+.title-t1,.title-t2,.title-t3{display:inline-block;position:relative;overflow:hidden;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:800;line-height:1.5;letter-spacing:.5px;white-space:nowrap}
+.title-t1{color:#fff7ed;background:linear-gradient(180deg,#b7703f,#7c3f1d);border:2px solid #e0a77a;box-shadow:inset 0 0 0 1px #5a2a10,0 1px 2px rgba(0,0,0,.35);text-shadow:0 1px 1px #3b1a08}
+.title-t2{color:#0f2440;background:linear-gradient(180deg,#ffffff 0%,#dbe6f3 45%,#a9bdd6 100%);border:2px solid #eef4fb;box-shadow:inset 0 0 0 1px #7b93b3,0 0 6px rgba(160,200,255,.55);text-shadow:0 1px 0 rgba(255,255,255,.8)}
+.title-t3{color:#4a2500;background:linear-gradient(180deg,#fff3b0 0%,#fcd34d 45%,#d99a0b 100%);border:2px solid #fff1a8;box-shadow:inset 0 0 0 1px #a16207,0 0 10px rgba(251,191,36,.65);text-shadow:0 1px 0 rgba(255,250,220,.9)}
+.title-t3::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:tSweep 2.8s ease-in-out infinite}
+@keyframes tSweep{0%,55%{left:-60%}100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.title-t3::after{animation:none;display:none}}
