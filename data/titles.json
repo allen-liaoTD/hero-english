@@ -1,0 +1,25 @@
+[
+  { "id": "vocab_1", "name": "單字獵人", "tier": 1, "css": "title-t1", "req": { "type": "mastered", "count": 100 } },
+  { "id": "vocab_2", "name": "單字大師", "tier": 2, "css": "title-t2", "req": { "type": "mastered", "count": 1000 } },
+  { "id": "vocab_3", "name": "傳說級背單字機器", "tier": 3, "css": "title-t3", "req": { "type": "mastered", "count": 3000 } },
+
+  { "id": "wrong_1", "name": "錯題清除者", "tier": 1, "css": "title-t1", "req": { "type": "wrong_cleared", "count": 20 } },
+  { "id": "wrong_2", "name": "錯題終結者", "tier": 2, "css": "title-t2", "req": { "type": "wrong_cleared", "count": 100 } },
+  { "id": "wrong_3", "name": "完美答題王", "tier": 3, "css": "title-t3", "req": { "type": "wrong_cleared", "count": 300 } },
+
+  { "id": "streak_1", "name": "夜貓見習", "tier": 1, "css": "title-t1", "req": { "type": "login_streak", "count": 3 } },
+  { "id": "streak_2", "name": "夜貓讀書人", "tier": 2, "css": "title-t2", "req": { "type": "login_streak", "count": 7 } },
+  { "id": "streak_3", "name": "不眠學者", "tier": 3, "css": "title-t3", "req": { "type": "login_streak", "count": 30 } },
+
+  { "id": "pvp_1", "name": "英文翻身者", "tier": 1, "css": "title-t1", "req": { "type": "battle_wins", "count": 5 } },
+  { "id": "pvp_2", "name": "英文翻身王", "tier": 2, "css": "title-t2", "req": { "type": "battle_wins", "count": 30 } },
+  { "id": "pvp_3", "name": "不敗劍豪", "tier": 3, "css": "title-t3", "req": { "type": "battle_wins", "count": 100 } },
+
+  { "id": "diff_1", "name": "困難挑戰者", "tier": 1, "css": "title-t1", "req": { "type": "hard_clear", "count": 5 } },
+  { "id": "diff_2", "name": "地獄闖關者", "tier": 2, "css": "title-t2", "req": { "type": "hell_clear", "count": 10 } },
+  { "id": "diff_3", "name": "地獄倖存者", "tier": 3, "css": "title-t3", "req": { "type": "hell_perfect", "count": 30 } },
+
+  { "id": "exam_1", "name": "統測先鋒", "tier": 1, "css": "title-t1", "req": { "type": "tag_pct", "tag": "統測", "count": 50 } },
+  { "id": "exam_2", "name": "多益王", "tier": 2, "css": "title-t2", "req": { "type": "tag_pct", "tag": "多益", "count": 80 } },
+  { "id": "exam_3", "name": "雅思托福霸主", "tier": 3, "css": "title-t3", "req": { "type": "tag_pct", "tag": "雅思", "count": 80 } }
+]

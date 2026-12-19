@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>稱號預覽・勇士學英文</title><link rel="stylesheet" href="xmas.css">
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#1e1b3a;color:#f1f5f9;padding:16px}h1{font-size:20px;margin:0 0 4px}p{margin:0 0 14px;color:#cbd5e1;font-size:13px}
+.g{display:grid;grid-template-columns:1fr;gap:10px;max-width:640px}.row{background:rgba(255,255,255,.06);border-radius:14px;padding:10px 12px}.row b{display:block;font-size:13px;color:#e2e8f0;margin-bottom:6px}
+.it{display:flex;flex-wrap:wrap;gap:8px}.c{display:flex;flex-direction:column;align-items:flex-start;gap:3px}.c small{font-size:11px;color:#94a3b8}</style></head><body>
+<h1>🏅 三階稱號預覽</h1><p>資料來源：data/titles.json（成就解鎖，不販售）。銅 title-t1・銀 title-t2・金 title-t3</p><div class="g" id="g">載入中…</div>
+<script>
+const G={mastered:['📚 單字累積','熟練 {n} 個單字'],wrong_cleared:['📕 錯題克服','克服 {n} 個錯題'],login_streak:['🌙 作息堅持','連續 {n} 天'],battle_wins:['⚔️ 對戰逆襲','對戰勝 {n} 場'],hard_clear:['🔥 難度挑戰','困難關卡過關 {n} 次'],hell_clear:['🔥 難度挑戰','地獄關卡過關 {n} 次'],hell_perfect:['🔥 難度挑戰','地獄關卡全對 {n} 次'],tag_pct:['🎯 檢定目標','「{t}」單字熟練 {n}%']};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+fetch('data/titles.json').then(r=>r.json()).then(L=>{const rows={};for(const x of L){const k=x.id.split('_')[0];(rows[k]=rows[k]||[]).push(x)}
+ document.getElementById('g').innerHTML=Object.values(rows).map(R=>{const g=(G[R[0].req.type]||['其他'])[0];return `<div class="row"><b>${esc(g)}</b><div class="it">${R.map(x=>{const d=(G[x.req.type]||['','{n}'])[1].replace('{n}',x.req.count).replace('{t}',x.req.tag||'');return `<div class="c"><span class="${esc(x.css)}">${esc(x.name)}</span><small>${esc(d)}</small></div>`}).join('')}</div></div>`}).join('')})
+.catch(()=>{document.getElementById('g').textContent='讀不到 data/titles.json'});
+</script></body></html>
