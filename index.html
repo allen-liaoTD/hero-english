@@ -2226,7 +2226,7 @@ function btPeers(L){if(!BT)return;const peers=(Array.isArray(L)?L:[]).filter(p=>
     const on=String(o.n||'對手').slice(0,12),d=Math.max(0,Math.min(1000,o.dmg))-BT.seen,exe=(+o.ex||0)>(BT.exSeen||0);BT.exSeen=Math.max(BT.exSeen||0,+o.ex||0);
     if(d>0&&!BT.over){const [d2,msg]=defend(BT,myH(),d);btFx('atk','opp',d2);if(d2>0){hurt(BT,myH(),d2,'me');BT.log.unshift(exe?`👑 ${on} 斬殺！你被直接擊倒`:`💥 ${on} 打中你 −${d2}`);if(exe)btExe('opp')}else BT.log.unshift(msg)}BT.seen=Math.max(BT.seen,Math.min(1000,o.dmg));
     const hk=HEROES[o.h]&&o.h!=='h0'?o.h:'',mx=hmx(hk||'h0'),prev=BT.opp;BT.opp={b:BGS[o.b]?o.b:'',n:on,f:FR[o.f]?o.f:'fr0',h:hk,lv:Math.max(1,Math.min(999,+o.lv||1)),diff:Math.max(0,Math.min(4,Number(o.diff)||0)),qk:String(o.qk||''),hp:Math.max(0,Math.min(mx,+o.hp||0)),mode:o.mode==='def'?'def':'atk',fz:o.fz?1:0,ls:o.ls?(prev&&prev.ls>Date.now()?prev.ls:Date.now()+BLS):0,freezeUntil:o.freezeUntil||0,awaken:!!o.awaken,combo:o.combo||0,stunUntil:o.stunUntil||0,ef:{...(prev&&prev.ef||{}),frz:!!o.fz}};if(prev&&BT.opp.hp>prev.hp&&!BT.over)btFx('heal','opp');BT.started=!!o.ready;
-    if(!BT.sa){const hs=+o.sa||0;if(BT.role==='guest'){if(hs>0)BT.sa=Math.min(hs,Date.now()+4500)}else if(BT.role==='host')BT.sa=Date.now()+4000;else BT.sa=Math.min(Math.max(Date.now()+3000,hs),Date.now()+4500)}if(o.ready&&!BT.roomStarted)btCdArm();
+    if(!BT.sa){const hs=+o.sa||0;if(BT.role==='guest'){if(hs>0)BT.sa=Math.min(hs,Date.now()+4500)}else if(BT.role==='host')BT.sa=Date.now()+4000;else BT.sa=Math.min(Math.max(Date.now()+3000,hs),Date.now()+4500)}if(!BT.clk)btClock(BT);if(o.ready&&!BT.roomStarted)btCdArm();
     if(BT.role==='guest'&&!BT.picked&&BT.q&&BT.opp.qk&&mmHash(String(BT.q.w).toLowerCase())===BT.opp.qk){BT.qid=(BT.qid||0)+1;btNextQ()}
     if(Array.isArray(o.fx))for(const f of o.fx.slice(-4)){const id=Array.isArray(f)?+f[0]:0,k=Array.isArray(f)?f[1]:'';if(id>(BT.fxSeen||0)&&['hell','cov','frz','freeze','burn','sil'].includes(k)&&!BT.over){BT.fxSeen=id;fxMe(k,on,f[2],f[3])}}}
   else if(BT.peerSeen){/* Broadcast 是事件式；沒收到新訊息不代表對手離線，不清除對局狀態。 */}else{BT.opp=null;BT.roomStarted=false}
@@ -2315,6 +2315,14 @@ function btCdArm(){if(!BT||!BT.sa||BT.roomStarted||BT.over||!BT.opp)return;if(CD
   /* 防呆：這場第一次倒數時，不管廣播晚到或手機時鐘誤差，剩不到 3 秒就從現在補足 3 秒，3-2-1 一定跑完才解鎖 */
   if(!BT.cdArmed){BT.cdArmed=1;if(BT.sa-Date.now()<3000)BT.sa=Date.now()+3000}btCdClear();CD={sa:BT.sa,cdLast:null,el:null,tm:setInterval(btCdTick,50)};btCdTick()}
 function btCdClear(){if(!CD)return;clearInterval(CD.tm);if(CD.el)CD.el.remove();CD=null}
+/* v2.21 伺服器時間同步：battle_room_clock 回傳開始時間＋伺服器現在時間，用來回時間估算手機時鐘誤差，換成本機的開始時間。
+   SQL 還沒執行、或連線失敗時什麼都不做，退回廣播的做法。倒數已經出現數字後不再改時間，避免數字重跳。 */
+async function btClock(game){if(!game||game.clk||!game.roomId||!cloudClient||game.bot)return;game.clk=1;
+  for(let i=0;i<3;i++){try{const t0=Date.now(),res=await cloudClient.rpc('battle_room_clock',{p_room_id:game.roomId}),t1=Date.now();
+    if(res&&res.error)return;const r=Array.isArray(res&&res.data)?res.data[0]:res&&res.data,sa=Number(r&&r.start_at_ms),now=Number(r&&r.server_now_ms);
+    if(sa>0&&now>0&&t1-t0<3000){const loc=Math.round(sa-(now-(t0+t1)/2));if(BT!==game||game.roomStarted||game.over)return;
+      if(CD&&CD.cdLast!=null)return;if(loc-Date.now()<2300)return;game.sa=loc;game.cdArmed=1;game.srvSa=1;if(game.opp)btCdArm();return}
+  }catch(e){return}await new Promise(f=>setTimeout(f,400))}}
 function btCdTick(){const c=CD;if(!c)return;if(!BT||BT.over||BT.sa!==c.sa){btCdClear();return}const rem=c.sa-Date.now(),k=rem<=0?'GO':Math.ceil(rem/1000);if(k!=='GO'&&k>3)return;if(k===c.cdLast)return;c.cdLast=k;
   if(!c.el){c.el=document.createElement('div');c.el.className='btCd';c.el.setAttribute('aria-live','assertive');document.body.appendChild(c.el)}
   c.el.innerHTML=k==='GO'?'<b class="go">GO!</b>':'<b>'+k+'</b>';const M=window.BGM;
