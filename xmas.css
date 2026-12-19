@@ -12,7 +12,7 @@
 .xbg .st{animation:xlT 3s ease-in-out infinite alternate}
 @keyframes xlT{from{opacity:.4}to{opacity:1}}
 .xbg .sl{opacity:0;animation:slF 30s linear infinite 4s}
-@keyframes slF{0%{transform:translate(-80px,120px);opacity:0}2%{opacity:.95}30%{transform:translate(480px,40px);opacity:.95}31%,100%{transform:translate(480px,40px);opacity:0}}
+@keyframes slF{0%{transform:translate(-80px,180px);opacity:0}2%{opacity:1}30%{transform:translate(480px,105px);opacity:1}31%,100%{transform:translate(480px,105px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.bg-xmas::before,.bg-xmas::after,.xbg *{animation:none!important}}
 
 /* ---- 稱號三階外框：銅 t1／銀 t2／金 t3 ---- */
@@ -23,3 +23,8 @@
 .title-t3::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:tSweep 2.8s ease-in-out infinite}
 @keyframes tSweep{0%,55%{left:-60%}100%{left:130%}}
 @media (prefers-reduced-motion:reduce){.title-t3::after{animation:none;display:none}}
+
+/* ---- v2.20 修正：主畫面開著雪夜背景時才生效（季節結束就不影響原樣） ---- */
+.home:has(>#homeBg.xbg){background:linear-gradient(#0f1638 0,#2a2463 45%,#dbeafe 55%,#e2e8f0 100%)!important}
+.home:has(>#homeBg.xbg) .hl{display:block;width:fit-content;margin:4px auto 0;padding:2px 10px;border-radius:999px;background:rgba(15,23,42,.58);color:#fff;text-shadow:none}
+.xbg .sl{filter:drop-shadow(0 0 3px rgba(253,230,138,.55))}
