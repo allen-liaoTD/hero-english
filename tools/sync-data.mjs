@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * 勇士學英文 資料檔同步工具（v2.7）
+ * 詞窮必敗 資料檔同步工具（v2.7）
  *
  * 用法（在 repo 根目錄）：
  *   node tools/sync-data.mjs export            從 index.html 內建資料匯出 data/*.json（首次建立或重設）

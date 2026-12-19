@@ -1,4 +1,4 @@
-/* 勇士學英文・聖誕節樣式（搭配 xmas-art.js）。全部裝飾 pointer-events:none，不擋按鈕。 */
+/* 詞窮必敗・聖誕節樣式（搭配 xmas-art.js）。全部裝飾 pointer-events:none，不擋按鈕。 */
 /* ---- 雪夜城堡背景＋飄雪＋燈泡閃爍＋聖誕老人雪橇 ---- */
 .bg-xmas{position:relative;overflow:hidden;isolation:isolate;background:#151a45}
 .bg-xmas>*{position:relative;z-index:1}

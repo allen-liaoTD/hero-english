@@ -1,4 +1,4 @@
-/* 勇士學英文・共用角色 SVG 繪圖（index.html 遊戲端與 hero-studio.html 角色編輯器共用同一份）。
+/* 詞窮必敗・共用角色 SVG 繪圖（index.html 遊戲端與 hero-studio.html 角色編輯器共用同一份）。
    用法：window.HX_ART(HEROES, kind, mode, bot, hk, styleOverride)
    - HEROES：{ h0: { name, price, desc, style:{c1,c2,hair,cape,em,acc,long,...} }, ... }（data/heroes.json）
    - kind：'l'（左方，預設橘色）或 'r'（右方，預設藍色）

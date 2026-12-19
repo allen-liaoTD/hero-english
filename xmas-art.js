@@ -1,4 +1,4 @@
-/* 勇士學英文・聖誕節造型（獨立檔，不改 index.html、hero-art.js）。要先載入 hero-art.js，再載入這個檔。
+/* 詞窮必敗・聖誕節造型（獨立檔，不改 index.html、hero-art.js）。要先載入 hero-art.js，再載入這個檔。
    - HX_XMAS.art(HEROES,kind,mode,bot,hk,ov)：跟 HX_ART 一樣，但角色多戴聖誕帽、圍巾（機器人不加）
    - HX_XMAS.dress(svg)：把聖誕帽、圍巾加到已經畫好的角色 SVG 字串
    - HX_XMAS.mount(el)：把雪夜城堡背景放進 el（el 會加上 .bg-xmas）；HX_XMAS.unmount(el) 拿掉

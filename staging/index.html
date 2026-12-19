@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#3a2400">
-<title>勇士學英文（測試版）</title>
+<title>詞窮必敗（測試版）</title>
 <!--
   測試版入口：載入和公開版「同一份」../index.html（程式只維護一份），
   只把標題換成「測試版」→ 主程式偵測到 STAGE=true，就會：
@@ -20,9 +20,10 @@
     const r = await fetch('../index.html?staging=1', { cache: 'no-cache' });
     if (!r.ok) throw new Error(r.status);
     let html = await r.text();
-    if (html.indexOf('<title>勇士學英文</title>') < 0) throw new Error('找不到標題');
-    html = html.replace('<title>勇士學英文</title>', '<title>勇士學英文（測試版）</title>');
+    if (html.indexOf('<title>詞窮必敗｜Wordless KO</title>') < 0) throw new Error('找不到標題');
+    html = html.replace('<title>詞窮必敗｜Wordless KO</title>', '<title>詞窮必敗（測試版）</title>');
     html = html.replace('<script src="hero-art.js"><\/script>', '<script src="../hero-art.js"><\/script>');
+    html = html.replace('<script src="bgm.js"><\/script>', '<script src="../bgm.js"><\/script>');
     document.open(); document.write(html); document.close();
   } catch (e) {
     document.body.textContent = '測試版載入失敗（' + (e && e.message) + '），請重新整理。';

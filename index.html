@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#c2410c">
-<title>勇士學英文</title>
+<title>詞窮必敗｜Wordless KO</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -306,11 +306,7 @@ body.homev .home .tip{position:absolute;left:0;right:0;bottom:0;padding:8px 12px
 .ft .fn{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:13px}.arena{min-height:0;padding-top:6px}
 @media (prefers-reduced-motion:reduce){.ft.lunge .fig,.arena .shot,.ft .plus{animation-duration:.01s}}
 #buildTag{position:fixed;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:90;padding:2px 7px;border-radius:999px;background:rgba(42,26,16,.68);color:#fff;font:11px/1.4 system-ui,sans-serif;pointer-events:none}
-.btCd{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:60;pointer-events:none;background:rgba(10,8,4,.45)}
-.btCd b{font-size:clamp(96px,30vw,180px);color:#ffd84d;text-shadow:0 6px 24px rgba(0,0,0,.6);line-height:1;animation:btCdPop .45s ease-out}
-.btCd span{color:#fff;font-size:15px;font-weight:700;margin-top:8px;text-align:center;padding:0 12px}
-.btCd.go b{font-size:clamp(56px,16vw,110px);color:#fff}
-@keyframes btCdPop{0%{transform:scale(1.6);opacity:.2}100%{transform:scale(1);opacity:1}}
+.btCd{position:fixed;left:0;right:0;top:16vh;display:flex;justify-content:center;z-index:60;pointer-events:none}.btCd b{display:flex;align-items:center;justify-content:center;width:min(32vw,150px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fb923c,#dc2626 72%);border:5px solid #fde68a;box-shadow:0 7px 0 #7f1d1d,0 14px 28px rgba(0,0,0,.4);font-size:clamp(56px,17vw,96px);font-weight:900;line-height:1;color:#fff;-webkit-text-stroke:4px #7f1d1d;paint-order:stroke fill;text-shadow:0 4px 0 #7f1d1d;animation:btCdPop .5s cubic-bezier(.2,1.6,.4,1) both}.btCd b.go{width:auto;aspect-ratio:auto;padding:10px 26px;border-radius:999px;background:linear-gradient(#fef08a,#f59e0b);border-color:#fff;font-size:clamp(44px,13vw,76px);-webkit-text-stroke:4px #92400e;text-shadow:0 4px 0 #92400e;box-shadow:0 7px 0 #92400e,0 0 30px rgba(253,224,71,.8)}@keyframes btCdPop{0%{transform:scale(.3) rotate(-12deg);opacity:0}60%{transform:scale(1.15) rotate(3deg);opacity:1}100%{transform:scale(1) rotate(0)}}
 #btHistTg{width:100%;min-height:44px}
 #testBadge{position:fixed;left:8px;top:calc(env(safe-area-inset-top) + 8px);z-index:9000;background:#d32f2f;color:#fff;font-weight:800;font-size:12px;padding:6px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.35);pointer-events:none}
 html.testmode header::after{content:'🧪';margin-left:6px}
@@ -328,8 +324,8 @@ html.testmode header::after{content:'🧪';margin-left:6px}
   <div class="top">
     <button type="button" class="ava fr0" id="ava" data-go="profile" aria-label="個人造型：頭像、名稱、外框、稱號"><span class="pic" id="avPic"></span><span class="lvb" id="lv">1</span></button>
     <div class="xpbox">
-      <div class="app">統測英文單字本</div>
-      <h1 id="hName">統測英文單字本</h1>
+      <div class="app">Wordless KO</div>
+      <h1 id="hName">詞窮必敗</h1>
       <div class="sub"><span class="ttl" id="hTtl" hidden></span><span id="title">單字新手</span></div>
       <div class="xpbar"><i id="xpbar" style="width:0"></i></div>
     </div>
@@ -883,7 +879,7 @@ function payQuest(){if(!nick()||payQuest.busy)return;payQuest.busy=1;try{const t
   for(const x of quests())if(x.paid&&!st.qDia.got.includes(x.id)){st.qDia.got=[...st.qDia.got,x.id];st.dia=(st.dia||0)+DIA.quest;got.push(x.t)}
   if(got.length){save();header();setTimeout(()=>got.forEach((t,i)=>setTimeout(()=>pop('💎',`每日任務 +${DIA.quest}`,`完成「${t}」`),i*900)),300)}}finally{payQuest.busy=0}}
 function header(){const xp=st.xp,l=level(xp),a=lvXp(l),b=lvXp(l+1);
-  $('lv').textContent=l;$('title').textContent=`${xp} XP（下一級還差 ${b-xp}）`;$('hName').textContent=nick()||'統測英文單字本';const tt=$('hTtl');tt.hidden=!nick();tt.textContent=myTitle();$('ava').className='ava '+frCls(st.eq.f);paintMe($('avPic'));$('xpbar').style.width=Math.round((xp-a)/(b-a)*100)+'%';
+  $('lv').textContent=l;$('title').textContent=`${xp} XP（下一級還差 ${b-xp}）`;$('hName').textContent=nick()||'詞窮必敗';const tt=$('hTtl');tt.hidden=!nick();tt.textContent=myTitle();$('ava').className='ava '+frCls(st.eq.f);paintMe($('avPic'));$('xpbar').style.width=Math.round((xp-a)/(b-a)*100)+'%';
   const left=Math.ceil((new Date(EXAM+'T00:00')-new Date(today()+'T00:00'))/864e5);
   $('chips').innerHTML=`<span class="dia">💎 ${st.dia||0}</span><span>連續 ${streak()} 天</span><span>今日 +${day().xp} XP</span>${left>0?`<span>統測倒數 ${left} 天</span>`:''}${(()=>{const g=Math.ceil((new Date('2027-01-22T00:00')-new Date(today()+'T00:00'))/864e5);return g>0?`<span>學測倒數 ${g} 天</span>`:''})()}`;
   const set=(id,n)=>{const e=$(id);e.hidden=!n;e.textContent=n};
@@ -1261,9 +1257,9 @@ document.addEventListener('submit',e=>{const f=e.target;if(!f.dataset||f.dataset
 const APP_URL='https://claude.ai/artifact/9bD6UxcUue3vGxYpAEutCS';
 const remT=()=>/^\d\d:\d\d$/.test(st.remT||'')?st.remT:'21:00';
 function remDates(){const d=addD(today(),1).replace(/-/g,''),[h,m]=remT().split(':'),e=new Date(2000,0,1,+h,+m+15);return [d+'T'+h+m+'00',d+'T'+String(e.getHours()).padStart(2,'0')+String(e.getMinutes()).padStart(2,'0')+'00']}
-function remGcal(){const [a,b]=remDates();return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('📚 背單字時間到！')+'&dates='+a+'/'+b+'&ctz=Asia%2FTaipei&recur='+encodeURIComponent('RRULE:FREQ=DAILY')+'&details='+encodeURIComponent('打開統測英文單字本，複習 10 個單字、做一輪歷屆試題：\n'+APP_URL)}
+function remGcal(){const [a,b]=remDates();return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('📚 背單字時間到！')+'&dates='+a+'/'+b+'&ctz=Asia%2FTaipei&recur='+encodeURIComponent('RRULE:FREQ=DAILY')+'&details='+encodeURIComponent('打開詞窮必敗，複習 10 個單字、做一輪歷屆試題：\n'+APP_URL)}
 async function remIcs(){const [a,b]=remDates(),now=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
-  const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//tongce-vocab//ZH','BEGIN:VEVENT','UID:remind-'+(st.uid||'x')+'@tongce-vocab','DTSTAMP:'+now,'DTSTART:'+a,'DTEND:'+b,'RRULE:FREQ=DAILY','SUMMARY:📚 背單字時間到！','DESCRIPTION:打開統測英文單字本，複習 10 個單字、做一輪歷屆試題：'+APP_URL,'URL:'+APP_URL,'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:📚 背單字時間到！','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//tongce-vocab//ZH','BEGIN:VEVENT','UID:remind-'+(st.uid||'x')+'@tongce-vocab','DTSTAMP:'+now,'DTSTART:'+a,'DTEND:'+b,'RRULE:FREQ=DAILY','SUMMARY:📚 背單字時間到！','DESCRIPTION:打開詞窮必敗，複習 10 個單字、做一輪歷屆試題：'+APP_URL,'URL:'+APP_URL,'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:📚 背單字時間到！','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
   try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/calendar;charset=utf-8'}));a.download='背單字提醒.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('下載好了，打開檔案加入行事曆')}catch(e){toast('下載失敗，請改用「加到 Google 日曆」')}}
 function remH(){return `<div class="mbox"><b>⏰ 每日學習提醒</b><p class="note" style="margin:4px 0 8px">加到手機的行事曆，每天時間到手機就會跳通知提醒你背單字。</p>
   <div class="row" style="align-items:center"><label for="remT">提醒時間</label><input type="time" id="remT" value="${remT()}" style="max-width:130px"></div>
@@ -1595,7 +1591,7 @@ function browserEscapeH(){const ua=navigator.userAgent||'';if(!SOCIAL_WEBVIEW_RE
 async function copyGameUrl(){try{await navigator.clipboard.writeText(GAME_PAGE);toast('已複製遊戲網址，請貼到 Chrome 或 Safari')}catch(_){const t=document.createElement('textarea');t.value=GAME_PAGE;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();toast(ok?'已複製遊戲網址，請貼到 Chrome 或 Safari':'請用右上角選單在瀏覽器中開啟遊戲')}}
 function vWelcome(){const guest=`<div style="text-align:left;margin-top:14px"><p class="note">第一次使用或想先試玩，取一個暱稱即可。以後可以在「我的資料」改名。</p><input id="wn" maxlength="12" placeholder="例如：小明" style="text-align:center;font-size:18px;margin-top:8px" autocomplete="nickname">${rngH()}<button type="button" class="pri" id="wGo" style="width:100%;min-height:52px;margin-top:12px">建立新玩家並開始</button></div>`;
   if(welcomeAuthOpen)return `<div style="max-width:480px;margin:24px auto 0;text-align:center">${browserEscapeH()}<h2>我有帳號</h2><p>輸入原本使用的電子郵件，收取驗證碼或登入連結。成功登入後會讀取該帳號的雲端暱稱、經驗和學習進度，不必先取新名字。</p>${cloudUi()}${cloudSession&&cloudReady&&!nick()?`<div class="banner" style="margin-top:10px;text-align:left">此帳號還沒有遊戲暱稱。第一次使用請建立暱稱。<input id="wn" maxlength="12" placeholder="例如：小明" style="margin-top:8px" autocomplete="nickname"><button type="button" class="pri" id="wGo" style="width:100%;margin-top:8px">建立遊戲暱稱並開始</button></div>`:''}${cloudSession&&nick()?`<button type="button" data-welcome-enter class="pri" style="margin-top:12px">進入遊戲</button>`:!cloudSession?`<button type="button" data-welcome-back style="margin-top:12px">改用訪客試玩</button>`:''}</div>`;
-  return `<div style="max-width:480px;margin:24px auto 0;text-align:center">${browserEscapeH()}<h2>歡迎來到統測英文單字本</h2><p>有舊帳號嗎？先登入就能找回同一個玩家資料，不必重新取名。</p><button type="button" id="welcomeLogin" class="pri" style="width:100%;min-height:52px">我有帳號・登入並找回進度</button><p class="note">同一個電子郵件會回到同一個遊戲帳號。第一次使用才需要建立暱稱。</p><hr style="border:0;border-top:1px solid var(--line);margin:16px 0">${guest}<p class="note" style="margin-top:12px">訪客進度先保存在這台裝置。登入帳號後可同步到其他裝置。</p></div>`}
+  return `<div style="max-width:480px;margin:24px auto 0;text-align:center">${browserEscapeH()}<h2>歡迎來到詞窮必敗</h2><p>有舊帳號嗎？先登入就能找回同一個玩家資料，不必重新取名。</p><button type="button" id="welcomeLogin" class="pri" style="width:100%;min-height:52px">我有帳號・登入並找回進度</button><p class="note">同一個電子郵件會回到同一個遊戲帳號。第一次使用才需要建立暱稱。</p><hr style="border:0;border-top:1px solid var(--line);margin:16px 0">${guest}<p class="note" style="margin-top:12px">訪客進度先保存在這台裝置。登入帳號後可同步到其他裝置。</p></div>`}
 /* ---------- 好友 ---------- */
 const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const b64d=t=>JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,'+').replace(/_/g,'/')))));
@@ -2215,7 +2211,7 @@ function btPeers(L){if(!BT)return;const peers=(Array.isArray(L)?L:[]).filter(p=>
     const on=String(o.n||'對手').slice(0,12),d=Math.max(0,Math.min(1000,o.dmg))-BT.seen,exe=(+o.ex||0)>(BT.exSeen||0);BT.exSeen=Math.max(BT.exSeen||0,+o.ex||0);
     if(d>0&&!BT.over){const [d2,msg]=defend(BT,myH(),d);btFx('atk','opp',d2);if(d2>0){hurt(BT,myH(),d2,'me');BT.log.unshift(exe?`👑 ${on} 斬殺！你被直接擊倒`:`💥 ${on} 打中你 −${d2}`);if(exe)btExe('opp')}else BT.log.unshift(msg)}BT.seen=Math.max(BT.seen,Math.min(1000,o.dmg));
     const hk=HEROES[o.h]&&o.h!=='h0'?o.h:'',mx=hmx(hk||'h0'),prev=BT.opp;BT.opp={b:BGS[o.b]?o.b:'',n:on,f:FR[o.f]?o.f:'fr0',h:hk,lv:Math.max(1,Math.min(999,+o.lv||1)),diff:Math.max(0,Math.min(4,Number(o.diff)||0)),qk:String(o.qk||''),hp:Math.max(0,Math.min(mx,+o.hp||0)),mode:o.mode==='def'?'def':'atk',fz:o.fz?1:0,ls:o.ls?(prev&&prev.ls>Date.now()?prev.ls:Date.now()+BLS):0,freezeUntil:o.freezeUntil||0,awaken:!!o.awaken,combo:o.combo||0,stunUntil:o.stunUntil||0,ef:{...(prev&&prev.ef||{}),frz:!!o.fz}};if(prev&&BT.opp.hp>prev.hp&&!BT.over)btFx('heal','opp');BT.started=!!o.ready;
-    if(!BT.sa)BT.sa=Math.max(Date.now()+3000,+o.sa||0);if(o.ready&&!BT.roomStarted&&Date.now()>=BT.sa){BT.roomStarted=true;BT.qid=1;btNextQ()}
+    if(!BT.sa){const hs=+o.sa||0;if(BT.role==='guest'){if(hs>0)BT.sa=Math.min(hs,Date.now()+6000)}else if(BT.role==='host')BT.sa=Date.now()+4000;else BT.sa=Math.max(Date.now()+3000,hs)}if(o.ready&&!BT.roomStarted&&Date.now()>=BT.sa){BT.roomStarted=true;BT.qid=1;btNextQ()}
     if(BT.role==='guest'&&!BT.picked&&BT.q&&BT.opp.qk&&mmHash(String(BT.q.w).toLowerCase())===BT.opp.qk){BT.qid=(BT.qid||0)+1;btNextQ()}
     if(Array.isArray(o.fx))for(const f of o.fx.slice(-4)){const id=Array.isArray(f)?+f[0]:0,k=Array.isArray(f)?f[1]:'';if(id>(BT.fxSeen||0)&&['hell','cov','frz','freeze','burn','sil'].includes(k)&&!BT.over){BT.fxSeen=id;fxMe(k,on,f[2],f[3])}}}
   else if(BT.peerSeen){/* Broadcast 是事件式；沒收到新訊息不代表對手離線，不清除對局狀態。 */}else{BT.opp=null;BT.roomStarted=false}
@@ -2284,7 +2280,18 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#bt
 function btExe(who){setTimeout(()=>{const ar=document.querySelector('.arena');if(!ar)return;const x=document.createElement('div');x.className='exe '+(who==='me'?'onR':'onL');x.innerHTML='<i></i><b>斬殺！</b>';ar.appendChild(x);setTimeout(()=>x.remove(),1400)},320)}
 const fighter=(id,n,f,hp,mode,side,bot,hk,x={})=>{const mx=x.mx||BMAX,ls=x.ls>Date.now()?Math.ceil((x.ls-Date.now())/1000):0,diff=Number.isInteger(+x.diff)&&x.diff!=null?LV[Math.max(0,Math.min(4,+x.diff))]:'';return `<div class="ft ${side}" id="${id}"><div class="fig ${frCls(f)}${x.frz?' frz':''}${x.awaken?' awk':''}">${diff?`<span class="btDiff">${esc(diff)}</span>`:''}${ART(side,mode,bot,hk)}${x.frz?'<span class="icec">❄️</span>':''}</div>
   <div class="fn">${esc(n)}</div><div class="hpb"><i style="width:${Math.max(0,Math.min(100,hp/mx*100))}%;background:${ls?'#0f9b8e':'#e53935'}"></i></div><div class="hpt">${ls?`🧜‍♀️ 免死 ${ls} 秒`:`${hp} / ${mx}${mode==='def'?'・🛡️ 減傷':''}`}</div></div>`};
-function btCdH(){if(!BT||!BT.sa||BT.roomStarted||BT.over||!BT.opp||BT.bot&&!BT.opp)return '';const rem=BT.sa-Date.now();if(rem<=0)return '<div class="btCd go" id="btCd"><b>開始！</b></div>';return `<div class="btCd" id="btCd"><b>${Math.max(1,Math.min(3,Math.ceil(rem/1000)))}</b><span>雙方同步倒數，結束後同時開始答題</span></div>`}
+function btCdH(){btCdArm();if(!BT||!BT.sa||BT.roomStarted||BT.over||!BT.opp)return '';const rem=BT.sa-Date.now();return rem>0?'<span class="btCdN" hidden>'+Math.max(1,Math.min(3,Math.ceil(rem/1000)))+'</span>':''}
+/* 3-2-1 倒數：放在 body 上的獨立遮罩，不跟著 render() 重畫；cdLast 記錄已顯示的數字，每個數字只顯示、只發聲一次 */
+let CD=null;
+function btCdArm(){if(!BT||!BT.sa||BT.roomStarted||BT.over||!BT.opp)return;if(CD&&CD.sa===BT.sa)return;btCdClear();CD={sa:BT.sa,cdLast:null,el:null,tm:setInterval(btCdTick,50)};btCdTick()}
+function btCdClear(){if(!CD)return;clearInterval(CD.tm);if(CD.el)CD.el.remove();CD=null}
+function btCdTick(){const c=CD;if(!c)return;if(!BT||BT.over||BT.sa!==c.sa){btCdClear();return}const rem=c.sa-Date.now(),k=rem<=0?'GO':Math.ceil(rem/1000);if(k!=='GO'&&k>3)return;if(k===c.cdLast)return;c.cdLast=k;
+  if(!c.el){c.el=document.createElement('div');c.el.className='btCd';c.el.setAttribute('aria-live','assertive');document.body.appendChild(c.el)}
+  c.el.innerHTML=k==='GO'?'<b class="go">GO!</b>':'<b>'+k+'</b>';const M=window.BGM;
+  if(k!=='GO'){if(M){M.beep(880,.12,.25);M.say(String(k))}return}
+  clearInterval(c.tm);if(M){M.beep(1320,.32,.3);M.go()}
+  if(!BT.roomStarted){BT.roomStarted=true;BT.qid=1;btNextQ();if(!BT.bot)btSend();if(view==='battle')render()}
+  setTimeout(()=>{if(c.el)c.el.remove();if(CD===c)CD=null},600)}
 function vBattle(){btAuto();if(!BT&&!MM&&wFull())return `<h2>⚔️ 單字對戰</h2>`+wBlockH('對戰');if(MM&&(!BT||(BT.mm&&!BT.opp&&!BT.over)))return `<h2>⚔️ 單字對戰</h2><div class="empty"><div class="big">🔎 正在找對手…</div><p>已經找了 <b id="mmSec">${MM.sec||0}</b> 秒…（最多等 45 秒，沒人就改打機器人）</p><p class="note">系統會在資料庫中尋找尚未過期的等待房間；配對不到真人時會改由機器人陪你練習。</p><div class="row" style="justify-content:center"><button type="button" id="mmAI">不等了，打機器人</button><button type="button" id="mmX">取消</button></div></div>`;
   if(!BT)return `<h2>⚔️ 單字對戰</h2><button type="button" class="pri" id="mmGo" style="width:100%;min-height:58px;font-size:20px;margin:6px 0 12px">🎲 隨機配對</button><p class="note" style="margin-top:-6px">按下去就開始幫你找對手。</p><p>或是兩個人輸入<b>同一個房間代碼</b>對戰。每人 ${BMAX} 滴血（藍色騎士 120），答對單字就攻擊，先把對方打到 0 的人贏。</p>
   <div class="mbox"><b>⚔️ 攻擊</b>：答對打對方 −${BATK}，答錯自己 −${BMISS}。<br><b>🛡️ 減傷</b>：血量 30 以下，受到的傷害自動減少 40%。<br><b class="potI">＋</b> <b>回血藥水</b>：每場 ${BHN} 瓶（橘色勇者 4 瓶），按一下 +${BHEAL} 血（橘色勇者 +20），每次用完要冷卻 ${BCD/1000} 秒。<br><b>🦸 角色被動</b>：每個角色都有自己的被動技能，有些會在喝藥水時發動。詳細請到「商店 → 角色」看角色說明。<br><span class="note">隨機配對沒有同學在線上時，會由電腦角色陪你練習；世界排行也有電腦角色一起排名。</span></div>
@@ -2597,5 +2604,6 @@ window.__HXEV=(c)=>eval(c);
 </script>
 <script src="xmas-art.js"></script>
 <script>if(HX_XMAS.season()){const A=window.HX_ART;if(A)window.HX_ART=(...a)=>HX_XMAS.dress(A(...a));const s=document.createElement('div');s.className='bg-xmas';s.style.cssText='position:fixed;inset:0;background:none;pointer-events:none;z-index:5';document.body.append(s);new MutationObserver(()=>{const b=document.getElementById('homeBg');if(b&&!b.classList.contains('xbg')&&b.querySelector('#gb0'))b.outerHTML=HX_XMAS.bg.replace('<svg class="bg xbg"','<svg class="bg xbg" id="homeBg"');const t=document.getElementById('hTtl');if(t&&!t.classList.contains('title-t3'))t.classList.add('title-t3');s.hidden=!document.body.classList.contains('homev')||!document.querySelector('#homeBg.xbg')}).observe(document.body,{childList:true,subtree:true});if(typeof render==='function')render()}</script>
+<script src="bgm.js"></script>
 </body>
 </html>
