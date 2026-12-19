@@ -3,8 +3,8 @@
    - 用到哪首才建立／載入哪首（lazy loading），音量 0.35、循環播放
    - 對戰畫面先安靜，等倒數歸零呼叫 BGM.go() 才開始播戰鬥音樂
    - 瀏覽器擋自動播放時，等使用者第一次點畫面再播
-   - 右下角小喇叭開關，狀態存在 localStorage「bgmMute」；也控制倒數音效與語音
-   對外：BGM.go()、BGM.beep(頻率,秒數,音量)、BGM.say(文字)、BGM.muted() */
+   - 右下角小喇叭開關，狀態存在 localStorage「bgmMute」；也控制倒數提示音
+   對外：BGM.go()、BGM.beep(頻率,秒數,音量)、BGM.muted()（倒數只用提示音，不用語音） */
 (function () {
 'use strict';
 const BASE = /測試版/.test(document.title) ? '../' : '';   // 測試版頁面在 staging/ 底下
@@ -52,7 +52,6 @@ function mountBtn() {
   btn.addEventListener('click', e => {
     e.stopPropagation();
     muted = !muted; try { localStorage.setItem(KEY, muted ? '1' : '0'); } catch (er) {}
-    if (muted) { try { speechSynthesis.cancel(); } catch (er) {} }
     draw(); apply();
   });
   document.body.appendChild(btn); draw();
@@ -74,10 +73,6 @@ const BGM = {
       g.gain.exponentialRampToValueAtTime(0.0001, t + (dur || 0.15));
       o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + (dur || 0.15) + 0.02);
     } catch (e) {}
-  },
-  say(text) {
-    if (muted || !('speechSynthesis' in window)) return;
-    try { const u = new SpeechSynthesisUtterance(String(text)); u.lang = 'zh-TW'; u.rate = 1.25; u.volume = 0.9; speechSynthesis.speak(u); } catch (e) {}
   }
 };
 window.BGM = BGM;
