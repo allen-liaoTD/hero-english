@@ -203,6 +203,10 @@ details.pas img{display:block;width:100%;height:auto;border-radius:8px;backgroun
 
 /* 主畫面：主角在中間，功能圍成一圈 */
 body.stg #nav>button:not(#homeBtn){display:none}body.stg #nav{justify-content:flex-start}#homeBtn{font-weight:700}
+#floatHome{position:fixed;z-index:75;top:50%;left:12px;width:52px;height:52px;padding:0;border:2px solid rgba(255,216,77,.95);border-radius:50%;background:rgba(194,65,12,.88);color:#fff;font-size:27px;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.32),inset 0 0 0 2px rgba(255,255,255,.18);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:box-shadow .2s,transform .2s}
+#floatHome:active{cursor:grabbing;transform:scale(.95)}#floatHome:focus-visible{outline:3px solid #fff;outline-offset:3px}
+body.homev #floatHome,body.float-home-hidden #floatHome{display:none}
+@media(max-width:600px){#floatHome{width:50px;height:50px;font-size:25px}}
 .home{position:relative;margin:-4px auto 0;max-width:520px;border-radius:22px;overflow:hidden;box-shadow:0 6px 22px rgba(0,0,0,.18)}
 .home .bg{position:absolute;inset:0;width:100%;height:100%}
 .home .ring{position:relative;width:100%;aspect-ratio:1/1.1}
@@ -349,8 +353,9 @@ html.testmode header::after{content:'🧪';margin-left:6px}
     <button type="button" data-v="admin" id="admTab" hidden>作者後台<span class="n" id="aN" hidden></span></button>
   </nav>
 </header>
+<button type="button" id="floatHome" data-v="home" aria-label="回首頁" title="拖曳調整位置，點一下回首頁">🏠</button>
 <main id="main"></main>
-<div class="toast" id="toast"></div><div id="pops" aria-live="polite"></div><div id="tutHole" hidden></div><div id="tut" role="dialog" aria-modal="false" aria-labelledby="tutT" hidden></div><span id="buildTag" title="頁面版本">v2.19</span>
+<div class="toast" id="toast"></div><div id="pops" aria-live="polite"></div><div id="tutHole" hidden></div><div id="tut" role="dialog" aria-modal="false" aria-labelledby="tutT" hidden></div><span id="buildTag" title="頁面版本">v2.20</span>
 <script src="hero-art.js"></script>
 <script>
 {
@@ -704,7 +709,7 @@ wealth|n.|財富|Health is more important than wealth.|健康比財富更重要�
 weigh|v.|秤重|How much does your suitcase weigh?|你的行李箱有多重？
 worth|adj.|值得的|This museum is worth visiting.|這間博物館很值得去。`})();
 const DIFF_BASE={"absent":0,"accept":0,"active":0,"add":0,"address":0,"adult":0,"advice":0,"afraid":0,"agree":0,"allow":0,"arrive":0,"basic":0,"bill":0,"borrow":0,"burn":0,"business":0,"busy":0,"calm":0,"cash":0,"chance":0,"change":0,"cheap":0,"check":0,"choice":0,"common":0,"company":0,"compare":0,"continue":0,"cost":0,"count":0,"decide":0,"difference":0,"difficult":0,"direction":0,"discuss":0,"download":0,"enjoy":0,"enough":0,"example":0,"exercise":0,"expect":0,"expensive":0,"explain":0,"fail":0,"famous":0,"fill":0,"final":0,"follow":0,"foreign":0,"form":0,"free":0,"goal":0,"guess":0,"healthy":0,"helpful":0,"holiday":0,"honest":0,"huge":0,"imagine":0,"interest":0,"invite":0,"item":0,"language":0,"lend":0,"lose":0,"market":0,"meeting":0,"member":0,"message":0,"mistake":0,"modern":0,"moment":0,"notice":0,"offer":0,"order":0,"own":0,"pack":0,"pay":0,"plan":0,"popular":0,"possible":0,"practice":0,"prepare":0,"present":0,"price":0,"promise":0,"protect":0,"public":0,"reach":0,"reason":0,"receive":0,"relax":0,"repair":0,"reply":0,"report":0,"return":0,"save":0,"serious":0,"service":0,"share":0,"spend":0,"store":0,"surprise":0,"total":0,"tourist":0,"traffic":0,"trouble":0,"useful":0,"waste":0,"achieve":2,"admire":2,"advertisement":2,"ancient":2,"announce":2,"anxious":2,"apologize":2,"appointment":2,"appreciate":2,"apply":2,"approach":2,"argue":2,"arrange":2,"attend":2,"attitude":2,"attract":2,"audience":2,"available":2,"average":2,"aware":2,"balance":2,"benefit":2,"brand":2,"budget":2,"cancel":2,"career":2,"challenge":2,"citizen":2,"comfortable":2,"communicate":2,"competition":2,"complain":2,"concern":2,"confident":2,"confirm":2,"connect":2,"consider":2,"contact":2,"contain":2,"convenient":2,"conversation":2,"courage":2,"crowded":2,"customer":2,"damage":2,"decrease":2,"degree":2,"delay":2,"demand":2,"depend":2,"economy":2,"effort":2,"electricity":2,"employ":2,"encourage":2,"environment":2,"equal":2,"especially":2,"examine":2,"exchange":2,"familiar":2,"finance":2,"flight":2,"focus":2,"frequent":2,"gain":2,"graduate":2,"handle":2,"ignore":2,"immediately":2,"improve":2,"income":2,"independent":2,"influence":2,"injure":2,"instead":2,"interview":2,"invest":2,"knowledge":2,"limit":2,"loan":2,"local":2,"manage":2,"measure":2,"method":2,"opportunity":2,"organize":2,"patient":2,"permit":2,"pollution":2,"positive":2,"prevent":2,"private":2,"profit":2,"provide":2,"purpose":2,"quantity":2,"realize":2,"recently":2,"recommend":2,"reduce":2,"remind":2,"rent":2,"request":2,"require":2,"reserve":2,"responsible":2,"review":2,"risk":2,"sale":2,"satisfy":2,"schedule":2,"staff":2,"stock":2,"suggest":2,"supply":2,"survey":2,"tax":2,"technology":2,"temperature":2,"transfer":2,"upset":2,"valuable":2,"warn":2,"wealth":2,"credit card":2,"anniversary":3,"annual":3,"bargain":3,"deposit":3,"receipt":3,"refund":3,"shipping":3};
-const LV=['簡單','普通','困難','極難','地獄'],lvOf=x=>{const l=x.lv!=null?x.lv:1,n=String(x.w||'').replace(/[^A-Za-z]/g,'').length;return l<=1&&n<=6?0:l>=3&&n>=10?4:l},dlH=(x,btn)=>btn?`<button type="button" class="dl dl${lvOf(x)}" data-dl="${esc(x.w)}" title="點一下換難度" style="min-height:30px;padding:2px 10px">${LV[lvOf(x)]}</button>`:`<span class="dl dl${lvOf(x)}">${LV[lvOf(x)]}</span>`;
+const LV=['簡單','普通','困難','極難','地獄'],lvOf=x=>{const l=Number(x&&x.lv);return Number.isInteger(l)&&l>=0&&l<=4?l:1},dlH=(x,btn)=>btn?`<button type="button" class="dl dl${lvOf(x)}" data-dl="${esc(x.w)}" title="點一下換難度" style="min-height:30px;padding:2px 10px">${LV[lvOf(x)]}</button>`:`<span class="dl dl${lvOf(x)}">${LV[lvOf(x)]}</span>`;
 const BASE=WORDS_RAW.split('\n').map(l=>l.split('|')).filter(x=>x[0]).map(x=>({w:x[0].trim(),pos:(x[1]||'').trim(),zh:(x[2]||'').trim(),lv:DIFF_BASE[x[0].trim()]??(x[6]!==''&&x[6]!=null&&isFinite(+x[6])?Math.max(0,Math.min(4,+x[6])):1),ex:(x[3]||'').trim(),exz:(x[4]||'').trim(),tags:(x[5]||'日常高頻').split(',').map(t=>t.trim()).filter(Boolean)}));
 const EXAM='2027-04-24',LSKEY=TESTQ?(STAGE?'eng1test':'engtest'):(STAGE?'eng1':'engpub1'),GROW_SHEET='1hvRjlR2GXkIcMwxI1jZetG-opW9Py-GuIsxLVNoqTz4',GROW_URL='https://claude.ai/artifact/K6gDYeQSXszNb1NRXUDgWb',N1_URL='https://claude.ai/artifact/9krU8My2DX48fB2Dz2NRB5',GSRV='Google Sheets';
 /* Google 表單：作者建好表單後填入（預先填入連結裡的 entry 編號）。沒填時，回報改成「複製內容」。 */
@@ -886,7 +891,7 @@ function header(){const xp=st.xp,l=level(xp),a=lvXp(l),b=lvXp(l+1);
 function render(){if(STAGE&&!nick()){st.nick='我';if(!st.uid)st.uid=newUid();st.tutDone=1}checkBonus();header();const m=$('main');document.querySelector('nav').hidden=!nick();
   if(!nick()){m.innerHTML=vWelcome();return}
   setTimeout(()=>paintMe($('pvPic')),0);
-  document.body.classList.toggle('stg',true);$('homeBtn').hidden=false;document.querySelector('nav').hidden=!nick()||view==='home';document.body.classList.toggle('homev',view==='home');
+  document.body.classList.toggle('stg',true);$('homeBtn').hidden=false;document.querySelector('nav').hidden=!nick()||view==='home';document.body.classList.toggle('homev',view==='home');document.body.classList.toggle('float-home-hidden',view==='battle'||!nick());const fh=$('floatHome');if(fh)fh.hidden=view==='home'||view==='battle'||!nick();
   m.innerHTML=view==='home'?vHome():view==='jpsync'&&STAGE?vJpSync():view==='admin'&&isOwner&&STAGE?vAdmin():view==='profile'?vProfile():view==='shop'?vShop():view==='friends'?vFriends():view==='world'?vWorld():view==='today'?vToday():view==='learn'?vLearn():view==='quiz'?vQuiz():view==='exam'?vExam():view==='wrong'?vWrong():view==='list'?vList():view==='add'?vAdd():view==='daily'?vDaily():view==='report'?vReport():view==='mail'?vMail():view==='battle'?vBattle():vMe()}
 /* 電腦版左右捲動：會超出畫面的橫列（上方分頁列、考卷原圖）加上 ◀ ▶ 按鈕、滑鼠滾輪和拖曳 */
 const HS_SEL='#nav,.pimg,.hs';
@@ -1058,6 +1063,19 @@ function heroTap(btn){const now=Date.now();heroTaps=heroTaps.filter(t=>now-t<250
   heroT=setTimeout(()=>{if(btn.isConnected)btn.className='fig herob';if(bub&&bub.isConnected)bub.hidden=true},talkMs+2200)}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#heroB');if(b)heroTap(b)});
 function go(v){if(v==='admin'&&!STAGE){location.href=hxRel('admin.html');return}view=v;window.scrollTo(0,0);render()}
+/* v2.20：可拖曳的回首頁浮動按鈕；答題與主畫面隱藏，放開後吸附左右邊並記住高度 */
+(()=>{const key='hero_float_home_v1',b=$('floatHome');if(!b)return;let saved=null;try{saved=JSON.parse(localStorage.getItem(key)||'null')}catch(e){}
+  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+  function place(side,top){const h=b.offsetHeight||52,max=Math.max(8,innerHeight-h-8);b.style.left=side==='left'?'12px':'auto';b.style.right=side==='right'?'12px':'auto';b.style.top=clamp(Number(top)||innerHeight*.5-h/2,8,max)+'px'}
+  place(saved&&saved.side==='right'?'right':'left',saved&&saved.top);
+  let drag=null;
+  b.addEventListener('pointerdown',e=>{if(e.button!=null&&e.button!==0)return;const r=b.getBoundingClientRect();drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:r.left,top:r.top,moved:false};b.setPointerCapture?.(e.pointerId);e.preventDefault()});
+  b.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>6)drag.moved=true;if(!drag.moved)return;place(e.clientX<innerWidth/2?'left':'right',drag.top+dy);b.style.left=clamp(e.clientX<innerWidth/2?12:innerWidth-(b.offsetWidth||52)-12,8,innerWidth-(b.offsetWidth||52)-8)+'px';b.style.right='auto';b.style.top=clamp(drag.top+dy,8,innerHeight-(b.offsetHeight||52)-8)+'px';e.preventDefault()});
+  b.addEventListener('pointerup',e=>{if(!drag||e.pointerId!==drag.id)return;const r=b.getBoundingClientRect(),side=r.left+r.width/2<innerWidth/2?'left':'right',top=clamp(r.top,8,innerHeight-r.height-8);place(side,top);try{localStorage.setItem(key,JSON.stringify({side,top}))}catch(_e){}b._dragged=drag.moved;drag=null});
+  b.addEventListener('pointercancel',()=>{drag=null});
+  b.addEventListener('click',e=>{if(b._dragged){b._dragged=false;e.preventDefault();e.stopPropagation()}});
+  addEventListener('resize',()=>{const r=b.getBoundingClientRect(),side=r.left+r.width/2<innerWidth/2?'left':'right';place(side,r.top)});
+})();
 
 /* ---------- today ---------- */
 function rngH(){const [a,b]=rng(),n=all().filter(x=>(!st.cards[x.w]||!st.cards[x.w].b)&&inRng(x)).length,pc=i=>`calc(14px + (100% - 28px) * ${i/4})`;
@@ -1935,7 +1953,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#logAdd,[data-lo
   else logSet(LOGP.items.filter((_,i)=>i!==+b.dataset.logd))});
 /* ---------- 公告與補償（db: ann/<id>，只有作者能寫） ---------- */
 /* 更新紀錄：每次更新都加一筆在最上面。更新進到公開版後，每個人的信箱會出現這則公告，可以簽收 💎10 */
-const CHANGELOG=[{v:'2026-12-18c',t:'12/18 管理後台 2',items:['🔧 修復「管理後台」入口誤開「我的資料」','✏️ 作者改單字直接同步所有玩家；一般玩家修改改為送作者審核','✅ 錯題關卡結算依每題實際作答顯示 ✓／✗']},{v:'2026-12-18b',t:'12/18 管理後台',items:['🛠️ 新增輕量管理後台 admin.html（公告、回報、發鑽石、單字覆寫），權限由 Supabase 白名單判斷','📢 首頁顯示作者公告','💬 回報也會存進 Supabase 回報表']},{v:'2026-12-18',t:'12/18 更新',items:['🏠 首頁瘦身：隱藏歷屆試題、每日練習、新增單字入口','📦 單字庫支援多分類 JSON、標籤交集／聯集與 1 萬字擴充','⚡ 新增快刷模式，答對後自動進入下一題']},{v:'2026-12-17',t:'12/17 更新',items:['🦸 新角色：時間大師（時間錨點）、火焰老爺（灼燒）','⚔️ 角色平衡：橘色勇者 4 瓶藥水、藍色騎士減傷 20%、森林弓手 20% 暴擊、星光魔法師封印對手 5 秒、單字機器人自己換簡單題','✏️ 測驗結束後可以直接修改剛才答過的題目中文與難度','🔎 修正「隨機配對」有時卡在等待畫面：加入房間輪詢與狀態重送','🧪 新增測試版網址 /staging/（排行榜唯讀、房間獨立）']},{v:'2026-12-12',t:'12/12 大更新',items:['🔊 修好聽不到發音的問題：手機聲音和 瀏覽器語音會互相備援，多了「🔊 聲音檢查」','🛒 新增鑽石商店：角色 9 款、背景 8 款、頭像 14 款、外框、稱號、聲音','🙂 頭像可以買了；買角色會送那個角色的頭像','🏠 主畫面改成全螢幕背景，主角站在中間，點他會跟你說英文、做動作','📚「單字表」改名「單字本」；拍照和打字加字移到新的「➕ 新增單字」','✏️ 單字本每個字都能改中文和難度，會送給作者審核，同意後大家都看得到','📰 新增「每日練習」：每天一段英文聽力、一篇英文閱讀','➕ 字庫補到 3000 個字']}];
+const CHANGELOG=[{v:'2026-12-19',t:'12/19 小更新',items:['📚 難度一律以字庫與覆寫資料為準，不再依英文單字字母長度自動分類','🏠 新增可拖曳、會吸附側邊並記住位置的懸浮回首頁按鈕']},{v:'2026-12-18c',t:'12/18 管理後台 2',items:['🔧 修復「管理後台」入口誤開「我的資料」','✏️ 作者改單字直接同步所有玩家；一般玩家修改改為送作者審核','✅ 錯題關卡結算依每題實際作答顯示 ✓／✗']},{v:'2026-12-18b',t:'12/18 管理後台',items:['🛠️ 新增輕量管理後台 admin.html（公告、回報、發鑽石、單字覆寫），權限由 Supabase 白名單判斷','📢 首頁顯示作者公告','💬 回報也會存進 Supabase 回報表']},{v:'2026-12-18',t:'12/18 更新',items:['🏠 首頁瘦身：隱藏歷屆試題、每日練習、新增單字入口','📦 單字庫支援多分類 JSON、標籤交集／聯集與 1 萬字擴充','⚡ 新增快刷模式，答對後自動進入下一題']},{v:'2026-12-17',t:'12/17 更新',items:['🦸 新角色：時間大師（時間錨點）、火焰老爺（灼燒）','⚔️ 角色平衡：橘色勇者 4 瓶藥水、藍色騎士減傷 20%、森林弓手 20% 暴擊、星光魔法師封印對手 5 秒、單字機器人自己換簡單題','✏️ 測驗結束後可以直接修改剛才答過的題目中文與難度','🔎 修正「隨機配對」有時卡在等待畫面：加入房間輪詢與狀態重送','🧪 新增測試版網址 /staging/（排行榜唯讀、房間獨立）']},{v:'2026-12-12',t:'12/12 大更新',items:['🔊 修好聽不到發音的問題：手機聲音和 瀏覽器語音會互相備援，多了「🔊 聲音檢查」','🛒 新增鑽石商店：角色 9 款、背景 8 款、頭像 14 款、外框、稱號、聲音','🙂 頭像可以買了；買角色會送那個角色的頭像','🏠 主畫面改成全螢幕背景，主角站在中間，點他會跟你說英文、做動作','📚「單字表」改名「單字本」；拍照和打字加字移到新的「➕ 新增單字」','✏️ 單字本每個字都能改中文和難度，會送給作者審核，同意後大家都看得到','📰 新增「每日練習」：每天一段英文聽力、一篇英文閱讀','➕ 字庫補到 3000 個字']}];
 const CLGIFT=10;
 const clAnn=()=>CHANGELOG.map(c=>({id:'cl-'+c.v,title:'更新紀錄：'+c.t,text:c.items.map(x=>'・'+x).join('\n')+`\n\n謝謝大家一起用單字本，送你 💎${CLGIFT}！`,at:c.v+'T00:00:00',gn:CLGIFT}));
 const annAll=()=>[...clAnn(),...ANN];
