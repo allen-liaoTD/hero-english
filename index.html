@@ -879,7 +879,7 @@ function payQuest(){if(!nick()||payQuest.busy)return;payQuest.busy=1;try{const t
   for(const x of quests())if(x.paid&&!st.qDia.got.includes(x.id)){st.qDia.got=[...st.qDia.got,x.id];st.dia=(st.dia||0)+DIA.quest;got.push(x.t)}
   if(got.length){save();header();setTimeout(()=>got.forEach((t,i)=>setTimeout(()=>pop('💎',`每日任務 +${DIA.quest}`,`完成「${t}」`),i*900)),300)}}finally{payQuest.busy=0}}
 function header(){const xp=st.xp,l=level(xp),a=lvXp(l),b=lvXp(l+1);
-  $('lv').textContent=l;$('title').textContent=`${xp} XP（下一級還差 ${b-xp}）`;$('hName').textContent=nick()||'詞窮必敗';const tt=$('hTtl');tt.hidden=!nick();tt.textContent=myTitle();$('ava').className='ava '+frCls(st.eq.f);paintMe($('avPic'));$('xpbar').style.width=Math.round((xp-a)/(b-a)*100)+'%';
+  $('lv').textContent=l;$('title').textContent=`${xp} XP（下一級還差 ${b-xp}）`;$('hName').textContent=nick()||'詞窮必敗';const tt=$('hTtl');tt.hidden=!nick();tt.textContent=myTitle();tt.className='ttl '+titleCss(st.eq.t);if(!header.achT||Date.now()-header.achT>3000){header.achT=Date.now();setTimeout(()=>achCheck(),0)}$('ava').className='ava '+frCls(st.eq.f);paintMe($('avPic'));$('xpbar').style.width=Math.round((xp-a)/(b-a)*100)+'%';
   const left=Math.ceil((new Date(EXAM+'T00:00')-new Date(today()+'T00:00'))/864e5);
   $('chips').innerHTML=`<span class="dia">💎 ${st.dia||0}</span><span>連續 ${streak()} 天</span><span>今日 +${day().xp} XP</span>${left>0?`<span>統測倒數 ${left} 天</span>`:''}${(()=>{const g=Math.ceil((new Date('2027-01-22T00:00')-new Date(today()+'T00:00'))/864e5);return g>0?`<span>學測倒數 ${g} 天</span>`:''})()}`;
   const set=(id,n)=>{const e=$(id);e.hidden=!n;e.textContent=n};
@@ -1142,7 +1142,7 @@ function pickQ(oi){if(!qz||qz.picked!=null||qz.done)return;const q=qz.qs[qz.i];q
   render();if(oi===q.ans&&st.fast)setTimeout(()=>{if(qz&&qz.picked===oi&&!qz.done)nextQ()},220)}
 function nextQ(){if(!qz)return;if(qz.i<qz.qs.length-1){qz.i++;qz.picked=null;render();speak(qz.qs[qz.i].w);return}
   qz.done=true;const n=qz.qs.length,r=qz.right;
-  if(qz.mode==='level'){const s=st.quiz,lv=s.lv,pass=r>=7;if(pass){st.quiz={...s,lv:lv+1,clears:s.clears+1,perfect:s.perfect+(r===n?1:0)};qz.xp+=XP.qzClear;gain(XP.qzClear,'qzc');if(r===n){qz.xp+=XP.qzPerfect;gain(XP.qzPerfect,null)}}qz.res={lv,pass}}
+  if(qz.mode==='level'){const s=st.quiz,lv=s.lv,pass=r>=7;if(pass){const Lq=qz.qs.map(q=>{const y=byW(q.w);return y?lvOf(y):0}),hN=Lq.filter(v=>v>=2).length*2>=n,eN=Lq.filter(v=>v===4).length*2>=n,A=st.ach||{};st.ach={...A,hard:(A.hard||0)+(hN?1:0),hell:(A.hell||0)+(eN?1:0),hellP:(A.hellP||0)+(eN&&r===n?1:0)};setTimeout(()=>achCheck(),0);st.quiz={...s,lv:lv+1,clears:s.clears+1,perfect:s.perfect+(r===n?1:0)};qz.xp+=XP.qzClear;gain(XP.qzClear,'qzc');if(r===n){qz.xp+=XP.qzPerfect;gain(XP.qzPerfect,null)}}qz.res={lv,pass}}
   else{day().wqz=(day().wqz||0)+1;save()}
   render()}
 function vQuizBody(){const q=qz.qs[qz.i],x=byW(q.w),p=qz.picked;if(!x){nextQ();return ''}
@@ -1599,7 +1599,7 @@ const myCard=()=>({v:1,id:st.uid,n:nick(),xp:st.xp,ln:all().filter(x=>stOf(x.w))
 const myCode=()=>'ENG-'+b64e(myCard());
 function parseCode(t){const m=String(t||'').match(/ENG-([A-Za-z0-9_-]{10,600})/);if(!m)return null;let o;try{o=b64d(m[1])}catch(_){return null}return cleanCard(o)}
 function cleanCard(o){if(!o||o.v!==1||!/^[0-9a-f]{12}$/.test(o.id||''))return null;const N=(x,M)=>Math.max(0,Math.min(M,Math.floor(+x||0)));
-  return {id:o.id,n:String(o.n||'？').slice(0,12),xp:N(o.xp,1e7),ln:N(o.ln,2e4),sk:N(o.sk,5000),d:N(o.d,1e7),at:/^\d{4}-\d{2}-\d{2}$/.test(o.at||'')?o.at:'',f:FR[o.f]?o.f:'fr0',t:TT[o.t]?o.t:'auto',wk:N(o.wk,1e6),ws:/^\d{4}-\d{2}-\d{2}$/.test(o.ws||'')?o.ws:''}}
+  return {id:o.id,n:String(o.n||'？').slice(0,12),xp:N(o.xp,1e7),ln:N(o.ln,2e4),sk:N(o.sk,5000),d:N(o.d,1e7),at:/^\d{4}-\d{2}-\d{2}$/.test(o.at||'')?o.at:'',f:FR[o.f]?o.f:'fr0',t:(TT[o.t]||ACHT[o.t])?o.t:'auto',wk:N(o.wk,1e6),ws:/^\d{4}-\d{2}-\d{2}$/.test(o.ws||'')?o.ws:''}}
 function addFriend(){const v=($('fIn')||{}).value||'';const id=(String(v).toLowerCase().match(/\b[0-9a-f]{12}\b/)||[])[0];const f=parseCode(v)||(id?(st.friends[id]||{id,n:'新朋友',xp:0,ln:0,sk:0,d:0,at:'',f:'fr0',t:'auto',wk:0,ws:''}):null);if(!f){toast('看不懂這個好友碼');return}
   if(f.id===st.uid){toast('這是你自己的好友碼');return}const had=!!st.friends[f.id];st.friends={...st.friends,[f.id]:{...f,added:(st.friends[f.id]||{}).added||today()}};save();render();toast(had?`已更新 ${f.n} 的成績`:`已加 ${f.n} 為好友`)}
 let lbMode='week',findQ='';
@@ -1649,13 +1649,28 @@ function vFriends(){const ws=weekStart(),me={...myCard(),me:1},W=new Map((LBW||[
   ${lbMode==='world'?vWorld():`
   <p class="note">${lbMode==='week'?`本週（${ws.slice(5).replace('-','/')} 週一起）拿到的經驗值。每週一重新開始；好友的碼如果是上週的，本週先算 0。`:'全部累積的經驗值。'}</p>
   ${L.length<2?'<p class="note">還沒有好友。到「🌍 世界」點同學的頭像送出好友申請。</p>':''}
-  <table>${L.map((f,i)=>`<tr${f.me?' class="meRow"':''}><td style="width:2em;font-weight:800">${i<3&&val(f)>0?['🥇','🥈','🥉'][i]:i+1}</td><td style="width:48px"><span class="mini ${frCls(f.f)}"><span class="pic"${f.me&&st.av?` style="background-image:url('${st.av}')"`:''}>${f.me&&st.av?'':esc([...f.n][0]||'？')}</span></span></td><td><b>${esc(f.n)}</b>${f.me?'（我）':''} <span class="ttl">${esc(titleName(f.t,f.xp))}</span><br><span class="note">Lv${level(f.xp)}・已學 ${f.ln}・連續 ${f.sk} 天${f.me?'':`・${esc(f.at)} 的成績`}</span></td><td class="n">${val(f)} XP${f.me?'':`<br><button type="button" data-unf="${f.id}" style="min-height:30px;padding:0 8px;font-size:12px;margin-top:4px">${arm==='unf'+f.id?'確定刪除':'刪除'}</button>`}</td></tr>`).join('')}</table>
+  <table>${L.map((f,i)=>`<tr${f.me?' class="meRow"':''}><td style="width:2em;font-weight:800">${i<3&&val(f)>0?['🥇','🥈','🥉'][i]:i+1}</td><td style="width:48px"><span class="mini ${frCls(f.f)}"><span class="pic"${f.me&&st.av?` style="background-image:url('${st.av}')"`:''}>${f.me&&st.av?'':esc([...f.n][0]||'？')}</span></span></td><td><b>${esc(f.n)}</b>${f.me?'（我）':''} <span class="ttl ${titleCss(f.t)}">${esc(titleName(f.t,f.xp))}</span><br><span class="note">Lv${level(f.xp)}・已學 ${f.ln}・連續 ${f.sk} 天${f.me?'':`・${esc(f.at)} 的成績`}</span></td><td class="n">${val(f)} XP${f.me?'':`<br><button type="button" data-unf="${f.id}" style="min-height:30px;padding:0 8px;font-size:12px;margin-top:4px">${arm==='unf'+f.id?'確定刪除':'刪除'}</button>`}</td></tr>`).join('')}</table>
   `}<p class="note">好友看得到你的名字、等級、經驗值、已學字數、連續天數、外框和稱號，看不到頭像圖片、單字和錯題。</p>`}
 /* ---------- 個人造型：頭像、外框、稱號 ---------- */
 const FR={fr0:['基本白框',0],fr1:['金色',30],fr2:['火焰',60],fr3:['薄荷',60],fr4:['彩虹',100],fr5:['星空',150],fr6:['鑽石',200]};
 const TT={auto:['依等級自動',0],t1:['單字獵人',20],t2:['錯題終結者',40],t3:['夜貓讀書人',40],t4:['商管群戰士',60],t5:['英文翻身王',100],t6:['地獄倖存者',150],t7:['傳說級背單字機器',200]};
 const frCls=f=>FR[f]?f:'fr0';
-const titleName=(t,xp)=>t&&t!=='auto'&&TT[t]?TT[t][0]:titleOf(level(xp||0));
+/* 成就稱號（data/titles.json）：完成任務解鎖、不販售；銅 title-t1／銀 title-t2／金 title-t3。和商店稱號（TT）分開，st.achU 記錄已解鎖的 id */
+const ACHL=(()=>{const x=hxData('titles.json');return Array.isArray(x)?x.filter(t=>t&&t.id&&t.name&&t.req&&!TT[t.id]):[]})(),ACHT=Object.fromEntries(ACHL.map(t=>[t.id,t]));
+const ACHD={mastered:['📚 單字累積','熟練 {n} 個單字'],wrong_cleared:['📕 錯題克服','克服 {n} 個錯題'],login_streak:['🌙 作息堅持','連續學習 {n} 天（看最高紀錄）'],battle_wins:['⚔️ 對戰逆襲','對戰累計勝 {n} 場'],hard_clear:['🔥 難度挑戰','測驗關卡過關 {n} 次（一半以上是困難以上的字）'],hell_clear:['🔥 難度挑戰','測驗關卡過關 {n} 次（一半以上是地獄字）'],hell_perfect:['🔥 難度挑戰','測驗關卡全對 {n} 次（一半以上是地獄字）'],tag_pct:['🎯 檢定目標','「{t}」單字熟練 {n}%']};
+const titleCss=t=>ACHT[t]&&/^title-t[123]$/.test(ACHT[t].css||'')?ACHT[t].css:'';
+function achStat(){const A=st.ach||{},W=all(),tg={};
+  return {mastered:W.filter(x=>stOf(x.w)===2).length,wrong_cleared:st.wfixed||0,login_streak:Math.max(A.bestSk||0,streak()),battle_wins:A.bw!=null?A.bw:(st.btHist||[]).filter(x=>x.r==='win').length,hard_clear:A.hard||0,hell_clear:A.hell||0,hell_perfect:A.hellP||0,
+    tag:t=>{if(tg[t]==null){const T=W.filter(x=>Array.isArray(x.tags)&&x.tags.includes(t));tg[t]=T.length?Math.floor(T.filter(x=>stOf(x.w)===2).length*100/T.length):0}return tg[t]}}}
+const achVal=(S,t)=>t.req.type==='tag_pct'?S.tag(t.req.tag):(S[t.req.type]||0);
+function achCheck(quiet){if(!ACHL.length||!nick()||TESTQ)return;const S=achStat(),U=new Set(st.achU||[]),A={...(st.ach||{})},nw=[];A.bestSk=Math.max(A.bestSk||0,S.login_streak);
+  for(const t of ACHL)if(!U.has(t.id)&&achVal(S,t)>=t.req.count){U.add(t.id);nw.push(t)}
+  if(!nw.length&&A.bestSk===(st.ach||{}).bestSk)return;st.ach=A;st.achU=[...U];save();if(!quiet)for(const t of nw)toast(`🏅 解鎖稱號「${t.name}」！到「我的資料」換上`)}
+function achH(){if(!ACHL.length)return '';achCheck(true);const S=achStat(),U=new Set(st.achU||[]),G={};for(const t of ACHL){const g=(ACHD[t.req.type]||['🏅 其他'])[0];(G[g]=G[g]||[]).push(t)}
+  return `<h3>🏅 成就稱號 <span class="note">已解鎖 ${ACHL.filter(t=>U.has(t.id)).length} / ${ACHL.length}・完成任務解鎖，不能用鑽石買</span></h3>${Object.entries(G).map(([g,L])=>`<div class="it" style="margin-bottom:8px"><b>${esc(g)}</b>${L.map(t=>{const v=achVal(S,t),ok=U.has(t.id),on=st.eq.t===t.id,unit=t.req.type==='tag_pct'?'%':'',d=(ACHD[t.req.type]||['','{n}'])[1].replace('{n}',t.req.count).replace('{t}',t.req.tag||''),pct=Math.min(100,Math.round(v*100/t.req.count));
+    return `<div style="display:flex;align-items:center;gap:10px;justify-content:space-between;padding:6px 0;border-top:1px dashed rgba(0,0,0,.12)"><span style="min-width:0;flex:1"><span class="ttl ${titleCss(t.id)}"${ok?'':' style="filter:grayscale(1);opacity:.55"'}>${esc(t.name)}</span> <span class="note">${esc(d)}・${ok?'✅ 已解鎖':`${Math.min(v,t.req.count)}${unit} / ${t.req.count}${unit}`}</span>${ok?'':`<span style="display:block;height:5px;border-radius:3px;background:rgba(0,0,0,.1);margin-top:4px;overflow:hidden"><i style="display:block;height:100%;width:${pct}%;background:#f59e0b"></i></span>`}</span>${ok?`<button type="button" data-acht="${esc(t.id)}"${on?' disabled':''}>${on?'使用中':'換上'}</button>`:''}</div>`}).join('')}</div>`).join('')}`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-acht]');if(!b)return;const t=ACHT[b.dataset.acht];if(!t||!(st.achU||[]).includes(t.id))return;st.eq={...st.eq,t:t.id};save();render();toast(`已換上稱號「${t.name}」`)});
+const titleName=(t,xp)=>t&&t!=='auto'&&TT[t]?TT[t][0]:t&&ACHT[t]?ACHT[t].name:titleOf(level(xp||0));
 const myTitle=()=>titleName(st.eq.t,st.xp);
 function weekStart(){const d=today(),w=new Date(d+'T00:00').getDay();return addD(d,-((w+6)%7))}
 function weekXp(){const ws=weekStart();let n=0;for(let i=0;i<7;i++){const k=addD(ws,i);if(k>today())break;n+=(st.days[k]||{}).xp||0}return n}
@@ -1695,14 +1710,14 @@ function vProfile(){const l=level(st.xp),mineV=voiceList().filter(x=>x.free||(st
   const sec=(kind,title)=>`<h3>${title} <span class="note">已擁有 ${ownK(kind).filter(k=>SHOPK[kind][1]()[k]).length} / ${Object.keys(SHOPK[kind][1]()).length}</span></h3><div class="goods">${ownK(kind).filter(k=>SHOPK[kind][1]()[k]).map(k=>goodH(kind,k,true)).join('')}</div>`;
   return `<h2>個人造型</h2>
   <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:10px"><span class="ava big ${frCls(st.eq.f)}" role="img" aria-label="我的頭像"><span class="pic" id="pvPic"></span><span class="lvb">${l}</span></span>
-   <div><div style="font-size:22px;font-weight:800">${esc(nick())}</div><span class="ttl">${esc(myTitle())}</span><p class="note" style="margin:6px 0 0">💎 ${st.dia||0} 顆鑽石・Lv${l}</p></div></div>
+   <div><div style="font-size:22px;font-weight:800">${esc(nick())}</div><span class="ttl ${titleCss(st.eq.t)}">${esc(myTitle())}</span><p class="note" style="margin:6px 0 0">💎 ${st.dia||0} 顆鑽石・Lv${l}</p></div></div>
   <a href="#shop" class="btn pri shoplink" data-go="shop" role="button">🛒 去鑽石商店買更多 →</a>
   <h3>頭像</h3><div class="row"><button type="button" id="avPick">選擇圖片</button>${st.av?`<button type="button" id="avDel">${arm==='avDel'?'確定移除':'移除圖片'}</button>`:''}</div>
   <input type="file" id="avFile" accept="image/*" hidden>
   <p class="note">圖片會裁成正方形並縮小，只存在這台裝置，不會傳給好友或作者。要用照片當頭像，下面的頭像選「名字／照片」。</p>
   <h3>名稱</h3><div class="row" style="align-items:center"><input id="meN" maxlength="12" value="${esc(nick())}" style="flex:1 1 160px"><button type="button" id="meNs">改名</button></div>
   <p class="note" style="margin-top:14px">下面只列出<b>你已經擁有</b>的東西，點一下就能換上。想買新的請到 <a href="#shop" data-go="shop">🛒 鑽石商店</a>。</p>
-  ${sec('a','🙂 頭像')}${sec('h','🧙 角色')}${sec('b','🏞️ 背景')}${sec('f','🖼️ 外框')}${sec('t','🏷️ 稱號')}
+  ${sec('a','🙂 頭像')}${sec('h','🧙 角色')}${sec('b','🏞️ 背景')}${sec('f','🖼️ 外框')}${sec('t','🏷️ 稱號')}${achH()}
   ${voiceH(true)}
   <a href="#shop" class="btn shoplink" data-go="shop" role="button">🛒 鑽石商店（角色・背景・外框・稱號・聲音）</a>`}
 function buy(kind,k){const T=SHOPK[kind]&&SHOPK[kind][1]?SHOPK[kind][1]():null;if(!T||!T[k])return;
@@ -2216,7 +2231,7 @@ function btPeers(L){if(!BT)return;const peers=(Array.isArray(L)?L:[]).filter(p=>
     if(Array.isArray(o.fx))for(const f of o.fx.slice(-4)){const id=Array.isArray(f)?+f[0]:0,k=Array.isArray(f)?f[1]:'';if(id>(BT.fxSeen||0)&&['hell','cov','frz','freeze','burn','sil'].includes(k)&&!BT.over){BT.fxSeen=id;fxMe(k,on,f[2],f[3])}}}
   else if(BT.peerSeen){/* Broadcast 是事件式；沒收到新訊息不代表對手離線，不清除對局狀態。 */}else{BT.opp=null;BT.roomStarted=false}
   BT.log=BT.log.slice(0,6);if(!BT.over&&BT.hp<=0)btEnd('lose');else if(!BT.over&&BT.opp&&BT.opp.hp<=0&&BT.started)btEnd('win');btSend();if(view==='battle')render()}
-function btEnd(r){if(BT.over)return;BT.over=r;stopRoomPoll(BT);if(BT.peerGapTimer)clearTimeout(BT.peerGapTimer);if(BT.mmFallbackTimer)clearTimeout(BT.mmFallbackTimer);battleSound(r==='win'?'win':'lose');if(!TESTQ)try{st.btHist=[{t:(()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`})(),n:String(BT.opp?BT.opp.n:'？').slice(0,14),r,k:btKind(),h:BT.opp&&BT.opp.h||(BT.bot?'h7':''),hp:BT.hp,ws:(BT.words||[]).slice(0,60)},...(st.btHist||[])].slice(0,10)}catch(e){}if(BT.tm)clearTimeout(BT.tm);BT.log.unshift(r==='win'?'🏆 你贏了！':'💀 你輸了…');const x=r==='win'?(BT.bot?BOT[BT.bot][2]:15):5;gain(x,'battle');BT.rew=x;pop(r==='win'?'🏆':'⚔️',r==='win'?`對戰勝利 +${x} XP`:`對戰結束 +${x} XP`,'');btSend()}
+function btEnd(r){if(BT.over)return;BT.over=r;stopRoomPoll(BT);if(BT.peerGapTimer)clearTimeout(BT.peerGapTimer);if(BT.mmFallbackTimer)clearTimeout(BT.mmFallbackTimer);battleSound(r==='win'?'win':'lose');if(!TESTQ)try{st.btHist=[{t:(()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`})(),n:String(BT.opp?BT.opp.n:'？').slice(0,14),r,k:btKind(),h:BT.opp&&BT.opp.h||(BT.bot?'h7':''),hp:BT.hp,ws:(BT.words||[]).slice(0,60)},...(st.btHist||[])].slice(0,10);if(r==='win'){const A=st.ach||{};st.ach={...A,bw:(A.bw!=null?A.bw:(st.btHist||[]).filter(x=>x.r==='win').length-1)+1}}setTimeout(()=>achCheck(),0)}catch(e){}if(BT.tm)clearTimeout(BT.tm);BT.log.unshift(r==='win'?'🏆 你贏了！':'💀 你輸了…');const x=r==='win'?(BT.bot?BOT[BT.bot][2]:15):5;gain(x,'battle');BT.rew=x;pop(r==='win'?'🏆':'⚔️',r==='win'?`對戰勝利 +${x} XP`:`對戰結束 +${x} XP`,'');btSend()}
 function btNextQ(){if(!BT||BT.over)return;const game=BT,[lo,hi]=rng(),words=all();let src=words.filter(x=>{const d=lvOf(x);return d>=lo&&d<=hi}),hell=false;
   if(game.ef&&game.ef.hell){game.ef.hell=0;let h=[];for(const t of [4,3,2]){h=words.filter(x=>{const d=lvOf(x);return d>=Math.max(t,lo)&&d<=hi});if(h.length>=4)break}if(h.length){src=h;hell=true}}
   if(game.easyN){game.easyN=0;const e=words.filter(x=>lvOf(x)===0);if(e.length>=4){src=e;hell=false}}
@@ -2618,7 +2633,7 @@ window.__HXEV=(c)=>eval(c);
 
 </script>
 <script src="xmas-art.js"></script>
-<script>if(HX_XMAS.season()){const A=window.HX_ART;if(A)window.HX_ART=(...a)=>HX_XMAS.dress(A(...a));const s=document.createElement('div');s.className='bg-xmas';s.style.cssText='position:fixed;inset:0;background:none;pointer-events:none;z-index:5';document.body.append(s);new MutationObserver(()=>{const b=document.getElementById('homeBg');if(b&&!b.classList.contains('xbg')&&b.querySelector('#gb0'))b.outerHTML=HX_XMAS.bg.replace('<svg class="bg xbg"','<svg class="bg xbg" id="homeBg"');const t=document.getElementById('hTtl');if(t&&!t.classList.contains('title-t3'))t.classList.add('title-t3');s.hidden=!document.body.classList.contains('homev')||!document.querySelector('#homeBg.xbg')}).observe(document.body,{childList:true,subtree:true});if(typeof render==='function')render()}</script>
+<script>if(HX_XMAS.season()){const A=window.HX_ART;if(A)window.HX_ART=(...a)=>HX_XMAS.dress(A(...a));const s=document.createElement('div');s.className='bg-xmas';s.style.cssText='position:fixed;inset:0;background:none;pointer-events:none;z-index:5';document.body.append(s);new MutationObserver(()=>{const b=document.getElementById('homeBg');if(b&&!b.classList.contains('xbg')&&b.querySelector('#gb0'))b.outerHTML=HX_XMAS.bg.replace('<svg class="bg xbg"','<svg class="bg xbg" id="homeBg"');s.hidden=!document.body.classList.contains('homev')||!document.querySelector('#homeBg.xbg')}).observe(document.body,{childList:true,subtree:true});if(typeof render==='function')render()}</script>
 <script src="bgm.js"></script>
 </body>
 </html>

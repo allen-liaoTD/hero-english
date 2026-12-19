@@ -21,5 +21,6 @@
 
   { "id": "exam_1", "name": "統測先鋒", "tier": 1, "css": "title-t1", "req": { "type": "tag_pct", "tag": "統測", "count": 50 } },
   { "id": "exam_2", "name": "多益王", "tier": 2, "css": "title-t2", "req": { "type": "tag_pct", "tag": "多益", "count": 80 } },
-  { "id": "exam_3", "name": "雅思托福霸主", "tier": 3, "css": "title-t3", "req": { "type": "tag_pct", "tag": "雅思", "count": 80 } }
+  { "id": "exam_3", "name": "雅思霸主", "tier": 3, "css": "title-t3", "req": { "type": "tag_pct", "tag": "雅思", "count": 80 } },
+  { "id": "exam_4", "name": "托福霸主", "tier": 3, "css": "title-t3", "req": { "type": "tag_pct", "tag": "托福", "count": 80 } }
 ]
