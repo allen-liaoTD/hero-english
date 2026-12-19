@@ -321,6 +321,7 @@ html.testmode header::after{content:'🧪';margin-left:6px}
 .freeze-mask{position:absolute;inset:0;background:rgba(186,230,253,.22);backdrop-filter:blur(2px);z-index:3;display:flex;align-items:center;justify-content:center;color:#ecfeff;font-weight:900;font-size:19px;text-shadow:0 1px 4px #075985;pointer-events:none}
 .fig.awk{filter:drop-shadow(0 0 6px #fde68a) drop-shadow(0 0 2px #be123c)}.fig.awk .petal{animation:pt 1.6s ease-in-out infinite alternate}@keyframes pt{to{transform:translateY(-4px) rotate(12deg)}}
 .undying-bar{height:12px;border:1px solid #67e8f9;border-radius:999px;background:rgba(8,47,73,.8);overflow:hidden;box-shadow:0 0 12px rgba(34,211,238,.7);margin:5px 0}.undying-bar i{display:block;height:100%;background:linear-gradient(90deg,#22d3ee,#a5f3fc);transition:width .4s linear}</style>
+<link rel="stylesheet" href="xmas.css">
 </head>
 <body>
 <header>
@@ -2594,5 +2595,7 @@ window.__HXEV=(c)=>eval(c);
 }
 
 </script>
+<script src="xmas-art.js"></script>
+<script>if(HX_XMAS.season()){const A=window.HX_ART;if(A)window.HX_ART=(...a)=>HX_XMAS.dress(A(...a));const s=document.createElement('div');s.className='bg-xmas';s.style.cssText='position:fixed;inset:0;background:none;pointer-events:none;z-index:5';document.body.append(s);new MutationObserver(()=>{const b=document.getElementById('homeBg');if(b&&!b.classList.contains('xbg'))b.outerHTML=HX_XMAS.bg.replace('<svg class="bg xbg"','<svg class="bg xbg" id="homeBg"');const t=document.getElementById('hTtl');if(t&&!t.classList.contains('title-t3'))t.classList.add('title-t3');s.hidden=!document.body.classList.contains('homev')}).observe(document.body,{childList:true,subtree:true});if(typeof render==='function')render()}</script>
 </body>
 </html>
